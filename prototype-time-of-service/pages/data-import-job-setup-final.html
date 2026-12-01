@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configure data import job — Onboarding Setup</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Patient Access at time of service progress">
+      <p class="wizard-stepper__breadcrumb">PATIENT ACCESS AT TIME OF SERVICE</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h step-h--w130 is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Patient identifiers</span>
+        </div>
+        <div class="step-h step-h--w130 is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">FHIR configuration</span>
+        </div>
+        <div class="step-h step-h--w130 is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Photo upload</span>
+        </div>
+        <div class="step-h step-h--w130 is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">4</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Magic enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production environment</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+      <div class="paui-banner-alert paui-banner-alert--success" id="success-banner">
+        <div class="paui-banner-alert__header">
+          <img class="paui-banner-alert__icon" src="../assets/icon-banner-success.svg" alt="" aria-hidden="true">
+          <span class="paui-banner-alert__title">Photo retrieval successful</span>
+        </div>
+      </div>
+
+      <div class="wizard-card wizard-card--wide">
+        <div class="wizard-card__header">
+          <h1>Configure data import job</h1>
+          <p>This job pulls patient records from your source system so Magic Enrollment can auto-enroll patients during check-in. You can edit or pause this job later from Settings.</p>
+        </div>
+        <div class="wizard-card__body">
+          <div class="field-row">
+            <div class="static-info">
+              <p class="static-info__title">Display name</p>
+              <p class="static-info__desc">Patients with appointment 1</p>
+            </div>
+            <div class="static-info">
+              <p class="static-info__title">Processing window</p>
+              <p class="static-info__desc">00:00 - 23:59</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="static-info">
+              <p class="static-info__title">FHIR OID</p>
+              <p class="static-info__desc">urn:oid:1.2.36.146.595.217.0.1</p>
+            </div>
+            <div class="static-info">
+              <p class="static-info__title">Patient Identifier</p>
+              <p class="static-info__desc">Enterprise Identifier</p>
+            </div>
+          </div>
+          <hr class="wizard-divider" />
+          <div class="static-info">
+            <p class="static-info__title">Patient list file</p>
+            <p class="static-info__desc">patients_file_V1.csv</p>
+          </div>
+          <div class="data-table-scroll data-table-scroll--compact">
+            <table class="data-table">
+              <thead>
+                <tr><th>MRN</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>4821093</td></tr>
+                <tr><td>5937824</td></tr>
+                <tr><td>6104857</td></tr>
+                <tr><td>6104854</td></tr>
+                <tr><td>6104858</td></tr>
+                <tr><td>6104859</td></tr>
+                <tr><td>6104860</td></tr>
+                <tr><td>6104861</td></tr>
+                <tr><td>6104862</td></tr>
+                <tr><td>6104863</td></tr>
+                <tr><td>6104864</td></tr>
+                <tr><td>6104865</td></tr>
+                <tr><td>6104866</td></tr>
+                <tr><td>6104867</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <hr class="wizard-divider" />
+          <div class="wizard-actions wizard-actions--full">
+            <a class="btn btn-tertiary" href="data-import-job-setup.html">Back</a>
+            <a class="btn btn-primary" href="finish.html">Schedule job</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/data-import-job-setup-final.js"></script>
+</body>
+</html>

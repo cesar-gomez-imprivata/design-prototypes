@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configure data import job — Onboarding Setup</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Patient Access at time of service progress">
+      <p class="wizard-stepper__breadcrumb">PATIENT ACCESS AT TIME OF SERVICE</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h step-h--w130 is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Patient identifiers</span>
+        </div>
+        <div class="step-h step-h--w130 is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">FHIR configuration</span>
+        </div>
+        <div class="step-h step-h--w130 is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Photo upload</span>
+        </div>
+        <div class="step-h step-h--w130 is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">4</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Magic enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production environment</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+      <div class="paui-banner-alert paui-banner-alert--success" id="success-banner">
+        <div class="paui-banner-alert__header">
+          <img class="paui-banner-alert__icon" src="../assets/icon-banner-success.svg" alt="" aria-hidden="true">
+          <span class="paui-banner-alert__title">Successful authentication</span>
+        </div>
+      </div>
+
+      <div class="wizard-card wizard-card--wide">
+        <div class="wizard-card__header">
+          <h1>Configure data import job</h1>
+          <p>This job pulls patient records from your source system so Magic Enrollment can auto-enroll patients during check-in. You can edit or pause this job later from Settings.</p>
+        </div>
+        <div class="wizard-card__body">
+          <div class="field-row">
+            <div class="field field--reserved" id="display-name-field">
+              <label for="display-name">Display name</label>
+              <input type="text" id="display-name" value="Patients with appointment" />
+              <span class="field__error">Mandatory field</span>
+            </div>
+            <div class="field field--reserved">
+              <label id="processing-window-label">Processing window</label>
+              <div class="time-range-input" id="processing-window">
+                <div class="time-field" id="window-start-field">
+                  <input type="text" class="time-field__input" id="window-start-hour" value="00" maxlength="2" inputmode="numeric" aria-label="Start hour" />
+                  <span class="time-field__colon">:</span>
+                  <input type="text" class="time-field__input" id="window-start-minute" value="00" maxlength="2" inputmode="numeric" aria-label="Start minute" />
+                </div>
+                <img class="time-range-input__arrow" src="../assets/icon-caret-right.svg" alt="" aria-hidden="true" />
+                <div class="time-field" id="window-end-field">
+                  <input type="text" class="time-field__input" id="window-end-hour" value="23" maxlength="2" inputmode="numeric" aria-label="End hour" />
+                  <span class="time-field__colon">:</span>
+                  <input type="text" class="time-field__input" id="window-end-minute" value="59" maxlength="2" inputmode="numeric" aria-label="End minute" />
+                </div>
+                <button type="button" class="time-range-input__clock-btn" id="time-picker-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Open time picker">
+                  <img class="time-range-input__clock" src="../assets/icon-time.svg" alt="" aria-hidden="true" />
+                </button>
+                <div class="time-picker" id="time-picker" hidden>
+                  <div class="time-picker__columns">
+                    <div class="time-picker__col-wrap">
+                      <div class="time-picker__col time-picker__col--hour" id="time-picker-hours"></div>
+                    </div>
+                    <div class="time-picker__divider"></div>
+                    <div class="time-picker__col-wrap">
+                      <div class="time-picker__col time-picker__col--minute" id="time-picker-minutes"></div>
+                    </div>
+                  </div>
+                  <div class="time-picker__footer">
+                    <button type="button" class="btn btn-tertiary btn-tertiary--tight" id="time-picker-done">OK</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field field--reserved" id="fhir-oid-field">
+              <label for="fhir-oid">FHIR OID</label>
+              <input type="text" id="fhir-oid" value="urn:oid:1.2.36.146.595.217.0.1" />
+              <span class="field__error" id="fhir-oid-error">Mandatory field</span>
+            </div>
+            <div class="field field--reserved">
+              <label for="patient-identifier-trigger">Patient identifier</label>
+              <div class="dropdown" id="patient-identifier">
+                <button type="button" class="dropdown__trigger" id="patient-identifier-trigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="dropdown__value">Enterprise identifier</span>
+                  <img class="dropdown__caret" src="../assets/icon-caret-down.svg" alt="" aria-hidden="true" />
+                </button>
+                <ul class="dropdown__panel" role="listbox" tabindex="-1" hidden>
+                  <li class="dropdown__item is-selected" role="option" aria-selected="true" data-value="Enterprise identifier">Enterprise identifier</li>
+                  <li class="dropdown__item" role="option" aria-selected="false" data-value="MRN">MRN</li>
+                  <li class="dropdown__item" role="option" aria-selected="false" data-value="EPI">EPI</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="static-info">
+            <p class="static-info__title">Patient list file</p>
+            <p class="static-info__desc">patients_file_V1.csv</p>
+          </div>
+          <div class="upload-row">
+            <button type="button" class="btn btn-tertiary btn-tertiary--bg" id="upload-btn">
+              <img class="btn-icon" src="../assets/icon-upload.svg" alt="" aria-hidden="true">
+              <span>Upload .CSV</span>
+            </button>
+            <div class="upload-row__file">
+              <button type="button" class="btn btn-tertiary" id="uploaded-file-btn">patients_file_V1.csv</button>
+              <button type="button" class="upload-row__remove" id="remove-file-btn" data-tooltip="Remove">
+                <img class="upload-row__remove-icon" src="../assets/icon-cancel-16-blue.svg" alt="" aria-hidden="true">
+              </button>
+            </div>
+          </div>
+          <div class="data-table-scroll data-table-scroll--compact">
+            <table class="data-table">
+              <thead>
+                <tr><th>MRN</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>4821093</td></tr>
+                <tr><td>5937824</td></tr>
+                <tr><td>6104857</td></tr>
+                <tr><td>6104854</td></tr>
+                <tr><td>6104858</td></tr>
+                <tr><td>6104859</td></tr>
+                <tr><td>6104860</td></tr>
+                <tr><td>6104861</td></tr>
+                <tr><td>6104862</td></tr>
+                <tr><td>6104863</td></tr>
+                <tr><td>6104864</td></tr>
+                <tr><td>6104865</td></tr>
+                <tr><td>6104866</td></tr>
+                <tr><td>6104867</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <hr class="wizard-divider" />
+          <div class="wizard-actions wizard-actions--full">
+            <a class="btn btn-tertiary" id="back-btn" href="data-import-job.html">Back</a>
+            <button type="button" class="btn btn-primary" id="next-btn">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="testing-overlay" hidden>
+    <div class="loader-card">
+      <img class="hex-spinner" src="../assets/hex-spinner.svg" alt="" aria-hidden="true" />
+      <p class="loader-card__text">Testing Photo retrieval...</p>
+    </div>
+  </div>
+
+  <script src="../js/tooltip.js"></script>
+  <script src="../js/data-import-job-setup.js"></script>
+</body>
+</html>

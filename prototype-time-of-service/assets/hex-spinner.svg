@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hex-spinner" viewBox="0 0 520 525" aria-hidden="true">
+  <style>
+    .hex {
+      fill: none;
+      stroke: #2c3f57;
+      stroke-width: 4;
+      stroke-linejoin: miter;
+      stroke-miterlimit: 10;
+    }
+    .hex-inner {
+      fill: #2c3f57;
+      stroke: none;
+      transform-origin: center;
+      transform-box: fill-box;
+      transform: scale(0);
+      animation: hex-inner-pulse 2s infinite;
+    }
+    .hex-inner-top { animation-delay: 0s; }
+    .hex-inner-right { animation-delay: 0.667s; }
+    .hex-inner-left { animation-delay: 1.333s; }
+    @keyframes hex-inner-pulse {
+      0% { transform: scale(0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+      33% { transform: scale(1); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+      66%, 100% { transform: scale(0); }
+    }
+  </style>
+  <polygon class="hex hex-top" points="260,0 390,75 390,225 260,300 130,225 130,75" />
+  <polygon class="hex hex-left" points="130,225 260,300 260,450 130,525 0,450 0,300" />
+  <polygon class="hex hex-right" points="390,225 520,300 520,450 390,525 260,450 260,300" />
+  <polygon class="hex-inner hex-inner-top" points="260,0 390,75 390,225 260,300 130,225 130,75" />
+  <polygon class="hex-inner hex-inner-left" points="130,225 260,300 260,450 130,525 0,450 0,300" />
+  <polygon class="hex-inner hex-inner-right" points="390,225 520,300 520,450 390,525 260,450 260,300" />
+</svg>
