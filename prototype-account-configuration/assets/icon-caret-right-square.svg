@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Glyph/Caret right" clip-path="url(#clip0_0_17)">
+<path id="Union" fill-rule="evenodd" clip-rule="evenodd" d="M3.46918 0.447115C4.09475 -0.149032 5.109 -0.149032 5.73458 0.447115L12.4416 6.83864C12.4721 6.86367 12.5019 6.88997 12.5308 6.91754C12.8474 7.21923 13.0038 7.61577 12.9999 8.01116C12.9978 8.39913 12.8414 8.78646 12.5308 9.08247C12.502 9.10984 12.4725 9.13596 12.4422 9.16082L5.73463 15.5529C5.10905 16.149 4.0948 16.149 3.46923 15.5529C2.84365 14.9567 2.84365 13.9902 3.46923 13.3941L9.12951 8.00003L3.46918 2.60595C2.84361 2.00981 2.84361 1.04326 3.46918 0.447115Z" fill="#1474CE"/>
+</g>
+<defs>
+<clipPath id="clip0_0_17">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

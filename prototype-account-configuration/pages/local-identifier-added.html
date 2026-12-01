@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient identifiers — Onboarding Setup</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Onboarding progress">
+      <p class="wizard-stepper__breadcrumb">ACCOUNT CONFIGURATION</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connection</span>
+        </div>
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Patient identifiers</span>
+        </div>
+        <div class="step-h">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Choose a path</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production environment</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <h1>Do you use other patient identifiers?</h1>
+        <p>If you have Community Connect sites or an affiliate on its own numbering, add their identifier so staff see the number they recognize. If not, skip ahead - you can come back any time.</p>
+        <span class="wizard-card__header-tag tag tag--success">HIM</span>
+      </div>
+      <div class="wizard-card__body">
+        <div class="summary-row">
+          <p class="summary-row__label">Enterprise Identifier</p>
+          <p class="summary-row__value">urn:oid: 1.2.36.146.595.217.0.1</p>
+        </div>
+        <div class="identifier-list" id="identifier-list"></div>
+        <button type="button" class="btn btn-tertiary btn-tertiary--tight" id="add-btn">
+          <img class="btn-icon" id="add-btn-icon" data-icon="plus" src="../assets/icon-plus-blue.svg" alt="" aria-hidden="true">
+          Add identifier
+        </button>
+        <button type="button" class="btn btn-tertiary btn-tertiary--tight" id="cancel-btn" hidden>
+          <img class="btn-icon" src="../assets/icon-cancel-blue.svg" alt="" aria-hidden="true">
+          Cancel
+        </button>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" id="back-btn" href="local-identifiers.html">Back</a>
+          <div class="wizard-actions__group">
+            <button type="button" class="btn btn-secondary" id="save-btn" hidden>Save local MRN</button>
+            <button type="button" class="btn btn-primary" id="next-btn">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="page-loader" id="page-loader" hidden>
+    <img class="hex-spinner" src="../assets/hex-spinner.svg" alt="" aria-hidden="true" />
+  </div>
+
+  <script src="../js/local-identifier-added.js"></script>
+  <script src="../js/page-loader.js"></script>
+</body>
+</html>

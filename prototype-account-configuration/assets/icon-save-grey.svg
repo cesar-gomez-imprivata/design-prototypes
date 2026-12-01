@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Glyph/Save" clip-path="url(#clip0_0_17)">
+<g id="Union">
+<path d="M9.5 3C9.22386 3 9 3.22386 9 3.5V5.5C9 5.77614 9.22386 6 9.5 6H10.5C10.7761 6 11 5.77614 11 5.5V3.5C11 3.22386 10.7761 3 10.5 3H9.5Z" fill="#808080"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2 0C0.895431 0 0 0.895431 0 2V14C0 15.1046 0.895431 16 2 16H14C15.1046 16 16 15.1046 16 14V4.46479C16 3.93436 15.7893 3.42565 15.4142 3.05058L12.9494 0.585787C12.5744 0.210714 12.0656 0 11.5352 0H2ZM3 2C2.44772 2 2 2.44771 2 3V6C2 6.55229 2.44772 7 3 7H11C11.5523 7 12 6.55229 12 6V3C12 2.44771 11.5523 2 11 2H3ZM2 8C1.44772 8 1 8.44771 1 9V14C1 14.5523 1.44772 15 2 15H14C14.5523 15 15 14.5523 15 14V9C15 8.44771 14.5523 8 14 8H2Z" fill="#808080"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_17">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
