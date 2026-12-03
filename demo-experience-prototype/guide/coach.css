@@ -1,0 +1,463 @@
+/* ============================================================================
+   Guided demo coach marks.
+
+   Purely additive. Nothing in this file changes the appearance of the cosmosEMR
+   or Patient Access screens; it only styles elements that coach.js appends.
+
+   All classes are gd- prefixed to stay clear of both apps' cascades. Tokens are
+   declared on the guide's own elements rather than :root, because the host app
+   (css/styles.css) has no :root block and this file must not introduce global
+   custom properties into either app.
+   ============================================================================ */
+
+.gd-bubble,
+.gd-ring,
+.gd-proof,
+.gd-scrim,
+.gd-start-btn {
+  --gd-navy: #2c3f57;      /* bubble background - Figma Secondary/100 */
+  --gd-accent: #b3c5dd;    /* Figma Primary/40 */
+  --gd-cyan: #00a2c7;      /* = --focus-cyan; the focus ring colour in BOTH apps */
+  --gd-muted: #b3c5dd;     /* Figma Primary/40; same token as --gd-accent */
+  --gd-proof-bg: #233246;  /* Figma Secondary/120; proof-card background */
+  /* "Noto Sans" is loaded via Google Fonts on every guide-bearing page (host
+     pages and the Patient Access iframe alike), so every bubble renders in
+     the same typeface regardless of which app it floats over. */
+  --gd-font: "Noto Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+
+/* ---------------------------------------------------------------- bubble ---- */
+
+.gd-bubble {
+  position: fixed;              /* coach.js switches this to absolute in contained mode */
+  z-index: 95;                  /* above .appointment-banner-overlay (90) and
+                                   .confirm-modal (91), below .identify-workflow-overlay (100) */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 400px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: var(--gd-navy);
+  color: #fff;
+  font-family: var(--gd-font);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  animation: gd-in 180ms ease-out both;
+}
+
+.gd-bubble[hidden] {
+  display: none;
+}
+
+/* Skip tips: play the entrance animation in reverse instead of the bubble
+   just vanishing. coach.js adds this class, waits for it to finish, then
+   sets [hidden] - see animateOutAndHide(). */
+.gd-bubble.gd-closing {
+  animation: gd-out 180ms ease-out both;
+}
+
+/* Contained mode: inside .app-window, which is position:relative + overflow:hidden. */
+.gd-bubble.gd-contained,
+.gd-ring.gd-contained {
+  position: absolute;
+  z-index: 40;                  /* above content, below the Patient Access modals (100/200) */
+}
+
+/* Arrow. The Figma "tooltip" component renders this as a Subtract SVG shape
+   (13.6055 x 19.9834), not a CSS border-triangle, so the same asset is reused
+   here and rotated per side rather than approximated with borders.
+   --gd-arrow-offset is set by coach.js so the point still tracks the
+   target's centre after the bubble has been clamped inside its container.
+   The box is always declared at the asset's native 14x20 size regardless of
+   rotation -- rotation is a paint-time transform around the box's own
+   centre, so the centring math below never has to account for the
+   90/270deg cases' visually-swapped footprint. */
+.gd-bubble::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 20px;
+  background: url("gd-arrow.svg") no-repeat center / 100% 100%;
+}
+
+.gd-bubble[data-gd-arrow="right"]::before {
+  left: -14px;
+  top: var(--gd-arrow-offset, 20px);
+  margin-top: -10px;
+}
+
+.gd-bubble[data-gd-arrow="left"]::before {
+  right: -14px;
+  top: var(--gd-arrow-offset, 20px);
+  margin-top: -10px;
+  transform: rotate(180deg);
+}
+
+.gd-bubble[data-gd-arrow="below"]::before {
+  top: -17px;
+  left: var(--gd-arrow-offset, 24px);
+  margin-left: -7px;
+  transform: rotate(90deg);
+}
+
+.gd-bubble[data-gd-arrow="above"]::before {
+  bottom: -17px;
+  left: var(--gd-arrow-offset, 24px);
+  margin-left: -7px;
+  transform: rotate(270deg);
+}
+
+/* The phase line ("Phase one: Enroll"). Sentence case, not uppercase - the
+   phase names carry their own capitalisation in the Figma component. */
+.gd-eyebrow {
+  margin: 0;
+  color: var(--gd-accent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* A normal-weight continuation sentence after the phase label, used when the
+   phase eyebrow carries a hand-off note in addition to the phase name. */
+.gd-eyebrow-note {
+  font-weight: 400;
+  display: block;
+}
+
+/* The step line ("Step 1 &middot; Sign in"). */
+.gd-title {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+/* Figma Secondary/80. Separates the step line from the body copy. */
+.gd-divider {
+  margin: 0;
+  border: none;
+  border-top: 1px solid #566579;
+}
+
+/* .gd-bubble is a flex column; without these the UA's [hidden] rule is
+   enough today, but an explicit pair keeps a stray `display` on either
+   element from resurrecting it - the same hazard .gd-start-btn[hidden]
+   already documents. */
+.gd-title[hidden],
+.gd-divider[hidden] {
+  display: none;
+}
+
+.gd-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.gd-body strong {
+  font-weight: 700;
+  color: #fff;
+}
+
+.gd-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  /* Stacks on top of .gd-bubble's own 8px column gap, for 12px of total
+     clearance above the footer row - matching the Figma tooltip component,
+     which gives the footer this same 4px of its own on top of the parent's
+     8px gap rather than one flat margin. */
+  padding-top: 4px;
+}
+
+.gd-skip {
+  margin-right: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--gd-muted);
+  font-family: var(--gd-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.gd-skip:hover {
+  color: #fff;
+}
+
+.gd-next {
+  padding: 4px 24px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-family: var(--gd-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.gd-next:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.gd-next[hidden] {
+  display: none;
+}
+
+/* ------------------------------------------------------------ spotlight ---- */
+
+/* A sibling overlay, never an outline on the target, so no app :focus-visible
+   treatment or layout is disturbed. pointer-events:none is load-bearing: this
+   sits directly over the control the customer has to click. */
+.gd-ring {
+  position: fixed;
+  z-index: 94;
+  pointer-events: none;
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px var(--gd-cyan), 0 0 0 8px rgba(0, 162, 199, 0.18);
+  animation: gd-pulse 1.8s ease-in-out infinite;
+}
+
+.gd-ring[hidden] {
+  display: none;
+}
+
+.gd-ring.gd-contained {
+  z-index: 39;
+}
+
+/* ---------------------------------------------------------- proof point ---- */
+
+.gd-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 119;
+  background: rgba(0, 0, 0, 0.35);
+  animation: gd-fade 220ms ease-out both;
+}
+
+.gd-proof {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  box-sizing: border-box;
+  width: 450px;
+  max-width: calc(100vw - 48px);
+  padding: 20px 24px;
+  border-radius: 8px;
+  background: var(--gd-proof-bg);
+  color: #fff;
+  font-family: var(--gd-font);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  animation: gd-in 260ms ease-out both;
+}
+
+.gd-scrim[hidden],
+.gd-proof[hidden] {
+  display: none;
+}
+
+.gd-proof-title {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.gd-proof-body {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Separates the proof statement from the "where to go from here" block. */
+.gd-proof-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 16px 0;
+}
+
+/* Sits between .gd-proof-title (24px) and .gd-proof-body (16px) in the
+   hierarchy, so it is its own size rather than reusing either. */
+.gd-proof-section-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #fff;
+}
+
+.gd-proof-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* ------------------------------------------------------------ intro card ---- */
+
+/* Intro card reuses .gd-proof's shell and its bottom-right anchoring; the
+   Figma reference sits 28px from the right edge and 27px from the bottom of
+   the 1600x972 frame, which is what .gd-proof already does to within a few
+   pixels. Only the inset is nudged to match exactly. */
+.gd-intro-card {
+  right: 28px;
+  bottom: 27px;
+  /* Above .gd-start-btn (150) so the "Start guided flow" pill sits behind the
+     card rather than punching through it, as in the Figma reference. */
+  z-index: 161;
+  /* The card is 718px tall at the reference size, so it does not fit a
+     laptop viewport much under 800px. Scroll rather than run off the top. */
+  max-height: calc(100vh - 54px);
+  overflow-y: auto;
+}
+
+/* Dimmed to match the proof card's closer, which uses .gd-scrim's own
+   rgba(0, 0, 0, 0.35) - the intro and the closer are the two full-screen
+   moments and they read as a pair. The layer also blocks clicks, so Start
+   and Close stay the sole exits. */
+.gd-intro-scrim {
+  /* Above .gd-start-btn (150), so the pill behind the card is dimmed with
+     the rest of the screen and stays inert while the card is up. */
+  z-index: 160;
+}
+
+.gd-intro-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 16px 0;
+}
+
+.gd-intro-section-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------- pill button - */
+
+/* The two reusable button components behind both the proof card's actions
+   and .gd-start-btn: Figma's "tertiary button" (filled) and "outline
+   button". Inter, not --gd-font (Noto Sans) - the design system's button
+   label typography is Inter regardless of what surrounds it, and every
+   guide-bearing page already loads Inter via css/styles.css's @font-face. */
+.gd-btn-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 50px;
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-family: "Inter", var(--gd-font);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gd-btn-pill--filled {
+  border: 1px solid #122d6b;
+  background: #ffffff;
+  color: #122d6b;
+}
+
+.gd-btn-pill--filled:hover:not(:disabled) {
+  background: #f2f7f6;
+}
+
+.gd-btn-pill--filled:disabled {
+  background: #ededed;
+  border-color: #b6b2b2;
+  color: #b6b2b2;
+  cursor: not-allowed;
+}
+
+.gd-btn-pill--outline {
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+
+.gd-btn-pill--outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ------------------------------------------------------ start guided flow --- */
+
+/* Lets a customer who clicked "Skip tips" turn the guide back on without
+   reloading - see GUIDE_BUTTON_SCREENS in coach.js for which screens carry
+   it. Colours match the host app's own .btn-tertiary (css/styles.css)
+   rather than the bubble's navy palette, since this button sits directly on
+   the cosmosEMR screen, not inside a bubble - matching it keeps it from
+   looking like a foreign element. */
+.gd-start-btn {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  /* Above .identify-workflow-overlay/-frame (100/101): this button stays
+     reachable while the enroll workflow iframe is open over it - there is
+     no second copy of it inside that iframe. */
+  z-index: 150;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  animation: gd-in 180ms ease-out both;
+}
+
+/* index.html only: clears .itg-menubar (40px tall) plus a 40px gap. */
+.gd-start-btn.gd-has-menubar {
+  bottom: 80px;
+}
+
+/* .gd-btn-pill's own `display: flex` is one class, same specificity as a
+   plain [hidden] override - without an explicit one here, the button would
+   stay visible (and, at z-index 150, still intercept clicks) exactly when
+   coach.js hides it for the proof closer. */
+.gd-start-btn[hidden] {
+  display: none;
+}
+
+.gd-start-btn-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* ------------------------------------------------------------- keyframes ---- */
+
+@keyframes gd-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gd-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes gd-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes gd-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--gd-cyan), 0 0 0 8px rgba(0, 162, 199, 0.18); }
+  50%      { box-shadow: 0 0 0 3px var(--gd-cyan), 0 0 0 12px rgba(0, 162, 199, 0.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-bubble,
+  .gd-proof,
+  .gd-scrim,
+  .gd-start-btn { animation: none; }
+  .gd-ring  { animation: none; }
+}

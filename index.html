@@ -5,29 +5,131 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design Prototypes</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 64px auto; padding: 0 24px; color: #1a1a1a; }
-    h1 { font-size: 40px; margin-bottom: 8px; }
-    p.subtitle { color: #666; margin-top: 0; }
-    ul { list-style: none; padding: 0; }
-    li { padding: 16px 0; border-bottom: 1px solid #eee; }
-    a { color: #0066cc; text-decoration: none; font-weight: 600; }
-    li a {font-size: 28px;}
-    a:hover { text-decoration: underline; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 720px;
+      margin: 64px auto;
+      padding: 0 24px;
+      color: #1a1a1a;
+      background: #fafafa;
+    }
+    h1 {
+      font-size: 40px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #0066cc, #4da3ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p.subtitle { color: #666; margin-top: 0; margin-bottom: 50px; }
 
-
+    .cards { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: #f5f5f5;
+      border: 1px solid #dfdfdf;
+      border-radius: 16px;
+      padding: 30px 32px;
+      transition: all .2s ease-in-out;
+    }
+    .card:hover {
+      border-color: #35578766;
+      box-shadow: 0 4px 10px rgba(53, 87, 135, 0.08);
+      transform: translateY(-1px);
+    }
+    .card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #355787;
+      margin: 0 0 8px;
+    }
+    .card h2 a {
+      color: #355787;
+      text-decoration: underline;
+      text-decoration-color: #35578766;
+    }
+    .card h2 a:hover { text-decoration-color: #355787; }
+    .card p {
+      color: #333;
+      font-size: 15px;
+      margin: 0 0 16px;
+    }
+    .card .chips { display: flex; gap: 10px; align-items: center; }
+    .card .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .card .tag.spec {
+      background: #f0edff;
+      border: 1px solid #bbc5e3;
+      color: #5e3fc2;
+    }
+    .card .tag.spec:hover { background: #e6e0ff; }
+    .card .tag.prototype {
+      background: #e5fcf9;
+      border: 1px solid #72d3a9;
+      color: #108150;
+    }
+    .card .tag.prototype:hover { background: #d7f8f1; }
   </style>
 </head>
+
+
 <body>
+
   <h1>Design Prototypes</h1>
   <p class="subtitle">Personal sandbox for UI/UX prototypes.</p>
-  <ul>
-    <!-- Add a <li><a href="your-prototype/">Prototype name</a></li> entry per prototype -->
-    <li><a href="prototype-account-configuration/index.html">Account Configuration</a><br>
+  <ul class="cards">
+    <!--
+      Add a new entry per prototype:
+      <li class="card">
+        <h2>Project title</h2>
+        <p>Project description</p>
+        <div class="chips">
+          <a class="tag spec" href="your-figma-spec-link" target="_blank" rel="noopener">Figma spec</a>
+          <a class="tag prototype" href="your-prototype/index.html" target="_blank" rel="noopener">View prototype</a>
+        </div>
+      </li>
+    -->
+    <li class="card">
+      <h2>Account Configuration (<a href="https://jira.imprivata.com/browse/PSA-9365" target="_blank" rel="noopener">PSA-9365</a>)</h2>
       <p>Part of the onboarding set (for PA configuration) this is the first part that the user has to configure.</p>
+      <div class="chips">
+        <a class="tag spec" href="https://www.figma.com/design/lEvEisrL5jjXP4qdgRdx1Z/%E2%9D%87%EF%B8%8F-IPA---Admin-Specs?node-id=11369-16371&t=QRZVooBYGGzcD9Rq-0" target="_blank" rel="noopener">Figma spec</a>
+        <a class="tag prototype" href="onboarding-account-configuration/index.html" target="_blank" rel="noopener">View prototype</a>
+      </div>
     </li>
-    <li><a href="prototype-time-of-service/index.html">Account Configuration - time of service</a><br>
+    <li class="card">
+      <h2>Account Configuration - time of service (<a href="https://jira.imprivata.com/browse/PSA-10935" target="_blank" rel="noopener">PSA-10935</a>)</h2>
       <p>Testing the configuration for the PA setup.</p>
+      <div class="chips">
+        <a class="tag spec" href="https://www.figma.com/design/lEvEisrL5jjXP4qdgRdx1Z/%E2%9D%87%EF%B8%8F-IPA---Admin-Specs?node-id=13030-8630&t=QRZVooBYGGzcD9Rq-0" target="_blank" rel="noopener">Figma spec</a>
+        <a class="tag prototype" href="onboarding-time-of-service/index.html" target="_blank" rel="noopener">View prototype</a>
+      </div>
+    </li>
+    <li class="card">
+      <h2>Account Configuration - MyChart (<a href="https://jira.imprivata.com/browse/PSA-10934" target="_blank" rel="noopener">PSA-10934</a>)</h2>
+      <p>Configuration steps for MyChart.</p>
+      <div class="chips">
+        <a class="tag spec" href="https://www.figma.com/design/lEvEisrL5jjXP4qdgRdx1Z/%E2%9D%87%EF%B8%8F-IPA---Admin-Specs?node-id=13079-6765&t=QRZVooBYGGzcD9Rq-0" target="_blank" rel="noopener">Figma spec</a>
+        <a class="tag prototype" href="onboarding-mychart/index.html" target="_blank" rel="noopener">View prototype</a>
+      </div>
+    </li>
+    <li class="card">
+      <h2>Cosmos update (<a href="https://jira.imprivata.com/browse/PSA-9196" target="_blank" rel="noopener">PSA-9196</a>)</h2>
+      <p>PA version of MyChart, where we can preview the provider screens/worflows.</p>
+      <div class="chips">
+        <a class="tag spec" href="https://www.figma.com/design/rcDVrcZWeTAsc9eUkOmcKF/%E2%9D%87%EF%B8%8F-IPA---Client-Specs?node-id=18183-68469&t=tlWyGjBnx0dPxImb-0" target="_blank" rel="noopener">Figma spec</a>
+        <a class="tag prototype" href="demo-experience-prototype/index.html" target="_blank" rel="noopener">View prototype</a>
+      </div>
     </li>
   </ul>
+
+
+
 </body>
 </html>

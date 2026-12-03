@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create the token retrieval record — Patient Access</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Remote Patient Workflows progress">
+      <p class="wizard-stepper__breadcrumb">REMOTE PATIENT WORKFLOWS</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connect MyChart</span>
+        </div>
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Build in Epic</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Add to MyChart</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">4</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Remote enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <span class="audience-tag audience-tag--mychart wizard-card__header-tag">MYCHART</span>
+        <h1>Create the token retrieval record</h1>
+        <p>MyChart uses this E0A record to swap the sign-in code for the patient&#x27;s identity token.</p>
+      </div>
+      <div class="wizard-card__body wizard-card__body--start">
+        <div class="todo">
+          <p class="todo__title todo__title--bold">What to do</p>
+          <ol class="todo__list">
+            <li class="todo__item">In Chronicles, open the E0A database and go to 1. Enter Data › 1. Create/Edit Configuration.</li>
+            <li class="todo__item">Create a record named <strong>Imprivata MyChart Token Retrieval</strong>.<button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="Imprivata MyChart Token Retrieval" data-tooltip="Copy" aria-label="Copy Imprivata MyChart Token Retrieval"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></li>
+            <li class="todo__item">Fill in each screen below, in the order Epic shows them.</li>
+            <li class="todo__item">On <strong>Machine-generated Credentials</strong>, select <strong>Generate JKU</strong>.</li>
+            <li class="todo__item">The remaining screens need no input. Continue through them, then save and exit.</li>
+          </ol>
+        </div>
+        <div class="values-heading-row"><p class="values-heading values-heading--bold">Screen by screen</p><button type="button" class="btn btn-tertiary copy-all" data-copy-all><img class="btn-icon" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /><span>Copy all values</span></button></div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Service Configuration</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Config Type</p><p class="settings-row__value">External Web Service</p></div>
+          <div class="settings-row"><p class="settings-row__label">Module</p><p class="settings-row__value">OAuth2</p></div>
+          <div class="settings-row"><p class="settings-row__label">Description</p><p class="settings-row__value">Imprivata MyChart Verification Token Retrieval</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Description"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">OAuth2.0 Settings</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Client ID</p><p class="settings-row__value" data-bind="clientId"></p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Client ID"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Epic-defined Application ID</p><p class="settings-row__value" data-bind="epicAppId"></p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Epic-defined Application ID"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">OAuth2 Scopes</p>
+          <p class="info-panel__text">Enter all four. Without them, the token has no name, date of birth, or phone, and sign-up can&#x27;t finish.</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Scope 1</p><p class="settings-row__value">openid</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Scope 1"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Scope 2</p><p class="settings-row__value">profile</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Scope 2"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Scope 3</p><p class="settings-row__value">phone</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Scope 3"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Scope 4</p><p class="settings-row__value">email</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Scope 4"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Security Settings</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Encryption</p><p class="settings-row__value">SSL</p></div>
+          <div class="settings-row"><p class="settings-row__label">Authentication</p><p class="settings-row__value">JWT</p></div>
+          <div class="settings-row"><p class="settings-row__label">JWT Signing Creds</p><p class="settings-row__value">Machine-generated</p></div>
+          <div class="settings-row"><p class="settings-row__label">Sign FHIR Bundles</p><p class="settings-row__value">Disabled</p></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Machine-generated Credentials</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Signing Algorithm</p><p class="settings-row__value">RSASSA-PKCS1-v1_5 using SHA-256</p></div>
+          <div class="epic-action"><span class="epic-action__lead">Then select</span><span class="epic-action__button">Generate JKU</span><span class="epic-action__why">This creates the signing key MyChart publishes.</span></div>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" id="back-link" href="create-patient-identifier.html">Back</a>
+          <div class="wizard-actions__group">
+            <a class="btn btn-primary" id="next-btn" href="token-validation.html">Next</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../js/tooltip.js"></script>
+  <script src="../js/wizard-state.js"></script>
+  <script src="../js/copy.js"></script>
+</body>
+</html>

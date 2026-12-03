@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create the Imprivata ID type — Patient Access</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Remote Patient Workflows progress">
+      <p class="wizard-stepper__breadcrumb">REMOTE PATIENT WORKFLOWS</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connect MyChart</span>
+        </div>
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Build in Epic</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Add to MyChart</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">4</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Remote enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <span class="audience-tag audience-tag--him wizard-card__header-tag">HIM</span>
+        <h1>Create the Imprivata ID type</h1>
+        <p>Epic keeps each patient&#x27;s Imprivata ID on their chart in this ID type.</p>
+      </div>
+      <div class="wizard-card__body wizard-card__body--start">
+        <div class="todo">
+          <p class="todo__title todo__title--bold">What to do</p>
+          <ol class="todo__list">
+            <li class="todo__item">In Hyperspace, open <strong>ID Types</strong> and create a new ID type.</li>
+            <li class="todo__item">Enter the values below.</li>
+            <li class="todo__item">Save and activate it using your standard process.</li>
+          </ol>
+        </div>
+        <div class="values-heading-row"><p class="values-heading values-heading--bold">Values to enter</p><button type="button" class="btn btn-tertiary copy-all" data-copy-all><img class="btn-icon" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /><span>Copy all values</span></button></div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">General settings</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Name</p><p class="settings-row__value">Imprivata ID</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Name"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Abbreviation</p><p class="settings-row__value">Impr_ID</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Abbreviation"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Used by INI</p><p class="settings-row__value">EPT</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Used by INI"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Context</p><p class="settings-row__value">SERVICE AREA/LOCATION/FACILITY</p></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Permanent ID settings</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Generation method</p><p class="settings-row__value">User entered</p></div>
+          <div class="settings-row"><p class="settings-row__label">Format prompt text</p><p class="settings-row__value">Permanent IDs cannot include: &lt;&gt;[|</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Format prompt text"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Verification format</p><p class="settings-row__value">Verification</p></div>
+          <div class="settings-row"><p class="settings-row__label">Verification extension</p><p class="settings-row__value">ID VERIFICATION TO ALLOW EVERYTHING</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Verification extension"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">External system settings</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">ID type descriptor</p><p class="settings-row__value">Imprivata ID</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy ID type descriptor"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Issuing authority</p><p class="settings-row__value">IMP</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Issuing authority"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Type</p><p class="settings-row__value">EPI</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Type"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">HL7 root</p><p class="settings-row__value" data-bind="issuerOid"></p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy HL7 root"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" id="back-link" href="identity-setup.html">Back</a>
+          <div class="wizard-actions__group">
+            <a class="btn btn-primary" id="next-btn" href="token-configuration.html">Next</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../js/tooltip.js"></script>
+  <script src="../js/wizard-state.js"></script>
+  <script src="../js/copy.js"></script>
+</body>
+</html>

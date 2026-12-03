@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>cosmosEMR &middot; Add patient</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon-light.svg" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+<script src="../js/reload-guard.js"></script>
+<link rel="stylesheet" href="../css/styles.css?v=30" />
+<link rel="stylesheet" href="../guide/coach.css" />
+<style>
+  #state-dropdown .state-search-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #bfbfbf;
+    border-bottom: none;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    padding: 8px;
+    box-sizing: border-box;
+    z-index: 11;
+  }
+  #state-dropdown.open .state-search-panel {
+    display: block;
+  }
+  #state-dropdown .state-search-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #bfbfbf;
+    border-radius: 3px;
+    font-size: 14px;
+    color: #374151;
+    box-sizing: border-box;
+    display: block;
+  }
+  #state-dropdown .state-search-input:focus {
+    outline: none;
+    border-color: #1e3a6e;
+  }
+  #state-dropdown.open #state-list {
+    top: calc(100% + 4px + 42px);
+    border-top: none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  #state-list li.hidden {
+    display: none;
+  }
+  #state-dropdown .state-search-empty {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px + 42px);
+    left: 0;
+    right: 0;
+    padding: 12px 20px;
+    background: #ffffff;
+    border: 1px solid #bfbfbf;
+    border-top: none;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+    font-size: 14px;
+    color: #8f8f8f;
+    font-style: italic;
+    box-sizing: border-box;
+    z-index: 10;
+  }
+  #state-dropdown.open.no-results .state-search-empty {
+    display: block;
+  }
+  #state-dropdown.open.no-results #state-list {
+    display: none;
+  }
+  .main-wrapper {
+    padding-bottom: 100px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <img class="header-logo" src="../assets/logo-cosmos-icon.svg" alt="cosmosEMR" />
+      <p class="header-title">Patient registrar - CityPoint Healthcare</p>
+      <button type="button" class="header-ichart-btn" id="go-to-ichart-btn">
+        <img src="../assets/icon-ichart-plus.svg" alt="" />
+        <span>Go to iChart</span>
+      </button>
+    </header>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <nav class="tabs-left">
+        <button class="tab-icon-btn" aria-label="Schedule" id="tab-schedule">
+          <img src="../assets/icon-schedule.svg" alt="" />
+          <span class="tooltip">Schedule</span>
+        </button>
+        <button class="tab tab-active" id="tab-add-patient">
+          <img src="../assets/icon-add-patient-active.svg" alt="" />
+          <span>Add patient</span>
+        </button>
+        <button class="tab-icon-btn" aria-label="Identify" id="tab-identify">
+          <img src="../assets/icon-identify-tab.svg" alt="" />
+          <span class="tooltip">Identify</span>
+        </button>
+      </nav>
+
+      <nav class="tabs-right" id="tabs-right"></nav>
+
+      <div class="logout-widget">
+        <div class="logout-btn" id="logout-btn">
+          <img src="../assets/icon-logout.svg" alt="" />
+          <span>Log out</span>
+        </div>
+        <div class="logout-namestrip">
+          <img class="logout-namestrip-tail" src="../assets/rectangle-flag.svg" alt="" />
+          <span>Dr. John Watson</span>
+        </div>
+        <div class="logout-avatar">JW</div>
+      </div>
+    </div>
+
+    <!-- CONTAINER -->
+    <div class="container">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="avatar-block">
+          <img class="profile-photo" src="../assets/profile-photo-empty.svg" alt="Profile" />
+          <div class="avatar-icons-right">
+            <button class="icon-btn icon-btn-round" title="Message"><img src="../assets/icon-button-large.svg" alt="" /></button>
+            <button class="icon-btn icon-btn-round" title="More"><img src="../assets/icon-button-generic.svg" alt="" /></button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="patient-name-block">
+          <p class="patient-name">Name</p>
+          <p class="patient-meta">Sex, Age, DOB</p>
+          <p class="patient-meta">MRN: -------</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-section-title">care team</p>
+          <p class="sidebar-row" id="sidebar-pcp">PCP:</p>
+          <p class="sidebar-row">Alerts:</p>
+          <p class="sidebar-row">Consult codes:</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-section-title">medications</p>
+          <p class="sidebar-row">Infections:</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-section-title">Last visit</p>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-frame">
+        <div class="main-wrapper">
+          <div class="inner-wrapper inner-wrapper-split">
+
+           <div class="inner-column inner-column-primary">
+            <div class="chart-review-header">
+              <div class="chart-review">
+                <h1 class="chart-title">New patient</h1>
+                <p class="chart-subtitle">
+                  Enter the patient's information to <strong>create a record</strong>. Additional details improve matching accuracy.
+                </p>
+              </div>
+              <p class="chart-review-last-updated">Last updated: Today</p>
+            </div>
+
+            <form class="content-area" id="new-patient-form">
+              <div class="name-row">
+                <div class="field" id="field-name-wrap">
+                  <label for="field-name"><span class="mandatory">*</span> First name</label>
+                  <input id="field-name" type="text" placeholder="Jane" value="Isabella" autofocus />
+                  <p class="field-error-message">This field is mandatory</p>
+                </div>
+                <div class="field" id="field-last-name-wrap">
+                  <label for="field-last-name"><span class="mandatory">*</span> Last name</label>
+                  <input id="field-last-name" type="text" placeholder="Doe" value="Johnson" />
+                  <p class="field-error-message">This field is mandatory</p>
+                </div>
+              </div>
+
+              <div class="name-row">
+                <div class="field" id="field-dob-wrap">
+                  <label for="field-dob"><span class="mandatory">*</span> Date of birth</label>
+                  <div class="input-wrap">
+                    <input id="field-dob" type="text" inputmode="numeric" placeholder="mm/dd/yyyy" value="12/12/2000" maxlength="10" />
+                  </div>
+                  <p class="field-error-message">This field is mandatory</p>
+                </div>
+                <div class="field">
+                  <label for="field-mrn">MRN</label>
+                  <input id="field-mrn" type="text" placeholder="174647" />
+                </div>
+              </div>
+
+              <div class="additional-details-divider">
+                <span>Additional details (optional)</span>
+                <div class="divider-flex"></div>
+              </div>
+
+              <div class="additional-details-rows">
+                <div class="name-row">
+                  <div class="field">
+                    <label id="sex-label">Sex</label>
+                    <div class="dropdown" id="sex-dropdown">
+                      <button type="button" class="dropdown-toggle" id="sex-toggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sex-label">
+                        <span id="sex-value" class="is-placeholder">Select one</span>
+                        <img class="dropdown-caret" id="sex-caret" src="../assets/icon-dropdown-caret-down.svg" alt="" />
+                      </button>
+                      <ul class="dropdown-list" id="sex-list" role="listbox" tabindex="-1">
+                        <li role="option" data-value="Male">Male</li>
+                        <li role="option" data-value="Female">Female</li>
+                        <li role="option" data-value="Other" class="active">Other</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="field" id="field-phone-wrap">
+                    <label for="field-phone">Phone</label>
+                    <input id="field-phone" type="text" inputmode="numeric" placeholder="(+1) 123-444-5555" />
+                    <p class="field-error-message">Phone number must have at least 10 digits</p>
+                  </div>
+                </div>
+
+                <div class="name-row">
+                  <div class="field" id="field-email-wrap">
+                    <label for="field-email">Email</label>
+                    <input id="field-email" type="text" inputmode="email" placeholder="name@email.com" />
+                    <p class="field-error-message">Enter the correct format</p>
+                  </div>
+                  <div class="field">
+                    <label for="field-ssn">SSN</label>
+                    <input id="field-ssn" type="text" inputmode="numeric" placeholder="678-45-1234" maxlength="11" />
+                  </div>
+                </div>
+
+                <div class="name-row">
+                  <div class="field">
+                    <label for="field-provider">Provider</label>
+                    <input id="field-provider" type="text" placeholder="Enter a provider" />
+                  </div>
+                  <div class="field">
+                    <label for="field-address1">Address line 1</label>
+                    <input id="field-address1" type="text" placeholder="Street name 3" maxlength="90" />
+                  </div>
+                </div>
+
+                <div class="name-row">
+                  <div class="field">
+                    <label for="field-address2">Address line 2</label>
+                    <input id="field-address2" type="text" placeholder="Suburb" />
+                  </div>
+                  <div class="field">
+                    <label for="field-city">City</label>
+                    <input id="field-city" type="text" placeholder="Enter one" />
+                  </div>
+                </div>
+
+                <div class="name-row">
+                  <div class="field">
+                    <label id="state-label">State</label>
+                    <div class="dropdown" id="state-dropdown">
+                      <button type="button" class="dropdown-toggle" id="state-toggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="state-label">
+                        <span id="state-value">Select</span>
+                        <img class="dropdown-caret" id="state-caret" src="../assets/icon-dropdown-caret-down.svg" alt="" />
+                      </button>
+                      <div class="state-search-panel">
+                        <input id="state-search" class="state-search-input" type="text" placeholder="Search state" autocomplete="off" aria-label="Search state" />
+                      </div>
+                      <div class="state-search-empty">No matches</div>
+                      <ul class="dropdown-list dropdown-list-scroll" id="state-list" role="listbox" tabindex="-1">
+                        <li role="option" data-value="AL">AL</li>
+                        <li role="option" data-value="AK">AK</li>
+                        <li role="option" data-value="AZ">AZ</li>
+                        <li role="option" data-value="AR">AR</li>
+                        <li role="option" data-value="CA">CA</li>
+                        <li role="option" data-value="CO">CO</li>
+                        <li role="option" data-value="CT">CT</li>
+                        <li role="option" data-value="DE">DE</li>
+                        <li role="option" data-value="DC">DC</li>
+                        <li role="option" data-value="FL">FL</li>
+                        <li role="option" data-value="GA">GA</li>
+                        <li role="option" data-value="HI">HI</li>
+                        <li role="option" data-value="ID">ID</li>
+                        <li role="option" data-value="IL">IL</li>
+                        <li role="option" data-value="IN">IN</li>
+                        <li role="option" data-value="IA">IA</li>
+                        <li role="option" data-value="KS">KS</li>
+                        <li role="option" data-value="KY">KY</li>
+                        <li role="option" data-value="LA">LA</li>
+                        <li role="option" data-value="ME">ME</li>
+                        <li role="option" data-value="MD">MD</li>
+                        <li role="option" data-value="MA">MA</li>
+                        <li role="option" data-value="MI">MI</li>
+                        <li role="option" data-value="MN">MN</li>
+                        <li role="option" data-value="MS">MS</li>
+                        <li role="option" data-value="MO">MO</li>
+                        <li role="option" data-value="MT">MT</li>
+                        <li role="option" data-value="NE">NE</li>
+                        <li role="option" data-value="NV">NV</li>
+                        <li role="option" data-value="NH">NH</li>
+                        <li role="option" data-value="NJ">NJ</li>
+                        <li role="option" data-value="NM">NM</li>
+                        <li role="option" data-value="NY">NY</li>
+                        <li role="option" data-value="NC">NC</li>
+                        <li role="option" data-value="ND">ND</li>
+                        <li role="option" data-value="OH">OH</li>
+                        <li role="option" data-value="OK">OK</li>
+                        <li role="option" data-value="OR">OR</li>
+                        <li role="option" data-value="PA">PA</li>
+                        <li role="option" data-value="RI">RI</li>
+                        <li role="option" data-value="SC">SC</li>
+                        <li role="option" data-value="SD">SD</li>
+                        <li role="option" data-value="TN">TN</li>
+                        <li role="option" data-value="TX">TX</li>
+                        <li role="option" data-value="UT">UT</li>
+                        <li role="option" data-value="VT">VT</li>
+                        <li role="option" data-value="VA">VA</li>
+                        <li role="option" data-value="WA">WA</li>
+                        <li role="option" data-value="WV">WV</li>
+                        <li role="option" data-value="WI">WI</li>
+                        <li role="option" data-value="WY">WY</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="field-zip">Zip code</label>
+                    <input id="field-zip" type="text" inputmode="numeric" placeholder="06804" maxlength="5" />
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <div class="buttons-row">
+              <button class="btn-secondary" id="create-btn" type="button">
+                <img class="btn-icon-enabled" src="../assets/icon-create-patient.svg" alt="" />
+                <img class="btn-icon-disabled" src="../assets/icon-create-patient-disabled.svg" alt="" />
+                <span>Create patient</span>
+              </button>
+              <button class="btn-tertiary" id="reset-btn" type="button">
+                <img src="../assets/icon-reset.svg" alt="" />
+                <span>Reset</span>
+              </button>
+            </div>
+           </div>
+
+          </div>
+        </div>
+      </main>
+      <!-- RIGHT SIDEBAR -->
+      <aside class="chart-sidebar">
+        <div class="content-tabs content-tabs--right">
+          <div class="content-tab content-tab-disabled" id="sidebar-tab-reports">Reports</div>
+          <div class="content-tab content-tab-disabled" id="sidebar-tab-visit-reports">Visit reports</div>
+          <button class="content-tab content-tab-active-soft" id="sidebar-tab-talk-track" type="button">Talk track</button>
+        </div>
+        <div class="chart-sidebar-contents" id="sidebar-panel-talk-track">
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">1</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Sign in</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click to simulate a badge tap and sign in.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">2</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Add a patient</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Add patient</strong>. You are creating a new patient the way a registrar would for someone new to your organization.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">3</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Enter a name</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Type the first and last name into the name fields.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">4</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Create the record</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Create</strong>. The record saves the way it does today, and is usable before any biometric is captured.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">5</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Start the enrollment</p>
+              </div>
+            </div>
+            <p class="talk-track-body">On the chart that opens, click <strong>Enroll biometric.</strong></p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">6</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Capture and submit</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Capture</strong> to take the enrollment photo, then check it and click <strong>Submit</strong>. Once the enrollment photo is captured, the patient can use their face to sign in for all future visits.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">7</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Start a visit</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Next appointment</strong>. You are simulating a return visit, and signing in using <strong>Verify</strong>.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">8</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Verify and finish</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Capture</strong>, then click <strong>Done</strong>. Verified in a couple of seconds against the one photo on file for this patient.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">9</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Switch to Identify</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click the <strong>Identify</strong> icon in the left rail.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">10</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Search by face</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Identify</strong>. With no appointment scheduled, <strong>Identify</strong> searches across the entire enrolled population (1:N).</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">11</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Narrow, then confirm</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Type the date of birth shown on the patient&rsquo;s chart, then click <strong>Capture</strong>. The date of birth narrows the search, and the face match confirms the record.</p>
+            <p class="talk-track-body">Optional: <strong>Emergency Search</strong>. Toggle <strong>Emergency Search</strong> on, confirm the prompt, and capture without entering a date of birth. This is for Emergency Department staff identifying an unresponsive patient who cannot provide one, so the patient can be matched to their real record instead of a placeholder &ldquo;Jane or John Doe&rdquo;. Close your eyes as you capture the photo to try it out.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">12</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Open the chart</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Open patient</strong>. The patient&rsquo;s chart opens and registration carries on as normal.</p>
+            <p class="talk-track-body">The patient arrived with no appointment and nothing in hand, and the correct record was pulled up.</p>
+          </div>
+        </div>
+        <div class="talk-track-fade-top" id="talk-track-fade-top" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../js/patient-tab.js"></script>
+  <script src="../js/add-patient.js?v=7"></script>
+  <script>
+    (function () {
+      document.addEventListener("DOMContentLoaded", function () {
+        var dropdown = document.getElementById("state-dropdown");
+        var toggle = document.getElementById("state-toggle");
+        var search = document.getElementById("state-search");
+        var list = document.getElementById("state-list");
+        if (!dropdown || !toggle || !search || !list) return;
+
+        var options = Array.prototype.slice.call(list.querySelectorAll("li[data-value]"));
+
+        function applyFilter() {
+          var q = search.value.trim().toUpperCase();
+          var anyVisible = false;
+          options.forEach(function (li) {
+            var value = (li.getAttribute("data-value") || "").toUpperCase();
+            var match = q === "" || value.indexOf(q) !== -1;
+            li.classList.toggle("hidden", !match);
+            if (match) {
+              anyVisible = true;
+              li.setAttribute("tabindex", "0");
+            } else {
+              li.removeAttribute("tabindex");
+            }
+          });
+          dropdown.classList.toggle("no-results", !anyVisible);
+        }
+
+        function resetFilter() {
+          search.value = "";
+          options.forEach(function (li) {
+            li.classList.remove("hidden");
+            li.removeAttribute("tabindex");
+          });
+          dropdown.classList.remove("no-results");
+        }
+
+        options.forEach(function (li) {
+          li.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              li.click();
+            }
+          });
+        });
+
+        toggle.addEventListener("click", function () {
+          setTimeout(function () {
+            if (dropdown.classList.contains("open")) {
+              search.focus();
+              search.select();
+            } else {
+              resetFilter();
+            }
+          }, 0);
+        });
+
+        search.addEventListener("click", function (e) { e.stopPropagation(); });
+        search.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+        search.addEventListener("input", applyFilter);
+        search.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            var firstVisible = options.filter(function (li) { return !li.classList.contains("hidden"); })[0];
+            if (firstVisible) firstVisible.click();
+          } else if (e.key === "Escape") {
+            resetFilter();
+            toggle.click();
+          }
+        });
+
+        list.addEventListener("click", function () {
+          setTimeout(resetFilter, 0);
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!dropdown.contains(e.target)) resetFilter();
+        });
+      });
+    })();
+  </script>
+  <script src="../guide/coach.js"></script>
+</body>
+</html>

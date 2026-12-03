@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>cosmosEMR &middot; Multiple patients found</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon-light.svg" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+<script src="../js/reload-guard.js"></script>
+<link rel="stylesheet" href="../css/styles.css?v=33" />
+<link rel="stylesheet" href="../guide/coach.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <img class="header-logo" src="../assets/logo-cosmos-icon.svg" alt="cosmosEMR" />
+      <p class="header-title">Patient registrar - CityPoint Healthcare</p>
+      <button type="button" class="header-ichart-btn" id="go-to-ichart-btn">
+        <img src="../assets/icon-ichart-plus.svg" alt="" />
+        <span>Go to iChart</span>
+      </button>
+    </header>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <nav class="tabs-left">
+        <button class="tab-icon-btn" aria-label="Schedule" id="tab-schedule">
+          <img src="../assets/icon-schedule.svg" alt="" />
+          <span class="tooltip">Schedule</span>
+        </button>
+        <button class="tab-icon-btn" aria-label="Add patient" id="tab-add-patient">
+          <img src="../assets/icon-add-patient.svg" alt="" />
+          <span class="tooltip">Add patient</span>
+        </button>
+        <button class="tab tab-active" id="tab-identify">
+          <img src="../assets/icon-identify-tab.svg" alt="" />
+          <span>Identify</span>
+        </button>
+      </nav>
+
+      <nav class="tabs-right" id="tabs-right"></nav>
+
+      <div class="logout-widget">
+        <div class="logout-btn" id="logout-btn">
+          <img src="../assets/icon-logout.svg" alt="" />
+          <span>Log out</span>
+        </div>
+        <div class="logout-namestrip">
+          <img class="logout-namestrip-tail" src="../assets/rectangle-flag.svg" alt="" />
+          <span>Dr. John Watson</span>
+        </div>
+        <div class="logout-avatar">JW</div>
+      </div>
+    </div>
+
+    <!-- CONTAINER -->
+    <div class="container">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="avatar-block">
+          <img class="profile-photo" src="../assets/profile-photo-empty.svg" alt="Profile" />
+          <div class="avatar-icons-right">
+            <button class="icon-btn icon-btn-round" title="Message"><img src="../assets/icon-button-large.svg" alt="" /></button>
+            <button class="icon-btn icon-btn-round" title="More"><img src="../assets/icon-button-generic.svg" alt="" /></button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="btn-identify" id="identify-btn">
+          <img src="../assets/icon-identify-camera.svg" alt="" />
+          <span>Identify</span>
+        </button>
+
+        <div class="patient-name-block">
+          <p class="patient-name">Name</p>
+          <p class="patient-meta">Sex, Age, DOB</p>
+          <p class="patient-meta">MRN: -------</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-section-title">care team</p>
+          <p class="sidebar-row" id="sidebar-pcp">PCP:</p>
+          <p class="sidebar-row">Alerts:</p>
+          <p class="sidebar-row">Consult codes:</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-section-title">medications</p>
+          <p class="sidebar-row">Infections:</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-section-title">Last visit</p>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-frame">
+        <div class="main-wrapper">
+          <div class="inner-wrapper inner-wrapper--full">
+
+            <div class="chart-review-header">
+              <div class="chart-review">
+                <h1 class="chart-title">3 patients found</h1>
+                <p class="chart-subtitle">Search results for MRN: multiple records match</p>
+              </div>
+              <p class="chart-review-last-updated">Last updated: Today</p>
+            </div>
+
+            <p class="multiple-results-subtitle">6 results: select the correct patient record to continue</p>
+
+            <div class="multiple-results-list">
+
+              <div class="patient-result-row">
+                <div class="patient-result-avatar patient-result-avatar--photo">
+                  <img src="../assets/photo-linda-moreno-a.png" alt="Linda Moreno" />
+                </div>
+                <div class="patient-result-info">
+                  <p class="patient-result-name">Linda Moreno</p>
+                  <p class="patient-result-meta">Female · 51Y · DOB 12/16/1974</p>
+                </div>
+                <div class="patient-result-col patient-result-col--mrn">
+                  <p class="patient-result-col-label">MRN</p>
+                  <p class="patient-result-col-value">3872616</p>
+                </div>
+                <div class="patient-result-col patient-result-col--provider">
+                  <p class="patient-result-col-label">Provider</p>
+                  <p class="patient-result-col-value">Dr. John Watson</p>
+                </div>
+                <button class="btn-select-patient" type="button">Select</button>
+              </div>
+
+              <div class="patient-result-row">
+                <div class="patient-result-avatar patient-result-avatar--photo">
+                  <img src="../assets/photo-linda-moreno-a.png" alt="Linda Moreno" />
+                </div>
+                <div class="patient-result-info">
+                  <p class="patient-result-name">Linda Moreno</p>
+                  <p class="patient-result-meta">Female · 51Y · DOB 12/16/1974</p>
+                </div>
+                <div class="patient-result-col patient-result-col--mrn">
+                  <p class="patient-result-col-label">MRN</p>
+                  <p class="patient-result-col-value">86746363FF79</p>
+                </div>
+                <div class="patient-result-col patient-result-col--provider">
+                  <p class="patient-result-col-label">Provider</p>
+                  <p class="patient-result-col-value">Dr. John Watson</p>
+                </div>
+                <button class="btn-select-patient" type="button">Select</button>
+              </div>
+
+              <div class="patient-result-row">
+                <div class="patient-result-avatar patient-result-avatar--photo">
+                  <img src="../assets/photo-linda-moreno-b.png" alt="Linda Moreno" />
+                </div>
+                <div class="patient-result-info">
+                  <p class="patient-result-name">Linda Moreno</p>
+                  <p class="patient-result-meta">Female · 51Y · DOB 12/16/1974</p>
+                </div>
+                <div class="patient-result-col patient-result-col--mrn">
+                  <p class="patient-result-col-label">MRN</p>
+                  <p class="patient-result-col-value">735264545</p>
+                </div>
+                <div class="patient-result-col patient-result-col--provider">
+                  <p class="patient-result-col-label">Provider</p>
+                  <p class="patient-result-col-value">Dr. John Watson</p>
+                </div>
+                <button class="btn-select-patient" type="button">Select</button>
+              </div>
+
+            </div>
+
+            <div class="buttons-row">
+              <button class="btn-secondary-large" id="back-to-search-btn" type="button">Back to search</button>
+            </div>
+
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="chart-sidebar">
+        <div class="content-tabs content-tabs--right">
+          <div class="content-tab content-tab-disabled" id="sidebar-tab-reports">Reports</div>
+          <div class="content-tab content-tab-disabled" id="sidebar-tab-visit-reports">Visit reports</div>
+          <button class="content-tab content-tab-active-soft" id="sidebar-tab-talk-track" type="button">Talk track</button>
+        </div>
+        <div class="chart-sidebar-contents" id="sidebar-panel-talk-track">
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">1</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Sign in</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click to simulate a badge tap and sign in.</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">2</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Add a patient</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Add patient</strong>. You are creating a new patient the way a registrar would for someone new to your organization.</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">3</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Enter a name</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Type the first and last name into the name fields.</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">4</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Create the record</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Create</strong>. The record saves the way it does today, and is usable before any biometric is captured.</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">5</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Start the enrollment</p>
+              </div>
+            </div>
+            <p class="talk-track-body">On the chart that opens, click <strong>Enroll biometric.</strong></p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">6</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Capture and submit</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Capture</strong> to take the enrollment photo, then check it and click <strong>Submit</strong>. Once the enrollment photo is captured, the patient can use their face to sign in for all future visits.</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">7</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Start a visit</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Next appointment</strong>. You are simulating a return visit, and signing in using <strong>Verify</strong>.</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">8</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Verify and finish</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Capture</strong>, then click <strong>Done</strong>. Verified in a couple of seconds against the one photo on file for this patient.</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">9</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Switch to Identify</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click the <strong>Identify</strong> icon in the left rail.</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">10</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Search by face</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Identify</strong>. With no appointment scheduled, <strong>Identify</strong> searches across the entire enrolled population (1:N).</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">11</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Narrow, then confirm</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Type the date of birth shown on the patient&rsquo;s chart, then click <strong>Capture</strong>. The date of birth narrows the search, and the face match confirms the record.</p>
+            <p class="talk-track-body">Optional: <strong>Emergency Search</strong>. Toggle <strong>Emergency Search</strong> on, confirm the prompt, and capture without entering a date of birth. This is for Emergency Department staff identifying an unresponsive patient who cannot provide one, so the patient can be matched to their real record instead of a placeholder &ldquo;Jane or John Doe&rdquo;. Close your eyes as you capture the photo to try it out.</p>
+          </div>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">12</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Open the chart</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Open patient</strong>. The patient&rsquo;s chart opens and registration carries on as normal.</p>
+            <p class="talk-track-body">The patient arrived with no appointment and nothing in hand, and the correct record was pulled up.</p>
+          </div>
+        </div>
+        <div class="talk-track-fade-top" id="talk-track-fade-top" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../js/patient-tab.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('back-to-search-btn').addEventListener('click', function () {
+        window.location.href = 'identify.html';
+      });
+
+      document.querySelectorAll('.btn-select-patient').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          window.PatientTab.setBiometricEnrolled(true, window.PatientTab.LINDA_ID);
+          window.PatientTab.open(window.PatientTab.LINDA_ID, 'Linda Moreno', 'patient-demographics.html');
+          window.location.href = 'patient-demographics.html';
+        });
+      });
+
+      document.getElementById('tab-schedule').addEventListener('click', function () {
+        window.location.href = 'schedule.html';
+      });
+      document.getElementById('tab-add-patient').addEventListener('click', function () {
+        window.location.href = 'add-patient.html';
+      });
+      document.getElementById('tab-identify').addEventListener('click', function () {
+        window.location.href = 'identify.html';
+      });
+    });
+  </script>
+  <script src="../guide/coach.js"></script>
+</body>
+</html>

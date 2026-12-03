@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Glyph/Portal" clip-path="url(#clip0_0_81)">
+<g id="Portal">
+<path d="M13 13H3V12H13V13Z" fill="#333333"/>
+<path d="M7 4.25V6.75L5 8L3 6.75V4.25L5 3L7 4.25Z" fill="#333333"/>
+<path d="M16 15C16 15.5523 15.5523 16 15 16H1C0.447715 16 0 15.5523 0 15V1C0 0.447715 0.447715 0 1 0H15C15.5523 0 16 0.447715 16 1V15ZM1 15H15V5H8V3.75L5 2L2 3.75V5H1V15Z" fill-rule="evenodd" clip-rule="evenodd" fill="#333333"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_81">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

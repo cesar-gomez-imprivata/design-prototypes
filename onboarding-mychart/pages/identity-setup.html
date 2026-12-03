@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where do patients sign in to MyChart? — Patient Access</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Remote Patient Workflows progress">
+      <p class="wizard-stepper__breadcrumb">REMOTE PATIENT WORKFLOWS</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connect MyChart</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Build in Epic</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Add to MyChart</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">4</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Remote enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <span class="audience-tag audience-tag--mychart wizard-card__header-tag">MYCHART</span>
+        <h1>Where do patients sign in to MyChart?</h1>
+        <p>Give us your non-production MyChart address. We register it with Patient Access.</p>
+      </div>
+      <div class="wizard-card__body wizard-card__body--start">
+        <div class="field field--full field--reserved" id="mychartUrl-field">
+          <label for="mychartUrl">MyChart URL</label>
+          <input type="text" id="mychartUrl" placeholder="https://mychart.example-health.org/MyChart" autocomplete="off" />
+          <span class="field__hint">Must be a page from your non-production MyChart. We keep only the base address.</span>
+          <span class="field__error">Enter a full https address, for example https://mychart.example-health.org/MyChart</span>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <div class="info-panel__title-row">
+            <img class="info-panel__icon" src="../assets/icon-info.svg" alt="" aria-hidden="true" />
+            <p class="info-panel__title">Not sure where to find it?</p>
+          </div>
+          <p class="info-panel__text">Your Epic MyChart team can give you this. It's the address patients use to sign in.</p>
+          <p class="info-panel__text">Use the same non-production Epic environment as the Interconnect server you connected.</p>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" id="back-link" href="../index.html">Back</a>
+          <div class="wizard-actions__group">
+            <a class="btn btn-primary" id="next-btn" href="create-patient-identifier.html">Continue</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../js/tooltip.js"></script>
+  <script src="../js/wizard-state.js"></script>
+  <script src="../js/identity-setup.js"></script>
+</body>
+</html>

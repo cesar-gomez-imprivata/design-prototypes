@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create the Imprivata identity provider — Patient Access</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Remote Patient Workflows progress">
+      <p class="wizard-stepper__breadcrumb">REMOTE PATIENT WORKFLOWS</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connect MyChart</span>
+        </div>
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Build in Epic</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Add to MyChart</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">4</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Remote enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <span class="audience-tag audience-tag--mychart wizard-card__header-tag">MYCHART</span>
+        <h1>Create the Imprivata identity provider</h1>
+        <p>This FDI record links both E0A records and maps what we send to fields in Epic.</p>
+      </div>
+      <div class="wizard-card__body wizard-card__body--start">
+        <div class="todo">
+          <p class="todo__title todo__title--bold">What to do</p>
+          <ol class="todo__list">
+            <li class="todo__item">In Chronicles, switch databases to <strong>FDI</strong> and go to <strong>1. Enter Data › 1. Create/Edit Integration</strong>.</li>
+            <li class="todo__item">Create a record named <strong>Imprivata MyChart Verification</strong>.<button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="Imprivata MyChart Verification" data-tooltip="Copy" aria-label="Copy Imprivata MyChart Verification"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></li>
+            <li class="todo__item">Fill in each screen below.</li>
+            <li class="todo__item">Save.</li>
+          </ol>
+        </div>
+        <div class="values-heading-row"><p class="values-heading values-heading--bold">Screen by screen</p><button type="button" class="btn btn-tertiary copy-all" data-copy-all><img class="btn-icon" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /><span>Copy all values</span></button></div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Basic Information</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Integration type</p><p class="settings-row__value">16-MyChart OIDC ID</p></div>
+          <div class="settings-row"><p class="settings-row__label">Record type</p><p class="settings-row__value">2 - Installation</p></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">OIDC ID Verification Provider</p>
+          <p class="info-panel__text">Patients see the friendly name in MyChart: <strong>Verify with ID</strong> and <strong>You have successfully verified your identity with ID.</strong></p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">MODEL</p><p class="settings-row__value">18-OIDC ID Verification Provider Model</p></div>
+          <div class="settings-row"><p class="settings-row__label">Auditing client ID</p><p class="settings-row__value" data-bind="epicAppId"></p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Auditing client ID"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Token retrieval record <span class="typeahead-hint">Type ahead</span></p><p class="settings-row__value">Imprivata MyChart Token Retrieval</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Token retrieval record"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Token validation record <span class="typeahead-hint">Type ahead</span></p><p class="settings-row__value">Imprivata MyChart Token Validation</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Token validation record"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Patient friendly name</p><p class="settings-row__value">ID</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Patient friendly name"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Claim mapping</p>
+          <div class="claims-table" role="table" aria-label="Claim mapping"><div class="claims-table__row claims-table__row--head"><span>Claim name</span><span>Epic concept <span class="typeahead-hint">Type ahead</span></span><span>Custom IIT <span class="typeahead-hint">Type ahead</span></span></div><div class="claims-table__row"><span class="claims-table__claim"><span class="claims-table__claim-text">email</span><button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="email" data-tooltip="Copy" aria-label="Copy email"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></span><span>Email Address</span><span></span></div><div class="claims-table__row"><span class="claims-table__claim"><span class="claims-table__claim-text">birthdate</span><button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="birthdate" data-tooltip="Copy" aria-label="Copy birthdate"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></span><span>ISO 8601 Date of Birth</span><span></span></div><div class="claims-table__row"><span class="claims-table__claim"><span class="claims-table__claim-text">name</span><button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="name" data-tooltip="Copy" aria-label="Copy name"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></span><span>Full Name</span><span></span></div><div class="claims-table__row"><span class="claims-table__claim"><span class="claims-table__claim-text">given_name</span><button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="given_name" data-tooltip="Copy" aria-label="Copy given_name"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></span><span>First Name</span><span></span></div><div class="claims-table__row"><span class="claims-table__claim"><span class="claims-table__claim-text">family_name</span><button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="family_name" data-tooltip="Copy" aria-label="Copy family_name"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></span><span>Last Name</span><span></span></div><div class="claims-table__row"><span class="claims-table__claim"><span class="claims-table__claim-text">gender</span><button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="gender" data-tooltip="Copy" aria-label="Copy gender"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></span><span>Legal Sex</span><span></span></div><div class="claims-table__row"><span class="claims-table__claim"><span class="claims-table__claim-text">phone_number</span><button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="phone_number" data-tooltip="Copy" aria-label="Copy phone_number"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></span><span>Mobile Phone Number</span><span></span></div><div class="claims-table__row"><span class="claims-table__claim"><span class="claims-table__claim-text">phone_number_verified</span><button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="phone_number_verified" data-tooltip="Copy" aria-label="Copy phone_number_verified"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></span><span>Phone Number Verified</span><span></span></div><div class="claims-table__row"><span class="claims-table__claim"><span class="claims-table__claim-text">sub</span><button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="sub" data-tooltip="Copy" aria-label="Copy sub"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></span><span>Issuer ID</span><span>Imprivata ID</span></div></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">OIDC MyChart Scopes</p>
+          <p class="info-panel__text">The same four scopes as on the token retrieval record.</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Scope 1</p><p class="settings-row__value">openid</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Scope 1"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Scope 2</p><p class="settings-row__value">profile</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Scope 2"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Scope 3</p><p class="settings-row__value">phone</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Scope 3"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label">Scope 4</p><p class="settings-row__value">email</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Scope 4"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" id="back-link" href="token-validation.html">Back</a>
+          <div class="wizard-actions__group">
+            <a class="btn btn-primary" id="next-btn" href="system-definitions.html">Next</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../js/tooltip.js"></script>
+  <script src="../js/wizard-state.js"></script>
+  <script src="../js/copy.js"></script>
+</body>
+</html>

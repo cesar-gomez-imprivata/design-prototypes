@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Patient Access &middot; Enroll Patient</title>
+<link rel="stylesheet" href="css/enroll.css?v=62" />
+<link rel="stylesheet" href="../guide/coach.css" />
+</head>
+<body>
+  <div class="app-window">
+
+    <!-- OS-style window bar -->
+    <div class="window-bar">
+      <div class="window-brand" aria-label="Imprivata Patient Access">
+        <img class="window-brand-logo" src="assets/logo-imprivata-full-sm.svg" alt="" />
+        <span class="window-brand-title">Patient Access</span>
+      </div>
+      <div class="window-controls">
+        <button class="win-btn win-btn-minimize" aria-label="Minimize">
+          <img src="assets/window-minimize.svg" alt="" />
+        </button>
+        <button class="win-btn win-btn-maximize" aria-label="Maximize">
+          <img src="assets/window-maximize.svg" alt="" />
+        </button>
+        <button class="win-btn win-btn-close" aria-label="Close">
+          <img src="assets/window-close.svg" alt="" />
+        </button>
+      </div>
+    </div>
+
+    <!-- App header -->
+    <header class="app-header">
+      <h1 class="app-header-title">Patient Access</h1>
+      <div class="header-actions camera-select-wrap" id="camera-select-wrap">
+        <div class="camera-btn-wrap">
+          <button class="camera-select-btn" id="camera-select-btn" aria-label="Select camera" aria-haspopup="listbox" aria-expanded="false">
+            <img src="assets/icon-camera-replace.svg" alt="" />
+          </button>
+          <div class="camera-tooltip" role="tooltip">Select camera</div>
+        </div>
+        <button class="notification-btn" aria-label="Notifications">
+          <img src="assets/notification-bell.svg" alt="" />
+        </button>
+        <div class="camera-select-menu" id="camera-select-menu" role="listbox" aria-label="Select camera" hidden>
+          <button class="camera-menu-item" role="option" aria-selected="false" data-camera="integrated">Integrated webcam</button>
+          <button class="camera-menu-item camera-menu-item--selected" role="option" aria-selected="true" data-camera="lifecam">Microsoft LifeCam HD-3000</button>
+          <button class="camera-menu-item" role="option" aria-selected="false" data-camera="obs-virtual">OBS Virtual Camera</button>
+          <button class="camera-menu-item" role="option" aria-selected="false" data-camera="usb-front">USB Video Device (Current)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Launching screen -->
+    <div class="launching-screen" id="launching-screen" role="status" aria-live="polite">
+      <div class="launching-inner">
+        <img class="launching-spinner" src="assets/spinner.svg" alt="" />
+        <p class="launching-label">Loading</p>
+      </div>
+    </div>
+
+    <!-- Page title -->
+    <div class="page-title">
+      <h2 id="page-title-text">Enroll Patient</h2>
+    </div>
+
+    <!-- Content area -->
+    <main class="content">
+      <aside class="left-panel">
+        <article class="patient-card" id="patient-card">
+          <div class="patient-card-header">
+            <p class="patient-name" id="pc-name">Moreno, Linda</p>
+            <p class="patient-dob" id="pc-dob">12/16/1974 (52 yrs)</p>
+          </div>
+          <div class="patient-card-body">
+            <div class="patient-row">
+              <div class="patient-address">
+                <img class="pc-icon" src="assets/icon-location.svg" alt="" />
+                <p id="pc-address">456 Maple Avenue Apartment 5432 B2 Bristol, MA 05544</p>
+              </div>
+              <div class="patient-mrn">
+                <span id="pc-mrn">MRN:3872616</span>
+                <button class="copy-btn" aria-label="Copy MRN">
+                  <img src="assets/icon-copy.svg" alt="" />
+                </button>
+              </div>
+            </div>
+            <div class="patient-row">
+              <div class="patient-contact">
+                <img class="pc-icon" src="assets/icon-email.svg" alt="" />
+                <p id="pc-email">lmoreno@mail.com</p>
+              </div>
+              <div class="patient-contact">
+                <img class="pc-icon" src="assets/icon-phone.svg" alt="" />
+                <p id="pc-phone">123-456-7891</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="photo-tips-banner" id="photo-tips-banner" role="note" hidden>
+          <div class="photo-tips-banner-icon" aria-hidden="true">
+            <img src="assets/icon-caution.svg" alt="" width="32" height="32" />
+          </div>
+          <div class="photo-tips-banner-body">
+            <p class="photo-tips-banner-title">Suggestions for taking best photo</p>
+            <ul class="photo-tips-banner-list">
+              <li>Ensure face is centered in the frame.</li>
+              <li>Remove hats, glasses, or any face obstruction.</li>
+              <li>Ensure there is proper lighting.</li>
+              <li>Ensure there are no other people in the frame.</li>
+            </ul>
+          </div>
+          <button class="photo-tips-banner-close" id="photo-tips-banner-close" type="button" aria-label="Dismiss">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L7 7M7 1L1 7" stroke="#808080" stroke-width="1.03" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </aside>
+
+        <aside class="check-in-banner" id="check-in-banner" role="note" hidden>
+          <div class="check-in-banner-icon" aria-hidden="true">
+            <img src="assets/icon-caution-orange.svg" alt="" width="32" height="32" />
+          </div>
+          <div class="check-in-banner-body">
+            <p class="check-in-banner-title">Patient not enrolled</p>
+            <p class="check-in-banner-description">Check ID and capture photo to enroll patient.</p>
+          </div>
+          <button class="check-in-banner-close" id="check-in-banner-close" type="button" aria-label="Dismiss">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L7 7M7 1L1 7" stroke="#da7704" stroke-width="1.03" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </aside>
+      </aside>
+
+      <section class="right-panel">
+        <div class="loader" id="loader" role="status" aria-live="polite">
+          <img class="spinner" src="assets/spinner.svg" alt="Enrolling patient" />
+        </div>
+        <div class="capture-panel" id="capture-panel" hidden>
+          <div class="video-feed" aria-label="Live camera feed">
+            <video class="video-feed-media" loop muted playsinline preload="auto" poster="assets/linda-moreno.png">
+              <source src="assets/linda-moreno-video.mp4" type="video/mp4" />
+            </video>
+            <img class="face-alignment-guide" src="assets/face-alignment-guide.svg" alt="" />
+            <div class="photo-crop-box" aria-hidden="true"></div>
+            <img class="processing-spinner" src="assets/spinner.svg" alt="" />
+            <div class="liveness-feedback" role="status">Capturing image, hold still</div>
+          </div>
+          <button class="btn-primary capture-btn" id="capture-btn" type="button">
+            <img class="capture-icon" src="assets/icon-photo.svg" alt="" />
+            <span>Capture</span>
+          </button>
+          <div class="capture-end-actions" id="capture-end-actions">
+            <button class="btn-secondary recapture-btn" id="recapture-btn" type="button">
+              <svg class="capture-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12.5 0L18.75 4.375L12.5 8.75V5H5C3.61929 5 2.5 6.11929 2.5 7.5V10H1.25V7.5C1.25 5.42893 2.92893 3.75 5 3.75H12.5V0Z"/>
+                <path d="M7.5 11.25V15H15C16.3807 15 17.5 13.8807 17.5 12.5V10H18.75V12.5C18.75 14.5711 17.0711 16.25 15 16.25H7.5V20L1.25 15.625L7.5 11.25Z"/>
+              </svg>
+              <span>Recapture</span>
+            </button>
+            <button class="btn-primary submit-btn" id="submit-btn" type="button">
+              <img class="capture-icon" src="assets/icon-photo.svg" alt="" />
+              <span>Submit</span>
+            </button>
+          </div>
+          <button class="btn-primary done-btn" id="done-btn" type="button">
+            <span>Done</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="success-banner" id="success-banner" role="status" aria-live="polite" hidden>
+      <div class="success-banner-icon" aria-hidden="true">
+        <img src="assets/icon-success.svg" alt="" />
+      </div>
+      <div class="success-banner-content">
+        <p class="success-banner-title">Patient successfully enrolled</p>
+        <p class="success-banner-description">This window will close in 2 seconds, click anywhere or press any key to close now</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-logo" aria-label="Imprivata Patient Access">
+        <div class="footer-logo-mark">
+          <img class="logo-mark" src="assets/logo-imprivata-mark.svg" alt="" />
+          <img class="logo-wordmark" src="assets/logo-imprivata-wordmark.svg" alt="" />
+        </div>
+        <p class="footer-logo-caption">Patient Access</p>
+      </div>
+      <button class="site-link" id="site-link" type="button">
+        <span class="site-link-label">123 - Boston Medical Center</span>
+        <img src="assets/icon-edit.svg" alt="" />
+      </button>
+    </footer>
+
+    <!-- Select location modal -->
+    <div class="modal-overlay" id="location-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="location-modal-title" aria-describedby="location-modal-desc">
+        <div class="modal-header">
+          <h3 class="modal-title" id="location-modal-title">Select location</h3>
+          <p class="modal-description" id="location-modal-desc">Select the location for this machine</p>
+          <button class="modal-close" type="button" id="location-modal-close" aria-label="Close">
+            <img src="assets/window-close.svg" alt="" />
+          </button>
+        </div>
+        <div class="field">
+          <label class="field-label" for="location-select">Department</label>
+          <div class="field-select-wrap">
+            <div class="field-select" id="location-select" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="location-dropdown">
+              <input
+                type="text"
+                id="location-select-input"
+                class="field-select-input"
+                placeholder="123 - Boston Medical Center"
+                autocomplete="off"
+                autocorrect="off"
+                spellcheck="false"
+                aria-autocomplete="inline"
+                aria-controls="location-dropdown"
+              />
+              <div class="field-select-ghost" id="location-select-ghost" aria-hidden="true"><span class="field-select-ghost-typed"></span><span class="field-select-ghost-suffix"></span></div>
+              <img class="field-select-caret" src="assets/icon-caret-down.svg" alt="" />
+            </div>
+            <ul class="field-dropdown" id="location-dropdown" role="listbox" hidden>
+              <li class="field-dropdown-item" role="option" tabindex="0" aria-selected="true" data-value="123 - Boston Medical Center">
+                <p class="field-dropdown-title">123 - Boston Medical Center</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> Waltham Imaging</p>
+                  <p><strong>Specialty:</strong> Radiology</p>
+                  <p><strong>Location:</strong> Maguire Alliance Waltham</p>
+                  <p><strong>Service Area:</strong> Maguire Memorial</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="476 - Maplewood Health Center">
+                <p class="field-dropdown-title">476 - Maplewood Health Center</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> Waltham Imaging Services</p>
+                  <p><strong>Specialty:</strong> Diagnostic Radiology</p>
+                  <p><strong>Location:</strong> Waltham Medical Alliance</p>
+                  <p><strong>Service Area:</strong> Maplewood Memorial Hospital</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="9876 - Oakwood Wellness Center">
+                <p class="field-dropdown-title">9876 - Oakwood Wellness Center</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> Brookline Imaging Services</p>
+                  <p><strong>Specialty:</strong> Advanced Radiology</p>
+                  <p><strong>Location:</strong> Brookline Medical Alliance</p>
+                  <p><strong>Service Area:</strong> Oakwood Memorial Hospital</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="1234 - Pine Hill Health Clinic">
+                <p class="field-dropdown-title">1234 - Pine Hill Health Clinic</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> Pine Hill Diagnostics</p>
+                  <p><strong>Specialty:</strong> Comprehensive Lab Services</p>
+                  <p><strong>Location:</strong> Pine Hill Community Health Center</p>
+                  <p><strong>Service Area:</strong> Pine Valley Regional Hospital</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="5678 - Maple Grove Therapy Center">
+                <p class="field-dropdown-title">5678 - Maple Grove Therapy Center</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> Maple Grove Counseling Services</p>
+                  <p><strong>Specialty:</strong> Mental Health Therapy</p>
+                  <p><strong>Location:</strong> Maple Grove Wellness Facility</p>
+                  <p><strong>Service Area:</strong> Maplewood County Health System</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="4321 - Cedar Ridge Rehabilitation">
+                <p class="field-dropdown-title">4321 - Cedar Ridge Rehabilitation</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> Cedar Ridge Recovery Services</p>
+                  <p><strong>Specialty:</strong> Physical Rehabilitation</p>
+                  <p><strong>Location:</strong> Cedar Ridge Medical Center</p>
+                  <p><strong>Service Area:</strong> Cedar Valley Health Network</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="8765 - Willow Springs Family Practice">
+                <p class="field-dropdown-title">8765 - Willow Springs Family Practice</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> Willow Springs Primary Care</p>
+                  <p><strong>Specialty:</strong> Family Medicine</p>
+                  <p><strong>Location:</strong> Willow Springs Family Health Center</p>
+                  <p><strong>Service Area:</strong> Willow Creek Hospital</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="1357 - Birchwood Pediatric Clinic">
+                <p class="field-dropdown-title">1357 - Birchwood Pediatric Clinic</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> Birchwood Children's Health</p>
+                  <p><strong>Specialty:</strong> Pediatric Care</p>
+                  <p><strong>Location:</strong> Birchwood Medical Plaza</p>
+                  <p><strong>Service Area:</strong> Birchwood Community Hospital</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="1589 - Cedar Valley Children's Hospital">
+                <p class="field-dropdown-title">1589 - Cedar Valley Children's Hospital</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 2754 - Oakwood Family Practice</p>
+                  <p><strong>Specialty:</strong> Family Medicine</p>
+                  <p><strong>Location:</strong> Oakwood Health Complex</p>
+                  <p><strong>Service Area:</strong> Cedar Valley Region</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="1642 - Willow Creek Urgent Care">
+                <p class="field-dropdown-title">1642 - Willow Creek Urgent Care</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 2890 - Pine Hill Health Services</p>
+                  <p><strong>Specialty:</strong> Urgent Medical Care</p>
+                  <p><strong>Location:</strong> Willow Creek Plaza</p>
+                  <p><strong>Service Area:</strong> Pine Hill District</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="1735 - Maple Leaf Health Center">
+                <p class="field-dropdown-title">1735 - Maple Leaf Health Center</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 2983 - Elm Street Family Clinic</p>
+                  <p><strong>Specialty:</strong> General Practice</p>
+                  <p><strong>Location:</strong> Maple Leaf Center</p>
+                  <p><strong>Service Area:</strong> Elm Street Neighborhood</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="1821 - Spruce Grove Children's Clinic">
+                <p class="field-dropdown-title">1821 - Spruce Grove Children's Clinic</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 3032 - Cherry Blossom Health Facility</p>
+                  <p><strong>Specialty:</strong> Child Health Services</p>
+                  <p><strong>Location:</strong> Spruce Grove Tower</p>
+                  <p><strong>Service Area:</strong> Cherry Blossom Area</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="1904 - Redwood Family Care Center">
+                <p class="field-dropdown-title">1904 - Redwood Family Care Center</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 3150 - Fir Lane Wellness Clinic</p>
+                  <p><strong>Specialty:</strong> Integrated Family Health</p>
+                  <p><strong>Location:</strong> Redwood Square</p>
+                  <p><strong>Service Area:</strong> Fir Lane Community</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="2460 - Cedar Ridge Women's Health">
+                <p class="field-dropdown-title">2460 - Cedar Ridge Women's Health</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 3579 - Oak Valley Senior Care</p>
+                  <p><strong>Specialty:</strong> Women's Health</p>
+                  <p><strong>Location:</strong> Cedar Ridge Health Complex</p>
+                  <p><strong>Service Area:</strong> Cedar Valley Neighborhood</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="3784 - Pine Street Urgent Care">
+                <p class="field-dropdown-title">3784 - Pine Street Urgent Care</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 4821 - Willow Creek Rehabilitation Center</p>
+                  <p><strong>Specialty:</strong> Urgent Care</p>
+                  <p><strong>Location:</strong> Pine Street Medical Center</p>
+                  <p><strong>Service Area:</strong> Pinewood District</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="8901 - Elmwood Dental Associates">
+                <p class="field-dropdown-title">8901 - Elmwood Dental Associates</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 5382 - Brookside Mental Health Services</p>
+                  <p><strong>Specialty:</strong> Dental Care</p>
+                  <p><strong>Location:</strong> Elmwood Dental Plaza</p>
+                  <p><strong>Service Area:</strong> Elmwood Community</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="8901 - Maplewood Dental Group">
+                <p class="field-dropdown-title">8901 - Maplewood Dental Group</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 5382 - Riverbend Behavioral Health</p>
+                  <p><strong>Specialty:</strong> Oral Health Services</p>
+                  <p><strong>Location:</strong> Maplewood Dental Center</p>
+                  <p><strong>Service Area:</strong> Maplewood Neighborhood</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="6573 - Riverbend Orthopedic Clinic">
+                <p class="field-dropdown-title">6573 - Riverbend Orthopedic Clinic</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 4920 - Valley View Allergy Specialists</p>
+                  <p><strong>Specialty:</strong> Orthopedics</p>
+                  <p><strong>Location:</strong> Riverbend Medical Center</p>
+                  <p><strong>Service Area:</strong> Riverbend Region</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="2345 - Sunnydale Cosmetic Surgery">
+                <p class="field-dropdown-title">2345 - Sunnydale Cosmetic Surgery</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Center:</strong> 8765 - Horizon Men's Health Clinic</p>
+                  <p><strong>Specialty:</strong> Cosmetic Surgery</p>
+                  <p><strong>Location:</strong> Sunnydale Health Building</p>
+                  <p><strong>Service Area:</strong> Sunnydale Area</p>
+                </div>
+              </li>
+              <li class="field-dropdown-item" role="option" tabindex="0" data-value="1010 - Lexington Health Center">
+                <p class="field-dropdown-title">1010 - Lexington Health Center</p>
+                <div class="field-dropdown-details">
+                  <p><strong>Specialty:</strong> Oncology</p>
+                  <p><strong>Location:</strong> Metro Alliance East</p>
+                  <p><strong>Service Area:</strong> Metro Memorial</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-primary" type="button" id="location-modal-select">
+            <span>Select</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/enroll.js?v=29"></script>
+  <script src="js/notifications.js?v=1"></script>
+  <script src="js/location-picker.js?v=3"></script>
+  <script src="../guide/coach.js"></script>
+</body>
+</html>

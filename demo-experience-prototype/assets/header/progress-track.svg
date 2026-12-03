@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="614" height="12" viewBox="0 0 614 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Progress">
+<path d="M0 6C0 2.68629 2.68629 0 6 0H608C611.314 0 614 2.68629 614 6V6C614 9.31371 611.314 12 608 12H6.00001C2.6863 12 0 9.31371 0 6V6Z" fill="#E6E6E6"/>
+<path id="progress indicator" d="M0 0H70V12H0V0Z" fill="#426DA9"/>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon phone">
+<path id="Union" fill-rule="evenodd" clip-rule="evenodd" d="M13 14L13 2C13 0.895431 12.1046 0 11 0H5C3.89543 0 3 0.89543 3 2V14C3 15.1046 3.89543 16 5 16H11C12.1046 16 13 15.1046 13 14ZM12 2C12 1.44772 11.5523 1 11 1L5 1C4.44772 1 4 1.44771 4 2L4 12H12L12 2ZM8.75 14.0938C8.75 14.508 8.41421 14.8438 8 14.8438C7.58579 14.8438 7.25 14.508 7.25 14.0938C7.25 13.6795 7.58579 13.3438 8 13.3438C8.41421 13.3438 8.75 13.6795 8.75 14.0938Z" fill="var(--fill-0, #316A8E)"/>
+</g>
+</svg>

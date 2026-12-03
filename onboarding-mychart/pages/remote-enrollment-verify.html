@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let patients enroll from MyChart — Patient Access</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Remote Patient Workflows progress">
+      <p class="wizard-stepper__breadcrumb">REMOTE PATIENT WORKFLOWS</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connect MyChart</span>
+        </div>
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Build in Epic</span>
+        </div>
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Add to MyChart</span>
+        </div>
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">4</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Remote enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <span class="audience-tag audience-tag--mychart wizard-card__header-tag">MYCHART</span>
+        <h1>Let patients enroll from MyChart</h1>
+        <p>Optional. Patients signed in to MyChart enroll with Imprivata, so they&#x27;re recognized at their next visit or when they need to reset their account.</p>
+      </div>
+      <div class="wizard-card__body wizard-card__body--start">
+        <div class="todo">
+          <p class="todo__title todo__title--bold">What to do</p>
+          <ol class="todo__list">
+            <li class="todo__item">In MyChart System Manager, add a SMART on FHIR app launch for Imprivata Patient Access.</li>
+            <li class="todo__item">Enter the launch URL and launch tokens below.</li>
+            <li class="todo__item">Save, compile, and activate.</li>
+          </ol>
+        </div>
+        <div class="values-heading-row"><p class="values-heading values-heading--bold">Values to enter</p><button type="button" class="btn btn-tertiary copy-all" data-copy-all><img class="btn-icon" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /><span>Copy all values</span></button></div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">App launch</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label settings-row__label--wide300">Launch URL</p><p class="settings-row__value">https://launcher-dev.patientsecure.cloud/v/r4/fhir</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Launch URL"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Launch tokens</p>
+          <p class="info-panel__text">The app uses the Interconnect server and patient identifiers from account setup.</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label settings-row__label--wide300">%WPRID%</p><p class="settings-row__value">wpr</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy %WPRID%"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+          <div class="settings-row"><p class="settings-row__label settings-row__label--wide300">%EPTWPRID%</p><p class="settings-row__value">ept</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy %EPTWPRID%"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" id="back-link" href="add-patient-access.html">Back</a>
+          <div class="wizard-actions__group">
+            <a class="btn btn-secondary" id="skip-btn" href="mychart-complete.html">Skip</a>
+            <a class="btn btn-primary" id="next-btn" href="mychart-complete.html">Next</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../js/tooltip.js"></script>
+  <script src="../js/wizard-state.js"></script>
+  <script src="../js/copy.js"></script>
+  <script src="../js/remote-enrollment.js"></script>
+</body>
+</html>

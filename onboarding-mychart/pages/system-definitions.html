@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turn on Imprivata in MyChart — Patient Access</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Remote Patient Workflows progress">
+      <p class="wizard-stepper__breadcrumb">REMOTE PATIENT WORKFLOWS</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connect MyChart</span>
+        </div>
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Build in Epic</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Add to MyChart</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">4</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Remote enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <span class="audience-tag audience-tag--mychart wizard-card__header-tag">MYCHART</span>
+        <h1>Turn on Imprivata in MyChart</h1>
+        <p>This puts Imprivata on your MyChart sign-up page.</p>
+      </div>
+      <div class="wizard-card__body wizard-card__body--start">
+        <p class="key-status" id="key-status" role="status" aria-live="polite"><img class="key-status__icon" src="../assets/hex-spinner.svg" alt="" aria-hidden="true" /><span id="key-status-text">Checking for MyChart&#x27;s signing keys</span></p>
+        <div class="todo">
+          <p class="todo__title todo__title--bold">What to do</p>
+          <ol class="todo__list">
+            <li class="todo__item">In MyChart System Manager, go to <strong>Login and Access Configuration › Patient Access System Definitions › Self-signup</strong>.</li>
+            <li class="todo__item">In <strong>OIDC ID verification providers (WF14080)</strong>, add <strong>Imprivata MyChart Verification</strong>.<button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="Imprivata MyChart Verification" data-tooltip="Copy" aria-label="Copy Imprivata MyChart Verification"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></li>
+            <li class="todo__item">Enable the MyChart sites that should offer Imprivata.</li>
+            <li class="todo__item">Save, compile, and activate.</li>
+          </ol>
+        </div>
+        <div class="todo" id="generate-keys" hidden>
+          <p class="todo__title todo__title--bold">One more step</p>
+          <ol class="todo__list todo--boxed" start="5">
+            <li class="todo__item">With <strong>Imprivata MyChart Verification</strong> selected in WF14080, press <kbd class="epic-key">F6</kbd> <strong>Rotate OpenId JWKS</strong>. This generates the signing keys. Then select <strong>Next</strong>.</li>
+          </ol>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Value to enter</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label settings-row__label--wide300">OIDC ID verification providers (WF14080)</p><p class="settings-row__value">Imprivata MyChart Verification</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy OIDC ID verification providers (WF14080)"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" id="back-link" href="id-provider.html">Back</a>
+          <div class="wizard-actions__group">
+            <a class="btn btn-primary" id="next-btn" href="add-patient-access.html">Next</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../js/tooltip.js"></script>
+  <script src="../js/wizard-state.js"></script>
+  <script src="../js/copy.js"></script>
+  <script src="../js/check.js"></script>
+  <script src="../js/system-definitions.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Patient Workflows — Patient Access</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="index.html">
+      <img src="assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Remote Patient Workflows progress">
+      <p class="wizard-stepper__breadcrumb">REMOTE PATIENT WORKFLOWS</p>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <h1>Remote Patient Workflows</h1>
+        <p>Patients verify who they are with Imprivata to sign up for MyChart, reset their MyChart password, or enroll with Patient Access for their next visit. Most of the build is in Epic.</p>
+      </div>
+      <div class="wizard-card__body wizard-card__body--start">
+        <p class="greeting__intro">Hi, here's what's ahead. Typically can be completed in 30 minutes or less.</p>
+        <ol class="greeting" role="list">
+          <li class="greeting__item">
+            <span class="greeting__numeral" aria-hidden="true">1</span>
+            <div class="greeting__body">
+              <div class="greeting__heading"><span class="greeting__name">Connect MyChart</span><span class="audience-tag audience-tag--mychart">MYCHART</span></div>
+              <p class="greeting__desc">Tell us your non-production MyChart address. Have it handy.</p>
+            </div>
+          </li>
+          <li class="greeting__item">
+            <span class="greeting__numeral" aria-hidden="true">2</span>
+            <div class="greeting__body">
+              <div class="greeting__heading"><span class="greeting__name">Build in Epic</span><span class="audience-tag audience-tag--mychart">MYCHART</span><span class="audience-tag audience-tag--him">HIM</span></div>
+              <p class="greeting__desc">Five records in Chronicles and MyChart System Manager.</p>
+            </div>
+          </li>
+          <li class="greeting__item">
+            <span class="greeting__numeral" aria-hidden="true">3</span>
+            <div class="greeting__body">
+              <div class="greeting__heading"><span class="greeting__name">Add to MyChart</span><span class="audience-tag audience-tag--mychart">MYCHART</span></div>
+              <p class="greeting__desc">Add the Imprivata verification to your MyChart sign-up and account recovery pages.</p>
+            </div>
+          </li>
+          <li class="greeting__item">
+            <span class="greeting__numeral" aria-hidden="true">4</span>
+            <div class="greeting__body">
+              <div class="greeting__heading"><span class="greeting__name">Remote enrollment</span><span class="audience-tag audience-tag--mychart">MYCHART</span></div>
+              <p class="greeting__desc">Optional. Let patients signed in to MyChart enroll with Imprivata from there.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="info-panel info-panel--gap1">
+          <div class="info-panel__title-row">
+            <img class="info-panel__icon" src="assets/icon-info.svg" alt="" aria-hidden="true" />
+            <p class="info-panel__title">Before you start</p>
+          </div>
+          <p class="info-panel__text">Request the Imprivata Patient Access app in <a href="https://showroom.epic.com/Listing?id=2877" target="_blank" rel="noopener">Epic Showroom</a>.</p>
+          <p class="info-panel__text">These steps follow Epic's <a href="https://galaxy.epic.com/Redirect.aspx?DocumentID=100379523&amp;PrefDocID=151743" target="_blank" rel="noopener">Customer Implementation Guide</a>. Keep it open alongside.</p>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <div class="info-panel__title-row">
+            <img class="info-panel__icon" src="assets/icon-info.svg" alt="" aria-hidden="true" />
+            <p class="info-panel__title">You don&#x27;t have to do all of this yourself</p>
+          </div>
+          <p class="info-panel__text">Each screen tells you whose job it is, and you can hand off without losing your place.</p>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="btn-row--center">
+          <a class="btn btn-primary wizard-cta--full" id="next-btn" href="pages/identity-setup.html">Start setup</a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="js/tooltip.js"></script>
+  <script src="js/wizard-state.js"></script>
+  <script>window.wizardState.reset();</script>
+</body>
+</html>

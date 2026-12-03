@@ -1,0 +1,160 @@
+/**
+ * Design tokens copied from @imprivata-cloud/patient-access-ui-components
+ * (src/tokens/generated/tokens.css) — do not edit directly upstream.
+ */
+:root {
+  --color-primary-5: #f6f8fb;
+  --color-primary-10: #ecf0f6;
+  --color-primary-20: #d9e2ee;
+  --color-primary-40: #b3c5dd;
+  --color-primary-60: #8ea7cb;
+  --color-primary-80: #688aba;
+  --color-primary-100: #426da9;
+  --color-primary-120: #355787;
+  --color-primary-140: #203451;
+  --color-imp-blue-5: #f4f5f7;
+  --color-imp-blue-10: #eaecee;
+  --color-imp-blue-20: #d5d9dd;
+  --color-imp-blue-40: #abb2bc;
+  --color-imp-blue-60: #808c9a;
+  --color-imp-blue-80: #566579;
+  --color-imp-blue-100: #2c3f57;
+  --color-imp-blue-120: #233246;
+  --color-imp-blue-140: #1a2634;
+  --color-neutral-white: #ffffff;
+  --color-neutral-grey-5: #fafafa;
+  --color-neutral-grey-10: #e6e6e6;
+  --color-neutral-grey-20: #cccccc;
+  --color-neutral-grey-40: #999999;
+  --color-neutral-grey-50: #808080;
+  --color-neutral-grey-60: #666666;
+  --color-neutral-grey-70: #4d4d4d;
+  --color-neutral-grey-80: #333333;
+  --color-neutral-grey-90: #191919;
+  --color-neutral-black: #000000;
+  --color-error-10: #fdf5f6;
+  --color-error-50: #ffc7cf;
+  --color-error-100: #d7324a;
+  --color-error-140: #8d1324;
+  --color-warning-10: #fdf8f2;
+  --color-warning-50: #f9e3c2;
+  --color-warning-100: #da7704;
+  --color-warning-140: #9d5400;
+  --color-success-10: #f5faf4;
+  --color-success-50: #b9e1b2;
+  --color-success-100: #30961f;
+  --color-success-140: #136206;
+  --color-info-10: #f5f8f9;
+  --color-info-50: #b8daf0;
+  --color-info-100: #316a8e;
+  --color-info-140: #143e58;
+  --color-accent-active-blue: #1474ce;
+  --color-accent-active-blue-140: #072b4d;
+  --color-accent-focus: #00a2c7;
+  --color-accent-link: #1474ce;
+  --color-action-primary-default: #426da9;
+  --color-action-primary-hover: #2c3f57;
+  --color-action-primary-active: #355787;
+  --color-action-primary-disabled: #cccccc;
+  --color-action-secondary-default: #ffffff;
+  --color-action-secondary-hover: #f6f8fb;
+  --color-action-secondary-active: #ecf0f6;
+  --color-action-secondary-disabled: #ffffff;
+  --color-action-secondary-hover-fg: #203451;
+  --color-action-secondary-disabled-fg: #808080;
+  --color-action-tertiary-default: #f6f8fb;
+  --color-action-tertiary-disabled: #fafafa;
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #426da9;
+  --color-on-disabled: #808080;
+  --color-text-primary: #191919;
+  --color-text-secondary: #4d4d4d;
+  --color-text-inverse: #ffffff;
+  --color-text-disabled: #999999;
+  --color-border-default: #cccccc;
+  --color-border-strong: #426da9;
+  --color-border-focus: #00a2c7;
+  --color-surface-page: #f4f5f7;
+  --color-surface-content: #ffffff;
+  --color-feedback-success-background: #f5faf4;
+  --color-feedback-success-border: #30961f;
+  --color-feedback-success-text: #136206;
+  --color-feedback-error-background: #fdf5f6;
+  --color-feedback-error-border: #d7324a;
+  --color-feedback-error-text: #8d1324;
+
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 32px;
+  --spacing-8: 40px;
+  --spacing-9: 48px;
+  --spacing-10: 52px;
+
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 6px;
+  --radius-4: 8px;
+  --radius-5: 10px;
+  --radius-6: 12px;
+  --radius-7: 16px;
+  --radius-8: 20px;
+  --radius-full: 9999px;
+
+  --stroke-1: 1px;
+  --stroke-2: 2px;
+  --stroke-3: 3px;
+  --stroke-4: 4px;
+
+  --size-icon-1: 8px;
+  --size-icon-2: 12px;
+  --size-icon-3: 16px;
+  --size-icon-4: 20px;
+  --size-icon-5: 24px;
+  --size-icon-6: 32px;
+  --size-icon-7: 40px;
+  --size-icon-8: 64px;
+
+  --size-identifier-list-max-height: 350px;
+
+  --shadow-sm: 0 0px 8px 0px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 12px 0px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 4px 16px 0px rgba(0, 0, 0, 0.3);
+
+  --font-family-sans: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-30: 30px;
+  --font-size-38: 38px;
+
+  --font-line-height-20: 20px;
+  --font-line-height-24: 24px;
+  --font-line-height-28: 28px;
+  --font-line-height-40: 40px;
+  --font-line-height-44: 44px;
+
+  --typography-header-h1: 700 38px/44px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-header-h2: 600 30px/40px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-header-h3: 600 24px/32px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-header-h4: 600 20px/28px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-body-lg: 400 18px/28px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-body-md: 400 16px/24px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-body-md-semibold: 600 16px/24px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-body-md-bold: 700 16px/24px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-body-sm: 400 14px/20px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-body-sm-semibold: 600 14px/20px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --typography-body-sm-bold: 700 14px/20px 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --focus-ring-offset: 3px;
+  --transition-standard: 150ms ease;
+}

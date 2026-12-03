@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Glyph/Avatar" clip-path="url(#clip0_0_74)">
+<path id="Subtract" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20ZM12.5 6.875C12.5 8.25571 11.3807 9.375 10 9.375C8.61929 9.375 7.5 8.25571 7.5 6.875C7.5 5.49429 8.61929 4.375 10 4.375C11.3807 4.375 12.5 5.49429 12.5 6.875ZM4.375 15.625C4.375 12.8636 6.61358 10.625 9.375 10.625H10.625C13.3864 10.625 15.625 12.8636 15.625 15.625H4.375Z" fill-rule="evenodd" clip-rule="evenodd" fill="#333333"/>
+</g>
+<defs>
+<clipPath id="clip0_0_74">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create the token validation record — Patient Access</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Remote Patient Workflows progress">
+      <p class="wizard-stepper__breadcrumb">REMOTE PATIENT WORKFLOWS</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connect MyChart</span>
+        </div>
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Build in Epic</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Add to MyChart</span>
+        </div>
+        <div class="step-h ">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">4</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Remote enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <span class="audience-tag audience-tag--mychart wizard-card__header-tag">MYCHART</span>
+        <h1>Create the token validation record</h1>
+        <p>MyChart uses this E0A record to check that identity tokens come from Imprivata.</p>
+      </div>
+      <div class="wizard-card__body wizard-card__body--start">
+        <div class="todo">
+          <p class="todo__title todo__title--bold">What to do</p>
+          <ol class="todo__list">
+            <li class="todo__item">Back in <strong>1. Create/Edit Configuration</strong> in E0A, create a new record named <strong>Imprivata MyChart Token Validation</strong>.<button type="button" class="icon-btn icon-btn--sm inline-copy" data-copy-text="Imprivata MyChart Token Validation" data-tooltip="Copy" aria-label="Copy Imprivata MyChart Token Validation"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></li>
+            <li class="todo__item">Fill in each screen below. Press <strong>F8</strong> to edit the Issuer URI.</li>
+            <li class="todo__item">On the next screen, press <kbd class="epic-key">F6</kbd> <strong>Load from .well-known</strong>.</li>
+            <li class="todo__item">Save and exit.</li>
+          </ol>
+        </div>
+        <div class="values-heading-row"><p class="values-heading values-heading--bold">Screen by screen</p><button type="button" class="btn btn-tertiary copy-all" data-copy-all><img class="btn-icon" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /><span>Copy all values</span></button></div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Service Configuration</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Config Type</p><p class="settings-row__value">OpenID Connect Identity Provider</p></div>
+          <div class="settings-row"><p class="settings-row__label">Description</p><p class="settings-row__value">Imprivata MyChart Verification Token Validation</p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Description"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">OpenID Connect Identity Provider Settings</p>
+          <p class="info-panel__text">It starts with your tenant ID. Enter it exactly as shown, in lowercase.</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="settings-row"><p class="settings-row__label">Issuer URI</p><p class="settings-row__value" data-bind="issuerUri"></p><button type="button" class="icon-btn icon-btn--sm settings-row__copy" data-copy data-tooltip="Copy" aria-label="Copy Issuer URI"><img class="icon-btn__glyph" src="../assets/icon-copy-blue.svg" alt="" aria-hidden="true" /></button></div>
+        </div>
+        <div class="info-panel info-panel--gap1">
+          <p class="info-panel__title info-panel__title--bold">Load from .well-known</p>
+          <hr class="wizard-divider wizard-divider--panel" />
+          <div class="epic-action epic-action--stacked"><div class="epic-action__row"><span class="epic-action__lead">Press</span><kbd class="epic-key">F6</kbd><span class="epic-action__button">Load from .well-known</span></div><span class="epic-action__why">Token URI, Authorize URI, and UserInfo URI fill in, and you see <strong>Keys have been loaded</strong>.</span></div>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" id="back-link" href="token-configuration.html">Back</a>
+          <div class="wizard-actions__group">
+            <a class="btn btn-primary" id="next-btn" href="id-provider.html">Next</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../js/tooltip.js"></script>
+  <script src="../js/wizard-state.js"></script>
+  <script src="../js/copy.js"></script>
+</body>
+</html>

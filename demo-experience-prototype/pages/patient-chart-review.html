@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>cosmosEMR &middot; Linda Moreno &middot; Chart review</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon-light.svg" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+<script src="../js/reload-guard.js"></script>
+<link rel="stylesheet" href="../css/styles.css?v=30" />
+<link rel="stylesheet" href="../guide/coach.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <img class="header-logo" src="../assets/logo-cosmos-icon.svg" alt="cosmosEMR" />
+      <p class="header-title">Patient registrar - CityPoint Healthcare</p>
+      <button type="button" class="header-ichart-btn" id="go-to-ichart-btn" hidden>
+        <img src="../assets/icon-ichart-plus.svg" alt="" />
+        <span>Go to iChart</span>
+      </button>
+    </header>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <nav class="tabs-left">
+        <button class="tab-icon-btn" aria-label="Schedule" id="tab-schedule">
+          <img src="../assets/icon-schedule.svg" alt="" />
+          <span class="tooltip">Schedule</span>
+        </button>
+        <button class="tab-icon-btn" aria-label="Add patient" id="tab-add-patient">
+          <img src="../assets/icon-add-patient.svg" alt="" />
+          <span class="tooltip">Add patient</span>
+        </button>
+        <button class="tab-icon-btn" aria-label="Identify" id="tab-identify">
+          <img src="../assets/icon-identify-tab.svg" alt="" />
+          <span class="tooltip">Identify</span>
+        </button>
+      </nav>
+
+      <nav class="tabs-right" id="tabs-right"></nav>
+
+      <div class="logout-widget">
+        <div class="logout-btn" id="logout-btn">
+          <img src="../assets/icon-logout.svg" alt="" />
+          <span>Log out</span>
+        </div>
+        <div class="logout-namestrip">
+          <img class="logout-namestrip-tail" src="../assets/rectangle-flag.svg" alt="" />
+          <span>Dr. John Watson</span>
+        </div>
+        <div class="logout-avatar">JW</div>
+      </div>
+    </div>
+
+    <!-- CONTAINER -->
+    <div class="container">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="avatar-block">
+          <div class="profile-photo profile-photo-initials" data-patient-avatar>LM</div>
+          <div class="avatar-icons-right">
+            <button class="icon-btn icon-btn-round" title="Message"><img src="../assets/icon-button-large.svg" alt="" /></button>
+            <button class="icon-btn icon-btn-round" title="More"><img src="../assets/icon-button-generic.svg" alt="" /></button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="btn-identify" id="enroll-biometric-btn" type="button">
+          <img src="../assets/icon-update-photo.svg" alt="" />
+          <span>Enroll biometric</span>
+        </button>
+        <script>
+          (function () {
+            try {
+              var activeId = localStorage.getItem("cosmosemr:activePatientTabId") || "linda-moreno";
+              var raw = localStorage.getItem("cosmosemr:biometricEnrolled");
+              var enrolledMap = raw ? JSON.parse(raw) : {};
+              if (enrolledMap[activeId]) {
+                var btn = document.getElementById("enroll-biometric-btn");
+                btn.disabled = true;
+                var icon = btn.querySelector("img");
+                if (icon) icon.src = "../assets/icon-update-photo-disabled.svg";
+              }
+            } catch (e) {}
+          })();
+        </script>
+
+        <button class="btn-secondary btn-full-width" id="new-appointment-btn" type="button">
+          <img src="../assets/icon-new-appointment.svg" alt="" />
+          <span>New appointment</span>
+        </button>
+
+        <button class="btn-tertiary btn-full-width btn-next-appointment" id="next-appointment-btn" type="button" hidden>
+          <img src="../assets/icon-check-next-visit.svg" alt="" />
+          <span>Check-in for next visit</span>
+        </button>
+
+        <div class="divider"></div>
+
+        <div class="patient-name-block">
+          <p class="patient-name" data-patient-name>Linda Moreno</p>
+          <p class="patient-meta" data-patient-meta>Female, 52Y, 12/16/1974</p>
+          <p class="patient-meta" data-patient-mrn>MRN: 3872616</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-section-title">care team</p>
+          <p class="sidebar-row" data-patient-pcp>PCP: Dr. John Watson</p>
+          <p class="sidebar-row">Alerts: Fall Risk</p>
+          <p class="sidebar-row">Allergy: Penicillin</p>
+          <p class="sidebar-row">Consult codes: Accepted</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-section-title">medications</p>
+          <p class="sidebar-row">Warfarin</p>
+          <p class="sidebar-row">Infections: None</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-section-title">Last visit</p>
+          <p class="sidebar-row">2026-06-26</p>
+        </div>
+      </aside>
+
+      <!-- MIDDLE FRAME -->
+      <div class="chart-middle">
+        <div class="content-tabs content-tabs--outer">
+          <button class="content-tab content-tab-active" type="button" aria-current="page">
+            <img src="../assets/icon-tab-chart-review.svg" alt="" />
+            <span>Chart review</span>
+          </button>
+          <div class="content-tab content-tab-disabled">
+            <img src="../assets/icon-tab-episode-disabled.svg" alt="" />
+            <span>Episode</span>
+          </div>
+          <div class="content-tab content-tab-disabled">
+            <img src="../assets/icon-tab-notes-disabled.svg" alt="" />
+            <span>Notes</span>
+          </div>
+          <div class="content-tab content-tab-disabled">
+            <img src="../assets/icon-tab-treatments-disabled.svg" alt="" />
+            <span>Treatments</span>
+          </div>
+          <div class="content-tab content-tab-disabled">
+            <img src="../assets/icon-tab-labs-disabled.svg" alt="" />
+            <span>Labs</span>
+          </div>
+          <button class="content-tab" id="tab-demographics-inner" type="button">
+            <img src="../assets/icon-tab-demographics.svg" alt="" />
+            <span>Demographics</span>
+          </button>
+          <button class="content-tab" id="tab-patient-schedule-inner" type="button">
+            <img src="../assets/icon-tab-schedule-inner.svg" alt="" />
+            <span>Schedule</span>
+          </button>
+        </div>
+
+        <div class="chart-wrapper">
+          <div class="chart-review chart-review-flush">
+            <div class="schedule-header chart-review-flush">
+              <div class="schedule-header-left">
+                <h1 class="chart-title">Chart review</h1>
+                <p class="chart-subtitle">View a summary of the patient's recent clinical activity.</p>
+              </div>
+              <div class="schedule-header-right schedule-header-right-single">
+                <p class="schedule-updated">Last updated: Today</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="schedule-table">
+            <div class="schedule-table-title">
+              <span>Recent visits &amp; encounters</span>
+              <span>10 records</span>
+            </div>
+            <table class="schedule-grid">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Provider</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>08/15/26 09:30 AM</td>
+                  <td>Appointment</td>
+                  <td>Dr. Gregory House</td>
+                  <td>General health check</td>
+                  <td><span class="status-label status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>07/22/26 11:15 AM</td>
+                  <td>Orders only</td>
+                  <td>Dr. Meredith Grey</td>
+                  <td>Dermatology consult</td>
+                  <td><span class="status-label status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>06/05/26 02:45 PM</td>
+                  <td>Appointment</td>
+                  <td>Dr. Gregory House</td>
+                  <td>Diabetes management</td>
+                  <td><span class="status-label status-cancelled">Cancelled</span></td>
+                </tr>
+                <tr>
+                  <td>05/30/26 03:00 PM</td>
+                  <td>Radiology</td>
+                  <td>Dr. Meredith Grey</td>
+                  <td>Annual wellness check</td>
+                  <td><span class="status-label status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>04/18/26 01:20 PM</td>
+                  <td>Appointment</td>
+                  <td>Dr. Gregory House</td>
+                  <td>Blood sugar check</td>
+                  <td><span class="status-label status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>03/12/26 09:10 AM</td>
+                  <td>Orders only</td>
+                  <td>Dr. Meredith Grey</td>
+                  <td>Physical therapy</td>
+                  <td><span class="status-label status-noshow">No show</span></td>
+                </tr>
+                <tr>
+                  <td>02/27/26 04:55 PM</td>
+                  <td>Radiology</td>
+                  <td>Me</td>
+                  <td>Preventive health screening</td>
+                  <td><span class="status-label status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>01/20/26 08:30 AM</td>
+                  <td>Consultation</td>
+                  <td>Dr. Meredith Grey</td>
+                  <td>Physical assessment</td>
+                  <td><span class="status-label status-cancelled">Cancelled</span></td>
+                </tr>
+                <tr>
+                  <td>12/10/25 12:00 PM</td>
+                  <td>Discharge</td>
+                  <td>Me</td>
+                  <td>Medication review</td>
+                  <td><span class="status-label status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>11/30/25 10:15 AM</td>
+                  <td>Follow-up</td>
+                  <td>Dr. Gregory House</td>
+                  <td>Weight and BMI check</td>
+                  <td><span class="status-label status-noshow">No show</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="chart-sidebar">
+        <div class="content-tabs content-tabs--right">
+          <button class="content-tab content-tab-active-soft" id="sidebar-tab-reports" type="button">Reports</button>
+          <button class="content-tab" id="sidebar-tab-visit-reports" type="button">Visit reports</button>
+          <button class="content-tab" id="sidebar-tab-talk-track" type="button">Talk track</button>
+        </div>
+        <div class="chart-sidebar-contents" id="sidebar-panel-reports">
+          <p class="chart-sidebar-updated">Current as of Wed, May 27, 2026 10:00am</p>
+          <div class="chart-sidebar-divider"></div>
+
+          <div class="chart-box">
+            <p class="chart-box-title">index</p>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Eval notes</p>
+              <p class="chart-box-value">Regulatory</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Daily notes</p>
+              <p class="chart-box-value">Meds/Hx</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Progress notes</p>
+              <p class="chart-box-value">POC Co Sign</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Clinical</p>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <p class="chart-box-title">visit encounters</p>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Episode count</p>
+              <p class="chart-box-value">1</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">G code count</p>
+              <p class="chart-box-value">1</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Progress note count</p>
+              <p class="chart-box-value">1</p>
+            </div>
+            <p class="chart-box-note">No order of rehab plan of care internal is found.</p>
+            <p class="chart-box-note">No order of rehab plan of care external is found.</p>
+          </div>
+        </div>
+
+        <div class="chart-sidebar-contents" id="sidebar-panel-visit-reports" hidden>
+          <div class="chart-box">
+            <p class="chart-box-title">visit reports summary</p>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Total reports</p>
+              <p class="chart-box-value chart-box-value-strong">6</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Signed</p>
+              <p class="chart-box-value chart-box-value-strong">5</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Co-signed</p>
+              <p class="chart-box-value chart-box-value-strong">4</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Pending co-sign</p>
+              <p class="chart-box-value chart-box-value-strong">1</p>
+            </div>
+          </div>
+
+          <div class="visit-reports-list">
+            <div class="visit-reports-list-header">
+              <span class="visit-reports-list-title">RECENT REPORTS</span>
+              <span>6 records</span>
+            </div>
+            <div class="visit-report-divider"></div>
+
+            <div class="visit-report-row">
+              <div class="visit-report-row-top">
+                <p class="visit-report-type">Progress Note</p>
+                <span class="status-label status-completed">Signed</span>
+              </div>
+              <p class="visit-report-date">12/29/26 09:15 AM</p>
+              <p class="visit-report-provider">Dr. Gregory House</p>
+            </div>
+            <div class="visit-report-divider"></div>
+
+            <div class="visit-report-row">
+              <div class="visit-report-row-top">
+                <p class="visit-report-type">Evaluation Note</p>
+                <span class="status-label status-completed">Co-signed</span>
+              </div>
+              <p class="visit-report-date">12/15/26 02:00 PM</p>
+              <p class="visit-report-provider">Dr. Gregory House</p>
+            </div>
+            <div class="visit-report-divider"></div>
+
+            <div class="visit-report-row">
+              <div class="visit-report-row-top">
+                <p class="visit-report-type">Progress Note</p>
+                <span class="status-label status-completed">Signed</span>
+              </div>
+              <p class="visit-report-date">12/08/26 10:30 AM</p>
+              <p class="visit-report-provider">Dr. Meredith Grey</p>
+            </div>
+            <div class="visit-report-divider"></div>
+
+            <div class="visit-report-row">
+              <div class="visit-report-row-top">
+                <p class="visit-report-type">Discharge Summary</p>
+                <span class="status-label status-completed">Signed</span>
+              </div>
+              <p class="visit-report-date">11/20/26 04:45 PM</p>
+              <p class="visit-report-provider">Dr. Meredith Grey</p>
+            </div>
+            <div class="visit-report-divider"></div>
+
+            <div class="visit-report-row">
+              <div class="visit-report-row-top">
+                <p class="visit-report-type">Progress Note</p>
+                <span class="status-label status-noshow">Pending</span>
+              </div>
+              <p class="visit-report-date">11/05/26 08:00 AM</p>
+              <p class="visit-report-provider">Dr. Meredith Grey</p>
+            </div>
+            <div class="visit-report-divider"></div>
+
+            <div class="visit-report-row">
+              <div class="visit-report-row-top">
+                <p class="visit-report-type">Consultation Note</p>
+                <span class="status-label status-completed">Signed</span>
+              </div>
+              <p class="visit-report-date">10/17/26 11:45 AM</p>
+              <p class="visit-report-provider">Dr. Gregory House</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-sidebar-contents" id="sidebar-panel-talk-track" hidden>
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">1</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Sign in</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click to simulate a badge tap and sign in.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">2</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Add a patient</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Add patient</strong>. You are creating a new patient the way a registrar would for someone new to your organization.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">3</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Enter a name</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Type the first and last name into the name fields.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">4</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Create the record</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Create</strong>. The record saves the way it does today, and is usable before any biometric is captured.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">5</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Start the enrollment</p>
+              </div>
+            </div>
+            <p class="talk-track-body">On the chart that opens, click <strong>Enroll biometric.</strong></p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">6</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Capture and submit</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Capture</strong> to take the enrollment photo, then check it and click <strong>Submit</strong>. Once the enrollment photo is captured, the patient can use their face to sign in for all future visits.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">7</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Start a visit</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Next appointment</strong>. You are simulating a return visit, and signing in using <strong>Verify</strong>.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">8</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Verify and finish</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Capture</strong>, then click <strong>Done</strong>. Verified in a couple of seconds against the one photo on file for this patient.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">9</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Switch to Identify</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click the <strong>Identify</strong> icon in the left rail.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">10</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Search by face</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Identify</strong>. With no appointment scheduled, <strong>Identify</strong> searches across the entire enrolled population (1:N).</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">11</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Narrow, then confirm</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Type the date of birth shown on the patient&rsquo;s chart, then click <strong>Capture</strong>. The date of birth narrows the search, and the face match confirms the record.</p>
+            <p class="talk-track-body">Optional: <strong>Emergency Search</strong>. Toggle <strong>Emergency Search</strong> on, confirm the prompt, and capture without entering a date of birth. This is for Emergency Department staff identifying an unresponsive patient who cannot provide one, so the patient can be matched to their real record instead of a placeholder &ldquo;Jane or John Doe&rdquo;. Close your eyes as you capture the photo to try it out.</p>
+          </div>
+
+          <div class="talk-track-step">
+            <div class="talk-track-header">
+              <div class="talk-track-badge">12</div>
+              <div class="talk-track-title-col">
+                <p class="talk-track-title">Open the chart</p>
+              </div>
+            </div>
+            <p class="talk-track-body">Click <strong>Open patient</strong>. The patient&rsquo;s chart opens and registration carries on as normal.</p>
+            <p class="talk-track-body">The patient arrived with no appointment and nothing in hand, and the correct record was pulled up.</p>
+          </div>
+        </div>
+        <div class="talk-track-fade-top" id="talk-track-fade-top" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../js/patient-tab.js?v=15"></script>
+  <script src="../js/patient-chart-review.js"></script>
+  <script src="../guide/coach.js"></script>
+</body>
+</html>
