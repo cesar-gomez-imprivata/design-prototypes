@@ -94,15 +94,19 @@ window.wizardCheck = (() => {
     }, 1500);
   });
 
-  // Shows the green check for `duration` ms, then resolves.
+  // Shows the green check for `duration` ms, fading in and out, then resolves.
   const showResult = (title, duration = 900) => new Promise((resolve) => {
     setActionsDisabled(true);
     resultOverlay.querySelector('.loader-card__text').textContent = title;
     resultOverlay.hidden = false;
+    requestAnimationFrame(() => resultOverlay.classList.add('is-visible'));
     window.setTimeout(() => {
-      resultOverlay.hidden = true;
-      setActionsDisabled(false);
-      resolve();
+      resultOverlay.classList.remove('is-visible');
+      window.setTimeout(() => {
+        resultOverlay.hidden = true;
+        setActionsDisabled(false);
+        resolve();
+      }, 200);
     }, duration);
   });
 

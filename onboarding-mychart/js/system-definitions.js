@@ -15,9 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const setStatus = (state, text) => {
     status.className = `key-status key-status--${state}`;
     statusIcon.src = {
-      checking: '../assets/hex-spinner.svg',
       found: '../assets/icon-banner-success.svg',
-      missing: '../assets/icon-info.svg',
+      missing: '../assets/icon-banner-info.svg',
       error: '../assets/icon-banner-error.svg',
     }[state];
     statusText.textContent = text;
@@ -38,14 +37,14 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // On load: a quiet inline check, no modal.
-  window.setTimeout(() => apply(forced || 'missing'), 1000);
+  window.setTimeout(() => apply(forced || 'missing'), 2000);
 
   nextBtn.addEventListener('click', async (event) => {
     event.preventDefault();
     if (!keysFound) {
       apply(await window.wizardCheck.run('Checking your signing keys...', () => 'found'));
       if (!keysFound) return;
-      await window.wizardCheck.showResult('Signing keys found');
+      await window.wizardCheck.showResult('Signing keys found', 1500);
     }
     location.href = nextHref;
   });

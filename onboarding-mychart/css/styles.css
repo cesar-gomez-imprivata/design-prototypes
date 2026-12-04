@@ -2983,16 +2983,42 @@ body {
 }
 
 .key-status__icon {
-  width: 24px;
-  height: 24px;
+  width: var(--size-icon-5);
+  height: var(--size-icon-5);
   flex-shrink: 0;
 }
 
+.key-status__spinner {
+  display: none;
+  width: var(--size-icon-5);
+  height: var(--size-icon-5);
+  flex-shrink: 0;
+}
+
+.key-status__spinner-arc {
+  transform-origin: center;
+  animation: key-status-spin 0.9s linear infinite;
+}
+
+@keyframes key-status-spin {
+  to { transform: rotate(360deg); }
+}
+
+.key-status--checking { color: var(--color-info-100); }
+.key-status--checking .key-status__icon { display: none; }
+.key-status--checking .key-status__spinner { display: block; }
+.key-status--missing { color: var(--color-info-100); }
 .key-status--found { color: var(--color-success-100); }
 .key-status--error { color: var(--color-error-100); }
 
 .modal-overlay--clear {
   background: rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.modal-overlay--clear.is-visible {
+  opacity: 1;
 }
 
 .result-check {

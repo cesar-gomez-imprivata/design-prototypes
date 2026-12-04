@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Check that your MyChart URL is right and that MyChart is reachable, then try again. You can change the URL on Connect MyChart.');
       return;
     }
-    await window.wizardCheck.showResult('Your link works');
+    await window.wizardCheck.showResult('Your link works', 1500);
     location.href = nextHref;
   });
 });
