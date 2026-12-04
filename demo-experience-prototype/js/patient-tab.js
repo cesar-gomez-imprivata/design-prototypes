@@ -1198,14 +1198,23 @@
       }
 
       try {
+        // Raw sessionStorage write, not markOrderReached()'s own
+        // "only if higher" guard - without this check, clicking this
+        // button again after the whole talk track (including the step-13
+        // closer) has already finished would lower the watermark back to
+        // 7 and re-activate that step in the Talk Track panel.
+        var _gdWatermark7 = parseInt(sessionStorage.getItem('guided:progress'), 10);
+        var _gdAlreadyPast7 = !isNaN(_gdWatermark7) && _gdWatermark7 >= 7;
         var _gdOff7 = sessionStorage.getItem('guided:off') === '1';
-        if (!_gdOff7) {
-          sessionStorage.setItem('guided:progress', '7');
-        } else {
-          var _gdResume7 = sessionStorage.getItem('guided:resume');
-          var _gdBk7 = _gdResume7 ? JSON.parse(_gdResume7) : null;
-          if (_gdBk7 && _gdBk7.patientId === getCurrentPatientId()) {
+        if (!_gdAlreadyPast7) {
+          if (!_gdOff7) {
             sessionStorage.setItem('guided:progress', '7');
+          } else {
+            var _gdResume7 = sessionStorage.getItem('guided:resume');
+            var _gdBk7 = _gdResume7 ? JSON.parse(_gdResume7) : null;
+            if (_gdBk7 && _gdBk7.patientId === getCurrentPatientId()) {
+              sessionStorage.setItem('guided:progress', '7');
+            }
           }
         }
       } catch (_) {}
@@ -1579,14 +1588,20 @@
     enrollBtn.addEventListener("click", function () {
       if (getCurrentPatientId() !== LINDA_ID) {
         try {
+          // Same raw-write hazard as the step-7 write above: guard against
+          // lowering an already-higher watermark back to 5.
+          var _gdWatermark5 = parseInt(sessionStorage.getItem('guided:progress'), 10);
+          var _gdAlreadyPast5 = !isNaN(_gdWatermark5) && _gdWatermark5 >= 5;
           var _gdOff5 = sessionStorage.getItem('guided:off') === '1';
-          if (!_gdOff5) {
-            sessionStorage.setItem('guided:progress', '5');
-          } else {
-            var _gdResume5 = sessionStorage.getItem('guided:resume');
-            var _gdBk5 = _gdResume5 ? JSON.parse(_gdResume5) : null;
-            if (!_gdBk5 || !_gdBk5.patientId || _gdBk5.patientId === getCurrentPatientId()) {
+          if (!_gdAlreadyPast5) {
+            if (!_gdOff5) {
               sessionStorage.setItem('guided:progress', '5');
+            } else {
+              var _gdResume5 = sessionStorage.getItem('guided:resume');
+              var _gdBk5 = _gdResume5 ? JSON.parse(_gdResume5) : null;
+              if (!_gdBk5 || !_gdBk5.patientId || _gdBk5.patientId === getCurrentPatientId()) {
+                sessionStorage.setItem('guided:progress', '5');
+              }
             }
           }
         } catch (_) {}
@@ -1627,7 +1642,8 @@
     var tabIds = [
       ["sidebar-tab-reports", "sidebar-panel-reports"],
       ["sidebar-tab-visit-reports", "sidebar-panel-visit-reports"],
-      ["sidebar-tab-talk-track", "sidebar-panel-talk-track"]
+      ["sidebar-tab-talk-track", "sidebar-panel-talk-track"],
+      ["sidebar-tab-identity", "sidebar-panel-identity"]
     ];
     var entries = tabIds
       .map(function (pair) {
@@ -1697,6 +1713,7 @@
     getPatientRecord: getPatientRecord,
     getAllPatients: getPatients,
     getCurrentPatientId: getCurrentPatientId,
+    getActiveTabId: getActiveTabId,
     getCurrentPatientName: getCurrentPatientName,
     getCurrentPatientHref: getCurrentPatientHref,
     isBiometricEnrolled: isBiometricEnrolled,

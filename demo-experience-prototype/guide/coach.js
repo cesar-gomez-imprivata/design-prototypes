@@ -704,7 +704,15 @@
       ring: true,
       when: function (c) {
         var btn = c.q('#create-btn');
-        return btn && btn.disabled;
+        // Having no `order` means resolve()'s regression gate (which keys
+        // off step.order) never excludes this step - unlike steps 3/4 on
+        // the same screen, it would otherwise keep matching forever,
+        // including long after the whole guided flow (through step 13) is
+        // done, any time Create happens to be disabled for an unrelated
+        // reason (e.g. typing a name that collides with an existing
+        // patient). Gate it explicitly on still being within the
+        // enroll-naming phase, same boundary step 4 already uses.
+        return btn && btn.disabled && highestOrderReached() < 5;
       },
       body: 'This patient already exists, so the form cleared itself. Enter a different name ' +
             'to create another record, or use the patient tabs above to go back.'

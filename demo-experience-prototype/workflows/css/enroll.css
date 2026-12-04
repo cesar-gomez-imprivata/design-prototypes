@@ -196,13 +196,15 @@ button {
 }
 .header-actions[hidden] { display: none; }
 
-.camera-btn-wrap {
+.camera-btn-wrap,
+.notification-btn-wrap {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.camera-tooltip {
+.camera-tooltip,
+.notification-tooltip {
   position: absolute;
   right: calc(100% + 10px);
   top: 50%;
@@ -222,7 +224,8 @@ button {
   z-index: 300;
 }
 
-.camera-tooltip::after {
+.camera-tooltip::after,
+.notification-tooltip::after {
   content: '';
   position: absolute;
   left: 100%;
@@ -232,7 +235,8 @@ button {
   border-left-color: var(--impblue100);
 }
 
-.camera-btn-wrap:hover .camera-tooltip {
+.camera-btn-wrap:hover .camera-tooltip,
+.notification-btn-wrap:hover .notification-tooltip {
   opacity: 1;
 }
 

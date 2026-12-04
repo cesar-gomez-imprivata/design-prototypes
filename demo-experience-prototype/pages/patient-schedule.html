@@ -4,9 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>cosmosEMR &middot; Linda Moreno &middot; Schedule</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="../assets/favicon-light.svg" media="(prefers-color-scheme: light)" />
 <link rel="icon" type="image/svg+xml" href="../assets/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
 <script src="../js/reload-guard.js"></script>
@@ -308,6 +305,7 @@
           <button class="content-tab content-tab-active-soft" id="sidebar-tab-reports" type="button">Reports</button>
           <button class="content-tab" id="sidebar-tab-visit-reports" type="button">Visit reports</button>
           <button class="content-tab" id="sidebar-tab-talk-track" type="button">Talk track</button>
+          <button class="content-tab" id="sidebar-tab-identity" type="button">Identity</button>
         </div>
         <div class="chart-sidebar-contents" id="sidebar-panel-reports">
           <p class="chart-sidebar-updated">Current as of Wed, May 27, 2026 10:00am</p>
@@ -564,12 +562,132 @@
           </div>
         </div>
         <div class="talk-track-fade-top" id="talk-track-fade-top" aria-hidden="true"></div>
+        <div class="chart-sidebar-contents" id="sidebar-panel-identity" hidden>
+          <div class="identity-card" id="identity-card">
+            <div class="identity-linda-state" id="identity-emma-state" style="display:none">
+              <p class="identity-card-title">Verify this caller</p>
+              <div class="identity-linda-header">
+                <div class="identity-linda-photo-wrap">
+                  <img src="../assets/photo-linda-moreno-caller.jpg" alt="Linda Moreno" class="identity-linda-photo">
+                </div>
+                <div class="identity-linda-demographics">
+                  <p><span class="identity-verified-label">Name:</span> <span class="identity-verified-value">Linda Moreno</span></p>
+                  <p><span class="identity-verified-label">DOB:</span> <span class="identity-verified-value">12/16/1974</span></p>
+                  <p><span class="identity-verified-label">MRN:</span> <span class="identity-verified-value">3872616</span></p>
+                </div>
+              </div>
+              <div class="identity-verified-banner">
+                <p class="identity-verified-banner-text">Enrolled · biometric on file</p>
+              </div>
+              <p class="identity-linda-method">Verification method: <strong>face match</strong></p>
+              <hr class="identity-linda-divider">
+              <p class="identity-linda-body">The caller takes a photo on their phone. We compare it with the enrolled photo.</p>
+              <button class="identity-send-btn" type="button" id="identity-emma-send-btn">
+                <img src="../assets/icon-link.svg" alt="">
+                Send verification link
+              </button>
+            </div>
+            <div class="identity-send-state" id="identity-send-state">
+              <p class="identity-card-title">Verify this caller</p>
+              <div class="identity-channel-group" role="radiogroup" aria-label="Verification channel">
+                <label class="identity-channel-option">
+                  <input type="radio" name="identity-channel" id="identity-channel-sms" value="sms" checked>
+                  SMS
+                </label>
+                <label class="identity-channel-option">
+                  <input type="radio" name="identity-channel" id="identity-channel-email" value="email">
+                  Email
+                </label>
+              </div>
+              <div class="identity-phone-field">
+                <label for="identity-phone-input" id="identity-phone-label">Phone number</label>
+                <input type="text" id="identity-phone-input" value="123-456-7891" autocomplete="off">
+                <p class="identity-phone-hint">We'll send a secure verification link</p>
+              </div>
+              <button class="identity-send-link-btn" type="button" id="identity-send-link-btn">
+                <img src="../assets/icon-link-white.svg" alt="">
+                Send link
+              </button>
+              <div style="display:flex;justify-content:center;width:100%">
+                <button class="identity-cancel-btn" type="button" id="identity-cancel-btn">
+                  <img src="../assets/icon-x-blue.svg" alt="">
+                  Cancel
+                </button>
+              </div>
+            </div>
+            <div class="identity-loading-state" id="identity-loading-state">
+              <p class="identity-card-title">Verify this caller</p>
+              <div class="identity-loading-phone-field">
+                <label>Send to</label>
+                <input type="email" readonly>
+                <p class="identity-link-sent">Verification link sent</p>
+              </div>
+              <div class="identity-waiting-row">
+                <div class="identity-pulse"></div>
+                <p class="identity-waiting-text">Waiting for the caller to open the link...</p>
+              </div>
+              <div style="display:flex;justify-content:center;width:100%">
+                <button class="identity-cancel-btn" type="button" id="identity-cancel-verify-btn">
+                  <img src="../assets/icon-x-blue.svg" alt="">
+                  Cancel verification
+                </button>
+              </div>
+            </div>
+            <div class="identity-verified-state" id="identity-verified-state">
+              <p class="identity-card-title">Verification complete</p>
+              <div class="identity-verified-banner identity-verified-banner--complete">
+                <img src="../assets/icon-verified-check.svg" alt="" class="identity-verified-icon">
+                <p class="identity-verified-banner-text">Identity verified</p>
+              </div>
+              <button class="identity-send-btn identity-send-btn-outline" type="button" id="identity-start-new-btn">
+                Start new verification
+              </button>
+            </div>
+            <div class="identity-verified-state" id="identity-enrolled-state">
+              <p class="identity-card-title">Verification complete</p>
+              <div class="identity-verified-banner identity-verified-banner--complete">
+                <img src="../assets/icon-verified-check-green.svg" alt="" class="identity-verified-icon">
+                <p class="identity-verified-banner-text"><strong>Identity verified</strong> · face enrolled</p>
+              </div>
+              <div class="identity-linda-header">
+                <div class="identity-linda-photo-wrap">
+                  <img src="../assets/photo-linda-moreno-caller.jpg" alt="Caller photo" class="identity-linda-photo">
+                  <div class="identity-verified-photo-label">Caller photo</div>
+                </div>
+                <div class="identity-linda-demographics">
+                  <p><span class="identity-verified-label">Name:</span> <span class="identity-verified-value">Linda Moreno</span></p>
+                  <p><span class="identity-verified-label">DOB:</span> <span class="identity-verified-value">12/16/1974</span></p>
+                  <p><span class="identity-verified-label">MRN:</span> <span class="identity-verified-value">3872616</span></p>
+                </div>
+              </div>
+              <p class="identity-linda-method">Verification method: <strong>government ID &amp; photo</strong></p>
+              <hr class="identity-linda-divider">
+              <p class="identity-linda-body">Face was enrolled during this call. Future verifications can use the photo for identification.</p>
+              <button class="identity-send-btn identity-send-btn-outline" type="button" id="identity-enrolled-start-new-btn">
+                Start new verification
+              </button>
+            </div>
+            <div class="identity-ended-state" id="identity-ended-state">
+              <p class="identity-card-title">Verification ended</p>
+              <div class="identity-ended-banner">
+                <img src="../assets/icon-inline-warning.svg" alt="" class="identity-ended-banner-icon">
+                <p class="identity-ended-banner-text" id="identity-ended-banner-text"></p>
+              </div>
+              <div class="identity-ended-legend">
+                <img src="../assets/icon-warning-dot.svg" alt="" class="identity-ended-legend-dot">
+                <p class="identity-ended-legend-text" id="identity-ended-legend-text"></p>
+              </div>
+              <button class="identity-send-btn identity-send-btn-outline" type="button" id="identity-ended-action-btn"></button>
+            </div>
+          </div>
+        </div>
       </aside>
     </div>
   </div>
 
   <script src="../js/patient-tab.js?v=15"></script>
   <script src="../js/patient-schedule.js?v=4"></script>
+  <script src="../js/identity-verification.js"></script>
   <script src="../guide/coach.js"></script>
 </body>
 </html>
