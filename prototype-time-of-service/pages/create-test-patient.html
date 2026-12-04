@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create test patient — Onboarding Setup</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Patient Access at time of service progress">
+      <p class="wizard-stepper__breadcrumb">PATIENT ACCESS AT TIME OF SERVICE</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h step-h--w130 is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">FHIR configuration</span>
+        </div>
+        <div class="step-h step-h--w130">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Photo upload</span>
+        </div>
+        <div class="step-h step-h--w130">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Magic enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+      <div class="paui-banner-alert paui-banner-alert--success" id="fhir-connected-banner">
+        <div class="paui-banner-alert__header">
+          <img class="paui-banner-alert__icon" src="../assets/icon-banner-success.svg" alt="" aria-hidden="true">
+          <span class="paui-banner-alert__title">Connected to your FHIR server</span>
+        </div>
+      </div>
+
+      <div class="wizard-card wizard-card--wide">
+        <div class="wizard-card__header">
+          <h1>Create test patient</h1>
+          <p>Configure how patients are identified in your FHIR system, then validate with a test patient.</p>
+        </div>
+        <div class="wizard-card__body">
+          <div class="field field--full field--reserved">
+            <label for="identifier-type-trigger">Identifier type</label>
+            <div class="dropdown" id="identifier-type">
+              <button type="button" class="dropdown__trigger" id="identifier-type-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dropdown__value">Enterprise Identifier</span>
+                <img class="dropdown__caret" src="../assets/icon-caret-down.svg" alt="" aria-hidden="true" />
+              </button>
+              <ul class="dropdown__panel" role="listbox" tabindex="-1" hidden>
+                <li class="dropdown__item is-selected" role="option" aria-selected="true" data-value="Enterprise Identifier">Enterprise Identifier</li>
+                <li class="dropdown__item" role="option" aria-selected="false" data-value="MRN">MRN</li>
+                <li class="dropdown__item" role="option" aria-selected="false" data-value="EPI">EPI</li>
+              </ul>
+            </div>
+          </div>
+          <div class="field field--full field--reserved">
+            <label for="mrn">MRN</label>
+            <input type="text" id="mrn" value="LM-MRN-01" />
+            <span class="field__error">Mandatory field</span>
+          </div>
+          <hr class="wizard-divider" />
+          <div class="wizard-actions wizard-actions--full">
+            <a class="btn btn-tertiary" href="FHIR-config.html">Back</a>
+            <a class="btn btn-primary" id="next-btn" href="#">Next</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="fetching-overlay" hidden>
+    <div class="loader-card">
+      <img class="hex-spinner" src="../assets/hex-spinner.svg" alt="" aria-hidden="true" />
+      <p class="loader-card__text">Fetching patient...</p>
+    </div>
+  </div>
+
+  <script src="../js/create-test-patient.js"></script>
+</body>
+</html>

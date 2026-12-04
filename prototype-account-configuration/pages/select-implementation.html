@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose a path — Onboarding Setup</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Onboarding progress">
+      <p class="wizard-stepper__breadcrumb">ACCOUNT CONFIGURATION</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connection</span>
+        </div>
+        <div class="step-h is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Patient identifiers</span>
+        </div>
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Choose a path</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <h1>Nice work - what do you want to set up next?</h1>
+        <p>Your account is configured. Pick whichever matters most - the others keep, and you can come back for them any time.</p>
+      </div>
+      <div class="wizard-card__body">
+
+        <!-- Option: In Person -->
+        <div class="option-card">
+          <div class="option-card__title-row">
+            <p class="option-card__title">Patient Access In Person Workflows</p>
+            <button type="button" class="caret-button" aria-label="Patient Access In Person Workflows">
+              <img class="caret-button__icon" src="../assets/icon-caret-right-square.svg" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <p class="option-card__description">Identify patients the moment they arrive, at the front desk and at kiosks.</p>
+          <div class="option-card__selects">
+            <button type="button" class="select-glyph" aria-expanded="false"
+              data-panel="panel-in-person"
+              data-icon-closed="../assets/icon-caret-down-blue.svg"
+              data-icon-open="../assets/icon-caret-up-blue.svg">
+              <span>What does "in person" mean?</span>
+              <img class="select-glyph__icon" src="../assets/icon-caret-down-blue.svg" alt="" aria-hidden="true">
+            </button>
+            <button type="button" class="select-glyph" aria-expanded="false"
+              data-panel="panel-teams-in-person"
+              data-icon-closed="../assets/icon-caret-down-blue.svg"
+              data-icon-open="../assets/icon-caret-up-blue.svg">
+              <span>Teams you might need</span>
+              <img class="select-glyph__icon" src="../assets/icon-caret-down-blue.svg" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <div class="select-panel" id="panel-in-person">
+            <hr class="wizard-divider wizard-divider--panel">
+            <div class="select-panel__content">
+              <div class="select-panel__text">
+                <p>A patient arrives, staff identify them, and the right Epic chart is already open. Two jobs come with it: Magic Enrollment enrolls patients ahead of their visit, and photos taken at enrollment write back to their Epic chart over HL7.</p>
+                <p class="select-panel__tagline">Patient checks in → We match them to their chart → Registrar carries on</p>
+              </div>
+            </div>
+          </div>
+          <div class="select-panel" id="panel-teams-in-person">
+            <hr class="wizard-divider wizard-divider--panel">
+            <div class="select-panel__chips">
+              <span class="team-chip">Epic Access Security</span>
+              <span class="team-chip">Epic Cadence</span>
+              <span class="team-chip">Epic Client System Admins (ECSA)</span>
+              <span class="team-chip">Epic Prelude</span>
+              <span class="team-chip">Epic HIM</span>
+              <span class="team-chip">Epic Interoperability</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option: Remote -->
+        <div class="option-card">
+          <div class="option-card__title-row">
+            <p class="option-card__title">Patient Access Remote Workflows</p>
+            <button type="button" class="caret-button" aria-label="Patient Access Remote Workflows">
+              <img class="caret-button__icon" src="../assets/icon-caret-right-square.svg" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <p class="option-card__description">Let patients prove who they are from home and get into MyChart without calling your help desk.</p>
+          <div class="option-card__selects">
+            <button type="button" class="select-glyph" aria-expanded="false"
+              data-panel="panel-remote"
+              data-icon-closed="../assets/icon-caret-down-blue.svg"
+              data-icon-open="../assets/icon-caret-up-blue.svg">
+              <span>What does "remote" mean?</span>
+              <img class="select-glyph__icon" src="../assets/icon-caret-down-blue.svg" alt="" aria-hidden="true">
+            </button>
+            <button type="button" class="select-glyph" aria-expanded="false"
+              data-panel="panel-teams-remote"
+              data-icon-closed="../assets/icon-caret-down-blue.svg"
+              data-icon-open="../assets/icon-caret-up-blue.svg">
+              <span>Teams you might need</span>
+              <img class="select-glyph__icon" src="../assets/icon-caret-down-blue.svg" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <div class="select-panel" id="panel-teams-remote">
+            <hr class="wizard-divider wizard-divider--panel">
+            <div class="select-panel__chips">
+              <span class="team-chip">Epic Access Security</span>
+              <span class="team-chip">Epic Cadence</span>
+              <span class="team-chip">Epic Client System Admins (ECSA)</span>
+              <span class="team-chip">Epic Prelude</span>
+              <span class="team-chip">Epic HIM</span>
+              <span class="team-chip">Epic Interoperability</span>
+            </div>
+          </div>
+          <div class="select-panel" id="panel-remote">
+            <hr class="wizard-divider wizard-divider--panel">
+            <div class="select-panel__content">
+              <div class="select-panel__text">
+                <p>An existing patient enrolls from home instead of calling your help desk — whether they already use MyChart, never had a login, or are locked out of the one they had. They prove who they are online, and access opens on the chart they already have. Most of the build is in Epic Chronicles.</p>
+                <p class="select-panel__tagline">Patient asks for MyChart access → We check who they are → Epic opens the account</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary btn-tertiary--tight" href="local-identifier-added.html">Back</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <script>
+    const allButtons = Array.from(document.querySelectorAll('.select-glyph'));
+
+    const closeButton = (btn) => {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.querySelector('.select-glyph__icon').src = btn.dataset.iconClosed;
+      if (btn.dataset.panel) {
+        const panel = document.getElementById(btn.dataset.panel);
+        if (panel) panel.classList.remove('is-open');
+      }
+    };
+
+    allButtons.forEach((btn) => {
+      const icon = btn.querySelector('.select-glyph__icon');
+
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        allButtons.forEach((other) => { if (other !== btn) closeButton(other); });
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        icon.src = isOpen ? btn.dataset.iconClosed : btn.dataset.iconOpen;
+        if (btn.dataset.panel) {
+          const panel = document.getElementById(btn.dataset.panel);
+          if (panel) panel.classList.toggle('is-open', !isOpen);
+        }
+      });
+
+      btn.addEventListener('mouseenter', () => {
+        if (btn.getAttribute('aria-expanded') !== 'true') {
+          icon.src = '../assets/icon-caret-down-muted.svg';
+        }
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        if (btn.getAttribute('aria-expanded') !== 'true') {
+          icon.src = btn.dataset.iconClosed;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo upload — Onboarding Setup</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Patient Access at time of service progress">
+      <p class="wizard-stepper__breadcrumb">PATIENT ACCESS AT TIME OF SERVICE</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h step-h--w130 is-success">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">FHIR configuration</span>
+        </div>
+        <div class="step-h step-h--w130 is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Photo upload</span>
+        </div>
+        <div class="step-h step-h--w130">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Magic enrollment</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <h1>Photo upload</h1>
+        <p>Configure the HL7v2 connection so Patient Access can receive and write back patient photos from Epic.</p>
+      </div>
+      <div class="wizard-card__body">
+        <div class="info-panel">
+          <p class="info-panel__title">HL7 connection testing</p>
+          <p class="info-panel__text">This validation will send a real HL7 message across and be processed by Epic. Please ensure the information below is accurate because once the message is sent, this data will overwrite the data that is currently present in Epic. This message will also include a fake photo for this patient and overwrite the current photo for this test patient. If the photo is successfully overwritten, this indicates a successful test of this connection.</p>
+        </div>
+        <div class="summary-row summary-row--patient">
+          <div class="summary-row__details">
+            <p class="summary-row__label" id="selected-patient-name"></p>
+            <p class="summary-row__value" id="selected-patient-mrn"></p>
+          </div>
+        </div>
+        <div class="field field--full field--reserved">
+          <label for="test-patient-trigger">Select a test patient</label>
+          <div class="dropdown" id="test-patient-select">
+            <button type="button" class="dropdown__trigger" id="test-patient-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="dropdown__value" id="test-patient-value"></span>
+              <img class="dropdown__caret" src="../assets/icon-caret-down.svg" alt="" aria-hidden="true" />
+            </button>
+            <ul class="dropdown__panel" role="listbox" tabindex="-1" hidden id="test-patient-panel"></ul>
+          </div>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" id="back-btn" href="FHIR-config-photo-upload.html">Back</a>
+          <div class="wizard-actions__group">
+            <button type="button" class="btn btn-secondary" id="skip-btn">Skip</button>
+            <a class="btn btn-primary" id="send-btn" href="did-it-work.html">Send test message</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="sending-overlay" hidden>
+    <div class="loader-card">
+      <img class="hex-spinner" src="../assets/hex-spinner.svg" alt="" aria-hidden="true" />
+      <p class="loader-card__text">Sending text message...</p>
+    </div>
+  </div>
+
+  <script src="../js/FHIR-testing.js"></script>
+</body>
+</html>

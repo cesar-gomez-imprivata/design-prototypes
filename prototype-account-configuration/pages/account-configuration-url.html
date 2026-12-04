@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect to Epic — Onboarding Setup</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="../index.html">
+      <img src="../assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="../assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <nav class="wizard-stepper__steps" aria-label="Onboarding progress">
+      <p class="wizard-stepper__breadcrumb">ACCOUNT CONFIGURATION</p>
+      <div class="wizard-stepper__dots">
+        <div class="step-h is-active">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">1</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Connection</span>
+        </div>
+        <div class="step-h">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">2</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Patient identifiers</span>
+        </div>
+        <div class="step-h">
+          <div class="step-h__row">
+            <span class="step-h__line step-h__line--left"></span>
+            <span class="step-h__circle">3</span>
+            <span class="step-h__line step-h__line--right"></span>
+          </div>
+          <span class="step-h__label">Choose a path</span>
+        </div>
+      </div>
+    </nav>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="../assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-stack wizard-stack--wide">
+      <div class="paui-banner-alert paui-banner-alert--warning" id="error-banner" hidden>
+        <div class="paui-banner-alert__header">
+          <img class="paui-banner-alert__icon" src="../assets/icon-banner-warning.svg" alt="" aria-hidden="true">
+          <span class="paui-banner-alert__title">Connection not verified</span>
+        </div>
+        <p class="paui-banner-alert__body">We couldn't confirm the connection. Check your server settings and try again to continue setup.</p>
+      </div>
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <h1>Where is your Epic Interconnect server?</h1>
+        <p>This is how Imprivata looks up your patients. Give us the FHIR R4 base URL for your non-production Epic environment, and we'll test it.</p>
+        <span class="wizard-card__header-tag tag tag--info">IT ADMIN</span>
+      </div>
+      <div class="wizard-card__body">
+        <div class="ehr-logo-display">
+          <img id="ehr-logo" src="../assets/ehr-epic-logo.svg" alt="Epic" width="200" height="120" />
+        </div>
+        <div class="field field--full field--reserved" id="interconnect-url-field">
+          <label for="interconnect-url">FHIR R4 base URL</label>
+          <input type="url" id="interconnect-url" value="https://interconnect.example-health.org" placeholder="https://interconnect.example-health.org" />
+          <span class="field__hint">Must be the FHIR R4 base path, not a full resource URL.</span>
+          <span class="field__error">This field is mandatory</span>
+        </div>
+        <div class="info-panel" id="interconnect-url-info">
+          <div class="info-panel__title-row">
+            <img class="info-panel__icon" src="../assets/icon-info.svg" alt="" aria-hidden="true" />
+            <p class="info-panel__title">Not sure where to find it?</p>
+          </div>
+          <p class="info-panel__text" id="info-panel-body-1">Your Epic technical coordinator can give you this. Some organizations also publish theirs at <a href="https://open.epic.com/MyApps/Endpoints" target="_blank" rel="noopener noreferrer">open.epic.com/MyApps/Endpoints</a>, though many aren't listed.</p>
+          <p class="info-panel__text" id="info-panel-body-2">Production and non-production are separate servers. Use the non-production one, not your live server.</p>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="wizard-actions wizard-actions--full">
+          <a class="btn btn-tertiary" href="account-configuration.html">Back</a>
+          <div class="wizard-actions__group">
+            <button type="button" class="btn btn-primary" id="next-btn">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div><!-- /.wizard-stack -->
+  </main>
+
+  <div class="modal-overlay" id="testing-overlay" hidden>
+    <div class="loader-card">
+      <img class="hex-spinner" src="../assets/hex-spinner.svg" alt="" aria-hidden="true" />
+      <p class="loader-card__text">Testing connection...</p>
+    </div>
+  </div>
+
+  <div class="page-loader" id="page-loader" hidden>
+    <img class="hex-spinner" src="../assets/hex-spinner.svg" alt="" aria-hidden="true" />
+  </div>
+
+  <script src="../js/account-configuration-url.js"></script>
+  <script>
+  </script>
+</body>
+</html>

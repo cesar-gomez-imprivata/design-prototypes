@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Access at time of service — Onboarding Setup</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/reset-on-entry.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__logo" href="index.html">
+      <img src="assets/imprivata-monogram.svg" class="app-header__mark" alt="" />
+      <img src="assets/imprivata-wordmark.svg" class="app-header__word" alt="Imprivata" />
+      <span class="app-header__product">Patient Access</span>
+    </a>
+    <p class="wizard-stepper__breadcrumb">PATIENT ACCESS AT TIME OF SERVICE</p>
+    <div class="app-header__right">
+      <span class="header-env-tag">Non-production</span>
+      <a class="wizard-stepper__exit" href="#">
+        <img class="wizard-stepper__exit-icon" src="assets/icon-exit.svg" alt="" aria-hidden="true">
+        <span>Exit to dashboard</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wizard-shell">
+    <div class="wizard-card wizard-card--wide">
+      <div class="wizard-card__header">
+        <h1>Patient Access at time of service</h1>
+        <p>Confirm a few quick prerequisites before configuring your patient setup. This takes about 10 minutes.</p>
+      </div>
+      <div class="wizard-card__body wizard-card__body--start">
+        <div class="wizard-step">
+          <span class="wizard-step__num">1</span>
+          <div class="wizard-step__content">
+            <p class="wizard-step__title">FHIR Configuration</p>
+            <p class="wizard-step__desc">The Interconnect base URL can be reached from the server running this application.<br /><a class="link" href="#">Documentation link</a></p>
+          </div>
+        </div>
+        <div class="wizard-step">
+          <span class="wizard-step__num">2</span>
+          <div class="wizard-step__content">
+            <p class="wizard-step__title">Photo import</p>
+            <p class="wizard-step__desc">To sync patient photos automatically from Epic to Patient Access.<br /><a class="link" href="#">Documentation link</a></p>
+          </div>
+        </div>
+        <div class="wizard-step">
+          <span class="wizard-step__num">3</span>
+          <div class="wizard-step__content">
+            <p class="wizard-step__title">Magic enrollment</p>
+            <p class="wizard-step__desc">To sync patient photos automatically from Epic to Patient Access.<br /><a class="link" href="#">Documentation link</a></p>
+          </div>
+        </div>
+        <hr class="wizard-divider" />
+        <div class="btn-row--center">
+          <a class="btn btn-primary wizard-cta--full" href="pages/FHIR-config.html">Start setup</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
