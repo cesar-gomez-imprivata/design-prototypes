@@ -1,3 +1,8 @@
+/* Loaded here, not per-page <link> tags, because every page already includes
+   this file — new pages get the font automatically instead of relying on
+   each author to remember the Google Fonts link. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap');
+
 /* ============================================================================
    Guided demo coach marks.
 
