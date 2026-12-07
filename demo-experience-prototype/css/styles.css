@@ -2452,7 +2452,7 @@ input:not([type]) {
 
 .talk-track-fade-top {
   position: absolute;
-  top: 60px;
+  top: 0;
   left: 0;
   right: 0;
   height: 50px;
