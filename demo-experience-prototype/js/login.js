@@ -14,7 +14,7 @@
         var label = tapCardBtn.querySelector(".itg-hex-label");
         if (label) label.textContent = "reading…";
         setTimeout(function () {
-          window.location.href = "pages/identify.html?from=login";
+          window.location.href = "pages/schedule.html?from=login";
         }, 1200);
       });
     }
@@ -84,7 +84,7 @@
     if (loginForm) {
       loginForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        window.location.href = "pages/identify.html?from=login";
+        window.location.href = "pages/schedule.html?from=login";
       });
     }
 

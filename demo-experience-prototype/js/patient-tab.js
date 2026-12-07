@@ -672,6 +672,29 @@
     } catch (e) {}
   }
 
+  function unmarkAppointmentCompleted(apptId) {
+    if (!apptId) return;
+    try {
+      var ids = readCompletedAppointmentIds();
+      var next = ids.filter(function (id) { return id !== apptId; });
+      sessionStorage.setItem(COMPLETED_APPT_KEY, JSON.stringify(next));
+    } catch (e) {}
+  }
+
+  function deleteAppointment(apptId) {
+    if (!apptId) return;
+    try {
+      var all = getAllAppointments();
+      Object.keys(all).forEach(function (patientId) {
+        all[patientId] = (all[patientId] || []).filter(function (appt) {
+          return appt.id !== apptId;
+        });
+      });
+      localStorage.setItem(APPOINTMENTS_KEY, JSON.stringify(all));
+    } catch (e) {}
+    unmarkAppointmentCompleted(apptId);
+  }
+
   function rowKey(btn) {
     var row = btn.closest("tr");
     var apptId = row.getAttribute("data-appt-id");
@@ -724,13 +747,13 @@
     try {
       sessionStorage.removeItem(SESSION_ACTIVE_KEY);
     } catch (e) {}
-    if (currentFileName() !== "identify.html") {
-      window.location.replace("identify.html");
+    if (currentFileName() !== "schedule.html") {
+      window.location.replace("schedule.html");
     }
   }
 
   function resetOnFreshSession() {
-    if (currentFileName() !== "identify.html") return;
+    if (currentFileName() !== "schedule.html") return;
     try {
       if (sessionStorage.getItem(SESSION_ACTIVE_KEY) === "true") return;
       resetAllState();
@@ -866,7 +889,7 @@
 
   function currentFileName() {
     var path = window.location.pathname;
-    return path.substring(path.lastIndexOf("/") + 1) || "identify.html";
+    return path.substring(path.lastIndexOf("/") + 1) || "schedule.html";
   }
 
   var PATIENT_PAGES = [
@@ -909,7 +932,7 @@
     renderPatientTab();
 
     if (wasActive && isPatientPage(currentFileName())) {
-      window.location.href = fallback ? fallback.href : "identify.html";
+      window.location.href = fallback ? fallback.href : "schedule.html";
     }
   }
 
@@ -1403,7 +1426,7 @@
     setActiveTabId(null);
     renderPatientTab();
 
-    window.location.href = "identify.html";
+    window.location.href = "schedule.html";
   }
 
   function renderAppointmentBanner() {
@@ -1729,6 +1752,8 @@
     getAllAppointments: getAllAppointments,
     isAppointmentCompleted: isAppointmentCompleted,
     markAppointmentCompleted: markAppointmentCompleted,
+    unmarkAppointmentCompleted: unmarkAppointmentCompleted,
+    deleteAppointment: deleteAppointment,
     showBanner: showBanner,
     showConfirmModal: showConfirmModal,
     deleteCurrentPatient: deleteCurrentPatient,

@@ -25,6 +25,12 @@
     });
 
     tbody.addEventListener("click", function (event) {
+      var deleteBtn = event.target.closest(".btn-delete-row");
+      if (deleteBtn && tbody.contains(deleteBtn)) {
+        handleDeleteRow(deleteBtn);
+        return;
+      }
+
       var btn = event.target.closest(".btn-check-in");
       if (!btn || !tbody.contains(btn)) return;
       var cell = btn.parentElement;
@@ -47,12 +53,102 @@
             if (apptId && window.PatientTab && typeof window.PatientTab.markAppointmentCompleted === "function") {
               window.PatientTab.markAppointmentCompleted(apptId);
             }
-            cell.innerHTML = '<span class="status-label status-completed">Completed</span>';
+            btn.remove();
+            cell.insertBefore(buildStatusLabel("completed", "Completed"), cell.firstChild);
           }
         }
       });
     });
+
+    var resetBtn = document.getElementById("btn-reset-appointments");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        handleResetAppointments(tbody);
+      });
+    }
   });
+
+  function handleDeleteRow(deleteBtn) {
+    var row = deleteBtn.closest("tr");
+    if (!row) return;
+
+    if (row.getAttribute("data-simulate-delete-failure") === "true") {
+      if (window.PatientTab && typeof window.PatientTab.showBanner === "function") {
+        window.PatientTab.showBanner({
+          modifierClass: "appointment-banner-warning",
+          iconVariant: "warning",
+          title: "Couldn’t update appointments",
+          subtitle: "An error occurred, no changes were made",
+          noOverlay: true
+        });
+      }
+      return;
+    }
+
+    var rowType = row.getAttribute("data-row-type");
+    var apptId = row.getAttribute("data-appt-id");
+
+    if (rowType === "user") {
+      // User-created appointment: permanently deleted.
+      if (apptId && window.PatientTab && typeof window.PatientTab.deleteAppointment === "function") {
+        window.PatientTab.deleteAppointment(apptId);
+      }
+    }
+    // Demo appointment: moves to the same time tomorrow (removed from today's list).
+    row.remove();
+    updateRecordCount(-1);
+  }
+
+  function handleResetAppointments(tbody) {
+    tbody.querySelectorAll("tr").forEach(function (row) {
+      var statusCell = row.querySelector("td.status-cell");
+      if (!statusCell) return;
+      var descriptionCell = row.children[3];
+      var deleteBtn = statusCell.querySelector(".btn-delete-row");
+
+      statusCell.innerHTML = "";
+      statusCell.appendChild(buildCheckInButton());
+      if (deleteBtn) statusCell.appendChild(deleteBtn);
+      if (descriptionCell) descriptionCell.textContent = "Upcoming";
+
+      var apptId = row.getAttribute("data-appt-id");
+      if (apptId && window.PatientTab && typeof window.PatientTab.unmarkAppointmentCompleted === "function") {
+        window.PatientTab.unmarkAppointmentCompleted(apptId);
+      }
+    });
+    sessionStorage.removeItem(STORAGE_KEY);
+  }
+
+  function buildCheckInButton() {
+    var btn = document.createElement("button");
+    btn.className = "btn-check-in";
+    btn.type = "button";
+    btn.textContent = "Check in";
+    return btn;
+  }
+
+  function buildStatusLabel(modifier, text) {
+    var span = document.createElement("span");
+    span.className = "status-label status-" + modifier;
+    span.textContent = text;
+    return span;
+  }
+
+  function buildDeleteButton() {
+    var btn = document.createElement("button");
+    btn.className = "btn-delete-row";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Delete row");
+    var img = document.createElement("img");
+    img.src = "../assets/icon-delete-row.svg";
+    img.alt = "";
+    btn.appendChild(img);
+    var tooltip = document.createElement("span");
+    tooltip.className = "tooltip";
+    tooltip.textContent = "Delete row";
+    btn.appendChild(tooltip);
+    return btn;
+  }
 
   function renderNewAppointments(tbody) {
     if (!window.PatientTab || typeof window.PatientTab.getAllAppointments !== "function") return;
@@ -76,6 +172,7 @@
 
   function buildRow(appointment, patientName, patientId) {
     var row = document.createElement("tr");
+    row.setAttribute("data-row-type", "user");
     if (appointment.id) row.setAttribute("data-appt-id", appointment.id);
     if (patientId) row.setAttribute("data-patient-id", patientId);
 
@@ -97,11 +194,9 @@
     row.appendChild(descriptionCell);
 
     var statusCell = document.createElement("td");
-    var checkInBtn = document.createElement("button");
-    checkInBtn.className = "btn-check-in";
-    checkInBtn.type = "button";
-    checkInBtn.textContent = "Check in";
-    statusCell.appendChild(checkInBtn);
+    statusCell.className = "status-cell";
+    statusCell.appendChild(buildCheckInButton());
+    statusCell.appendChild(buildDeleteButton());
     row.appendChild(statusCell);
 
     return row;
@@ -139,7 +234,9 @@
           checkedIn.add(rowKey(btn));
           changed = true;
         }
-        btn.parentElement.innerHTML = '<span class="status-label status-completed">Completed</span>';
+        var cell = btn.parentElement;
+        btn.remove();
+        cell.insertBefore(buildStatusLabel("completed", "Completed"), cell.firstChild);
       }
     });
     if (changed) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(checkedIn)));

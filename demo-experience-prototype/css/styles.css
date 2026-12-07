@@ -1491,7 +1491,6 @@ input, select {
   background: #ffffff;
   border: 1px solid #d3d3d3;
   border-radius: 8px;
-  overflow: hidden;
   width: 100%;
 }
 
@@ -1501,6 +1500,8 @@ input, select {
   justify-content: space-between;
   background: #f3f4f5;
   border-bottom: 1px solid #e5e5eb;
+  border-top-left-radius: 7px;
+  border-top-right-radius: 7px;
   padding: 10px 20px;
   font-size: 12px;
   font-weight: 600;
@@ -1529,6 +1530,14 @@ table.schedule-grid td {
   color: #374151;
   font-size: 14px;
   padding: 10px;
+}
+
+table.schedule-grid tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 7px;
+}
+
+table.schedule-grid tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 7px;
 }
 
 table.schedule-grid td:nth-child(3) {
@@ -1578,12 +1587,12 @@ table.schedule-grid tr.schedule-separator td {
 .btn-check-in {
   background: #e4eaf4;
   border: 1px solid #374151;
-  border-radius: 6px;
+  border-radius: 4px;
   color: #374151;
   cursor: pointer;
   font-size: 12px;
   font-weight: 500;
-  padding: 4px 16px;
+  padding: 4px 8px;
 }
 
 .btn-check-in:hover {
@@ -1592,6 +1601,105 @@ table.schedule-grid tr.schedule-separator td {
 
 .btn-check-in:active {
   background: #b0c5e3;
+}
+
+.btn-reset-appointments {
+  background: #ffffff;
+  border: 1px solid #122d6b;
+  border-radius: 4px;
+  color: #122d6b;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.btn-reset-appointments:hover {
+  background: #ecf0f6;
+}
+
+.btn-reset-appointments:active {
+  background: #dbe5f1;
+}
+
+.btn-reset-appointments:disabled {
+  border-color: #d3d3d3;
+  color: #9ca3af;
+  cursor: default;
+  background: #ffffff;
+}
+
+table.schedule-grid td.status-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 20px;
+}
+
+.btn-delete-row {
+  background: #ffffff;
+  border: 1px solid #1a4f9c;
+  border-radius: 3px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.btn-delete-row img {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-delete-row:hover {
+  background: #d7d8da;
+  border-color: #4a86cf;
+}
+
+.btn-delete-row:active {
+  background: #c3c5c8;
+}
+
+.btn-delete-row .tooltip {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000000;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 8px 16px;
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 20;
+}
+
+.btn-delete-row .tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: #000000;
+  transform: translate(-50%, -6px) rotate(45deg);
+}
+
+.btn-delete-row:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* ---------- Patient chart screen (Demographics) ---------- */

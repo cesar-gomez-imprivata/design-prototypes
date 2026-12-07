@@ -108,7 +108,10 @@
                 <h1 class="schedule-title">Schedule</h1>
                 <p class="schedule-subtitle">View and manage today's patient <strong>appointments</strong>.</p>
               </div>
-              <p class="chart-review-last-updated">Last updated: Today</p>
+              <div class="schedule-header-right">
+                <button type="button" class="btn-reset-appointments" id="btn-reset-appointments">Reset appointments</button>
+                <p class="chart-review-last-updated">Last updated: Today</p>
+              </div>
             </div>
 
             <div class="schedule-table">
@@ -127,96 +130,96 @@
                   </tr>
                 </thead>
                 <tbody id="schedule-body">
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>07:00 AM</td>
                     <td>New patient visit</td>
                     <td>Lee Thompson</td>
                     <td>Done</td>
-                    <td><span class="status-label status-completed">Completed</span></td>
+                    <td class="status-cell"><span class="status-label status-completed">Completed</span><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>07:15 AM</td>
                     <td>Consultation</td>
                     <td>Lee Thompson</td>
                     <td>Done</td>
-                    <td><span class="status-label status-completed">Completed</span></td>
+                    <td class="status-cell"><span class="status-label status-completed">Completed</span><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>07:30 AM</td>
                     <td>Wellness visit</td>
                     <td>Jessica Lee</td>
                     <td>Done</td>
-                    <td><span class="status-label status-completed">Completed</span></td>
+                    <td class="status-cell"><span class="status-label status-completed">Completed</span><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>08:00 AM</td>
                     <td>Chronic Care</td>
                     <td>Samuel O'Connor</td>
                     <td>Rescheduled</td>
-                    <td><span class="status-label status-cancelled">Cancelled</span></td>
+                    <td class="status-cell"><span class="status-label status-cancelled">Cancelled</span><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>09:00 AM</td>
                     <td>Primary care</td>
-                    <td>Linda Moreno</td>
+                    <td>Maya Patel</td>
                     <td>Upcoming</td>
-                    <td><button class="btn-check-in" type="button">Check in</button></td>
+                    <td class="status-cell"><button class="btn-check-in" type="button">Check in</button><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>10:15 AM</td>
                     <td>Cardiology</td>
-                    <td>Linda Moreno</td>
+                    <td>Ethan Brooks</td>
                     <td>Upcoming</td>
-                    <td><button class="btn-check-in" type="button">Check in</button></td>
+                    <td class="status-cell"><button class="btn-check-in" type="button">Check in</button><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>11:30 AM</td>
                     <td>Dermatology</td>
-                    <td>Linda Moreno</td>
+                    <td>Sofia Chen</td>
                     <td>Upcoming</td>
-                    <td><button class="btn-check-in" type="button">Check in</button></td>
+                    <td class="status-cell"><button class="btn-check-in" type="button">Check in</button><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>01:45 PM</td>
                     <td>Orthopedics</td>
-                    <td>Linda Moreno</td>
+                    <td>Noah Williams</td>
                     <td>Upcoming</td>
-                    <td><button class="btn-check-in" type="button">Check in</button></td>
+                    <td class="status-cell"><button class="btn-check-in" type="button">Check in</button><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>02:00 PM</td>
                     <td>Behavioral health</td>
-                    <td>Linda Moreno</td>
+                    <td>Amara Okafor</td>
                     <td>Upcoming</td>
-                    <td><button class="btn-check-in" type="button">Check in</button></td>
+                    <td class="status-cell"><button class="btn-check-in" type="button">Check in</button><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo" data-simulate-delete-failure="true">
                     <td>03:30 PM</td>
                     <td>Ophthalmology</td>
-                    <td>Linda Moreno</td>
+                    <td>Failed action</td>
                     <td>Upcoming</td>
-                    <td><button class="btn-check-in" type="button">Check in</button></td>
+                    <td class="status-cell"><button class="btn-check-in" type="button">Check in</button><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>04:00 PM</td>
                     <td>Radiology</td>
                     <td>Emily Carter</td>
                     <td>Rescheduled</td>
-                    <td><span class="status-label status-cancelled">Cancelled</span></td>
+                    <td class="status-cell"><span class="status-label status-cancelled">Cancelled</span><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>05:00 PM</td>
                     <td>Follow-up</td>
                     <td>Sophie Reynolds</td>
                     <td>Rescheduled</td>
-                    <td><span class="status-label status-cancelled">Cancelled</span></td>
+                    <td class="status-cell"><span class="status-label status-cancelled">Cancelled</span><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
-                  <tr>
+                  <tr data-row-type="demo">
                     <td>06:00 PM</td>
                     <td>Consultation required</td>
                     <td>Oliver Bennett</td>
                     <td>Rescheduled</td>
-                    <td><span class="status-label status-cancelled">Cancelled</span></td>
+                    <td class="status-cell"><span class="status-label status-cancelled">Cancelled</span><button class="btn-delete-row" type="button" aria-label="Delete row"><img src="../assets/icon-delete-row.svg" alt="" /><span class="tooltip">Delete row</span></button></td>
                   </tr>
                 </tbody>
               </table>
