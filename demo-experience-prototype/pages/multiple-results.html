@@ -194,6 +194,10 @@
           <div class="content-tab content-tab-disabled" id="sidebar-tab-visit-reports">Visit reports</div>
           <button class="content-tab content-tab-active-soft" id="sidebar-tab-talk-track" type="button">Talk track</button>
         </div>
+        <button class="chart-sidebar-drawer-handle" id="sidebar-toggle-btn" aria-label="Toggle sidebar" type="button">
+            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
+          </button>
+        <div class="chart-sidebar-body">
         <div class="chart-sidebar-contents" id="sidebar-panel-talk-track">
           <div class="talk-track-step">
             <div class="talk-track-header">
@@ -307,6 +311,7 @@
           </div>
         </div>
         <div class="talk-track-fade-top" id="talk-track-fade-top" aria-hidden="true"></div>
+        </div>
       </aside>
     </div>
   </div>
@@ -338,5 +343,6 @@
     });
   </script>
   <script src="../guide/coach.js"></script>
+  <script src="../js/sidebar-toggle.js"></script>
 </body>
 </html>

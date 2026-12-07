@@ -305,6 +305,10 @@
           <button class="content-tab" id="sidebar-tab-talk-track" type="button">Talk track</button>
           <button class="content-tab" id="sidebar-tab-identity" type="button">Identity</button>
         </div>
+        <button class="chart-sidebar-drawer-handle" id="sidebar-toggle-btn" aria-label="Toggle sidebar" type="button">
+            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
+          </button>
+        <div class="chart-sidebar-body">
         <div class="chart-sidebar-contents" id="sidebar-panel-reports">
           <p class="chart-sidebar-updated">Current as of Wed, May 27, 2026 10:00am</p>
           <div class="chart-sidebar-divider"></div>
@@ -634,8 +638,19 @@
             <div class="identity-verified-state" id="identity-verified-state">
               <p class="identity-card-title">Verification complete</p>
               <div class="identity-verified-banner identity-verified-banner--complete">
-                <img src="../assets/icon-verified-check.svg" alt="" class="identity-verified-icon">
-                <p class="identity-verified-banner-text">Identity verified</p>
+                <img src="../assets/icon-verified-check-green.svg" alt="" class="identity-verified-icon">
+                <p class="identity-verified-banner-text"><strong>Identity verified</strong> · face match</p>
+              </div>
+              <div class="identity-linda-header">
+                <div class="identity-linda-photo-wrap">
+                  <img src="../assets/photo-linda-moreno.png" alt="Enrolled photo" class="identity-linda-photo">
+                  <div class="identity-verified-photo-label">Enrolled photo</div>
+                </div>
+                <div class="identity-linda-demographics">
+                  <p><span class="identity-verified-label">Name:</span> <span class="identity-verified-value">Linda Moreno</span></p>
+                  <p><span class="identity-verified-label">DOB:</span> <span class="identity-verified-value">12/16/1974</span></p>
+                  <p><span class="identity-verified-label">MRN:</span> <span class="identity-verified-value">3872616</span></p>
+                </div>
               </div>
               <button class="identity-send-btn identity-send-btn-outline" type="button" id="identity-start-new-btn">
                 Start new verification
@@ -679,6 +694,7 @@
             </div>
           </div>
         </div>
+        </div>
       </aside>
     </div>
   </div>
@@ -687,5 +703,6 @@
   <script src="../js/patient-demographics.js?v=26"></script>
   <script src="../js/identity-verification.js"></script>
   <script src="../guide/coach.js"></script>
+  <script src="../js/sidebar-toggle.js"></script>
 </body>
 </html>

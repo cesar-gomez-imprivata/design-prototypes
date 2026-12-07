@@ -366,13 +366,82 @@
         </div>
       </main>
       <!-- RIGHT SIDEBAR -->
-      <aside class="chart-sidebar">
+      <aside class="chart-sidebar chart-sidebar--no-header">
         <div class="content-tabs content-tabs--right">
-          <div class="content-tab content-tab-disabled" id="sidebar-tab-reports">Reports</div>
-          <div class="content-tab content-tab-disabled" id="sidebar-tab-visit-reports">Visit reports</div>
-          <button class="content-tab content-tab-active-soft" id="sidebar-tab-talk-track" type="button">Talk track</button>
+          <button class="content-tab content-tab-active-soft" id="sidebar-tab-reports" type="button">Reports</button>
+          <button class="content-tab" id="sidebar-tab-visit-reports" type="button">Visit reports</button>
+          <button class="content-tab" id="sidebar-tab-talk-track" type="button">Talk track</button>
+          <div class="content-tab content-tab-disabled" id="sidebar-tab-identity">Identity</div>
         </div>
-        <div class="chart-sidebar-contents" id="sidebar-panel-talk-track">
+        <button class="chart-sidebar-drawer-handle" id="sidebar-toggle-btn" aria-label="Toggle sidebar" type="button">
+            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
+          </button>
+        <div class="chart-sidebar-body">
+        <div class="chart-sidebar-contents" id="sidebar-panel-reports">
+          <p class="chart-sidebar-updated">Current as of Wed, May 27, 2026 10:00am</p>
+          <div class="chart-sidebar-divider"></div>
+
+          <div class="chart-box">
+            <p class="chart-box-title">index</p>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Eval notes</p>
+              <p class="chart-box-value">Regulatory</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Daily notes</p>
+              <p class="chart-box-value">Meds/Hx</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Progress notes</p>
+              <p class="chart-box-value">POC Co Sign</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Clinical</p>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <p class="chart-box-title">visit encounters</p>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Episode count</p>
+              <p class="chart-box-value">1</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">G code count</p>
+              <p class="chart-box-value">1</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Progress note count</p>
+              <p class="chart-box-value">1</p>
+            </div>
+            <p class="chart-box-note">No order of rehab plan of care internal is found.</p>
+            <p class="chart-box-note">No order of rehab plan of care external is found.</p>
+          </div>
+        </div>
+
+        <div class="chart-sidebar-contents" id="sidebar-panel-visit-reports" hidden>
+          <div class="chart-box">
+            <p class="chart-box-title">visit reports summary</p>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Total reports</p>
+              <p class="chart-box-value chart-box-value-strong">6</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Signed</p>
+              <p class="chart-box-value chart-box-value-strong">5</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Co-signed</p>
+              <p class="chart-box-value chart-box-value-strong">4</p>
+            </div>
+            <div class="chart-box-row">
+              <p class="chart-box-label">Pending co-sign</p>
+              <p class="chart-box-value chart-box-value-strong">1</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-sidebar-contents" id="sidebar-panel-talk-track" hidden>
           <div class="talk-track-step">
             <div class="talk-track-header">
               <div class="talk-track-badge">1</div>
@@ -496,6 +565,7 @@
           </div>
         </div>
         <div class="talk-track-fade-top" id="talk-track-fade-top" aria-hidden="true"></div>
+        </div>
       </aside>
     </div>
   </div>
@@ -584,5 +654,11 @@
     })();
   </script>
   <script src="../guide/coach.js"></script>
+  <script src="../js/sidebar-toggle.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      PatientTab.initSidebarTabsById();
+    });
+  </script>
 </body>
 </html>

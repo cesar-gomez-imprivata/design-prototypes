@@ -342,7 +342,7 @@
     var activeEntry = (savedKey && entries.filter(function (entry) {
       return sidebarTabKey(entry) === savedKey;
     })[0]) || entries.filter(function (entry) {
-      return sidebarTabKey(entry) === "talk-track";
+      return sidebarTabKey(entry) === "reports";
     })[0] || entries[0];
 
     function activate(target) {

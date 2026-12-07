@@ -318,6 +318,10 @@
           <button class="content-tab" id="sidebar-tab-visit-reports" type="button">Visit reports</button>
           <button class="content-tab" id="sidebar-tab-talk-track" type="button">Talk track</button>
         </div>
+        <button class="chart-sidebar-drawer-handle" id="sidebar-toggle-btn" aria-label="Toggle sidebar" type="button">
+            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
+          </button>
+        <div class="chart-sidebar-body">
         <div class="chart-sidebar-contents" id="sidebar-panel-reports">
           <p class="chart-sidebar-updated">Current as of Wed, May 27, 2026 10:00am</p>
           <div class="chart-sidebar-divider"></div>
@@ -573,6 +577,7 @@
           </div>
         </div>
         <div class="talk-track-fade-top" id="talk-track-fade-top" aria-hidden="true"></div>
+        </div>
       </aside>
     </div>
   </div>
@@ -580,5 +585,6 @@
   <script src="../js/patient-tab.js?v=15"></script>
   <script src="../js/patient-created.js"></script>
   <script src="../guide/coach.js"></script>
+  <script src="../js/sidebar-toggle.js"></script>
 </body>
 </html>
