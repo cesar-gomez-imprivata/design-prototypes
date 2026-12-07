@@ -496,7 +496,7 @@
        way back for the identify closer. enrolledCreated tells them apart - it is
        0 until the enroll phase finishes, and the two predicates cannot both hold. */
     {
-      screen: 'pages/identify.html',
+      screen: ['pages/identify.html', 'pages/schedule.html'],
       eyebrow: 'Phase one: Enroll',
       title: 'Step 2 &middot; Add a patient',
       order: 2,
