@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>cosmosEMR &middot; Linda Moreno &middot; Schedule</title>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-light.svg" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+<script src="../js/reload-guard.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="icon" type="image/svg+xml" href="../assets/favicon-light.svg" media="(prefers-color-scheme: light)" />
-<link rel="icon" type="image/svg+xml" href="../assets/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
-<script src="../js/reload-guard.js"></script>
-<link rel="stylesheet" href="../css/styles.css?v=30" />
+<link rel="stylesheet" href="../css/styles.css?v=35" />
 <link rel="stylesheet" href="../guide/coach.css" />
 </head>
 <body>
@@ -18,10 +18,10 @@
   <div class="app">
     <!-- HEADER -->
     <header class="header">
-      <img class="header-logo" src="../assets/logo-cosmos-icon.svg" alt="cosmosEMR" />
+      <img class="header-logo" src="../assets/logos/logo-cosmos-icon.svg" alt="cosmosEMR" />
       <p class="header-title">Patient registrar - CityPoint Healthcare</p>
       <button type="button" class="header-ichart-btn" id="go-to-ichart-btn" hidden>
-        <img src="../assets/icon-ichart-plus.svg" alt="" />
+        <img src="../assets/icons/icon-ichart-plus.svg" alt="" />
         <span>Go to iChart</span>
       </button>
     </header>
@@ -30,15 +30,15 @@
     <div class="tabs">
       <nav class="tabs-left">
         <button class="tab-icon-btn" aria-label="Schedule" id="tab-schedule">
-          <img src="../assets/icon-schedule.svg" alt="" />
+          <img src="../assets/icons/icon-schedule.svg" alt="" />
           <span class="tooltip">Schedule</span>
         </button>
         <button class="tab-icon-btn" aria-label="Add patient" id="tab-add-patient">
-          <img src="../assets/icon-add-patient.svg" alt="" />
+          <img src="../assets/icons/icon-add-patient.svg" alt="" />
           <span class="tooltip">Add patient</span>
         </button>
         <button class="tab-icon-btn" aria-label="Identify" id="tab-identify">
-          <img src="../assets/icon-identify-tab.svg" alt="" />
+          <img src="../assets/icons/icon-identify-tab.svg" alt="" />
           <span class="tooltip">Identify</span>
         </button>
       </nav>
@@ -47,11 +47,11 @@
 
       <div class="logout-widget">
         <div class="logout-btn" id="logout-btn">
-          <img src="../assets/icon-logout.svg" alt="" />
+          <img src="../assets/icons/icon-logout.svg" alt="" />
           <span>Log out</span>
         </div>
         <div class="logout-namestrip">
-          <img class="logout-namestrip-tail" src="../assets/rectangle-flag.svg" alt="" />
+          <img class="logout-namestrip-tail" src="../assets/icons/rectangle-flag.svg" alt="" />
           <span>Dr. John Watson</span>
         </div>
         <div class="logout-avatar">JW</div>
@@ -65,15 +65,15 @@
         <div class="avatar-block">
           <div class="profile-photo profile-photo-initials" data-patient-avatar>LM</div>
           <div class="avatar-icons-right">
-            <button class="icon-btn icon-btn-round" title="Message"><img src="../assets/icon-button-large.svg" alt="" /></button>
-            <button class="icon-btn icon-btn-round" title="More"><img src="../assets/icon-button-generic.svg" alt="" /></button>
+            <button class="icon-btn icon-btn-round" title="Message"><img src="../assets/icons/icon-button-large.svg" alt="" /></button>
+            <button class="icon-btn icon-btn-round" title="More"><img src="../assets/icons/icon-button-generic.svg" alt="" /></button>
           </div>
         </div>
 
         <div class="divider"></div>
 
         <button class="btn-identify" id="enroll-biometric-btn" type="button">
-          <img src="../assets/icon-update-photo.svg" alt="" />
+          <img src="../assets/icons/icon-update-photo.svg" alt="" />
           <span>Enroll biometric</span>
         </button>
         <script>
@@ -86,19 +86,19 @@
                 var btn = document.getElementById("enroll-biometric-btn");
                 btn.disabled = true;
                 var icon = btn.querySelector("img");
-                if (icon) icon.src = "../assets/icon-update-photo-disabled.svg";
+                if (icon) icon.src = "../assets/icons/icon-update-photo-disabled.svg";
               }
             } catch (e) {}
           })();
         </script>
 
         <button class="btn-secondary btn-full-width" id="new-appointment-btn" type="button">
-          <img src="../assets/icon-new-appointment.svg" alt="" />
+          <img src="../assets/icons/icon-new-appointment.svg" alt="" />
           <span>New appointment</span>
         </button>
 
         <button class="btn-tertiary btn-full-width btn-next-appointment" id="next-appointment-btn" type="button" hidden>
-          <img src="../assets/icon-check-next-visit.svg" alt="" />
+          <img src="../assets/icons/icon-check-next-visit.svg" alt="" />
           <span>Check-in for next visit</span>
         </button>
 
@@ -140,31 +140,31 @@
       <div class="chart-middle">
         <div class="content-tabs content-tabs--outer">
           <button class="content-tab" id="tab-chart-review-inner" type="button">
-            <img src="../assets/icon-tab-chart-review.svg" alt="" />
+            <img src="../assets/icons/icon-tab-chart-review.svg" alt="" />
             <span>Chart review</span>
           </button>
           <div class="content-tab content-tab-disabled">
-            <img src="../assets/icon-tab-episode-disabled.svg" alt="" />
+            <img src="../assets/icons/icon-tab-episode-disabled.svg" alt="" />
             <span>Episode</span>
           </div>
           <div class="content-tab content-tab-disabled">
-            <img src="../assets/icon-tab-notes-disabled.svg" alt="" />
+            <img src="../assets/icons/icon-tab-notes-disabled.svg" alt="" />
             <span>Notes</span>
           </div>
           <div class="content-tab content-tab-disabled">
-            <img src="../assets/icon-tab-treatments-disabled.svg" alt="" />
+            <img src="../assets/icons/icon-tab-treatments-disabled.svg" alt="" />
             <span>Treatments</span>
           </div>
           <div class="content-tab content-tab-disabled">
-            <img src="../assets/icon-tab-labs-disabled.svg" alt="" />
+            <img src="../assets/icons/icon-tab-labs-disabled.svg" alt="" />
             <span>Labs</span>
           </div>
           <button class="content-tab" id="tab-demographics-inner" type="button">
-            <img src="../assets/icon-tab-demographics.svg" alt="" />
+            <img src="../assets/icons/icon-tab-demographics.svg" alt="" />
             <span>Demographics</span>
           </button>
           <button class="content-tab content-tab-active" type="button" aria-current="page">
-            <img src="../assets/icon-tab-schedule-inner.svg" alt="" />
+            <img src="../assets/icons/icon-tab-schedule-inner.svg" alt="" />
             <span>Schedule</span>
           </button>
         </div>
@@ -311,7 +311,7 @@
           <button class="content-tab" id="sidebar-tab-identity" type="button">Identity</button>
         </div>
         <button class="chart-sidebar-drawer-handle" id="sidebar-toggle-btn" aria-label="Toggle sidebar" type="button">
-            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
+            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icons/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
           </button>
         <div class="chart-sidebar-body">
         <div class="chart-sidebar-contents" id="sidebar-panel-reports">
@@ -575,7 +575,7 @@
               <p class="identity-card-title">Verify this caller</p>
               <div class="identity-linda-header">
                 <div class="identity-linda-photo-wrap">
-                  <img src="../assets/photo-linda-moreno-caller.jpg" alt="Linda Moreno" class="identity-linda-photo">
+                  <img src="../assets/images/photo-linda-moreno-caller.jpg" alt="Linda Moreno" class="identity-linda-photo">
                 </div>
                 <div class="identity-linda-demographics">
                   <p><span class="identity-verified-label">Name:</span> <span class="identity-verified-value">Linda Moreno</span></p>
@@ -590,7 +590,7 @@
               <hr class="identity-linda-divider">
               <p class="identity-linda-body">The caller takes a photo on their phone. We compare it with the enrolled photo.</p>
               <button class="identity-send-btn" type="button" id="identity-emma-send-btn">
-                <img src="../assets/icon-link.svg" alt="">
+                <img src="../assets/icons/icon-link.svg" alt="">
                 Send verification link
               </button>
             </div>
@@ -612,12 +612,12 @@
                 <p class="identity-phone-hint">We'll send a secure verification link</p>
               </div>
               <button class="identity-send-link-btn" type="button" id="identity-send-link-btn">
-                <img src="../assets/icon-link-white.svg" alt="">
+                <img src="../assets/icons/icon-link-white.svg" alt="">
                 Send link
               </button>
               <div style="display:flex;justify-content:center;width:100%">
                 <button class="identity-cancel-btn" type="button" id="identity-cancel-btn">
-                  <img src="../assets/icon-x-blue.svg" alt="">
+                  <img src="../assets/icons/icon-x-blue.svg" alt="">
                   Cancel
                 </button>
               </div>
@@ -635,7 +635,7 @@
               </div>
               <div style="display:flex;justify-content:center;width:100%">
                 <button class="identity-cancel-btn" type="button" id="identity-cancel-verify-btn">
-                  <img src="../assets/icon-x-blue.svg" alt="">
+                  <img src="../assets/icons/icon-x-blue.svg" alt="">
                   Cancel verification
                 </button>
               </div>
@@ -643,12 +643,12 @@
             <div class="identity-verified-state" id="identity-verified-state">
               <p class="identity-card-title">Verification complete</p>
               <div class="identity-verified-banner identity-verified-banner--complete">
-                <img src="../assets/icon-verified-check-green.svg" alt="" class="identity-verified-icon">
+                <img src="../assets/icons/icon-verified-check-green.svg" alt="" class="identity-verified-icon">
                 <p class="identity-verified-banner-text"><strong>Identity verified</strong> · face match</p>
               </div>
               <div class="identity-linda-header">
                 <div class="identity-linda-photo-wrap">
-                  <img src="../assets/photo-linda-moreno.png" alt="Enrolled photo" class="identity-linda-photo">
+                  <img src="../assets/images/photo-linda-moreno.png" alt="Enrolled photo" class="identity-linda-photo">
                   <div class="identity-verified-photo-label">Enrolled photo</div>
                 </div>
                 <div class="identity-linda-demographics">
@@ -664,12 +664,12 @@
             <div class="identity-verified-state" id="identity-enrolled-state">
               <p class="identity-card-title">Verification complete</p>
               <div class="identity-verified-banner identity-verified-banner--complete">
-                <img src="../assets/icon-verified-check-green.svg" alt="" class="identity-verified-icon">
+                <img src="../assets/icons/icon-verified-check-green.svg" alt="" class="identity-verified-icon">
                 <p class="identity-verified-banner-text"><strong>Identity verified</strong> · face enrolled</p>
               </div>
               <div class="identity-linda-header">
                 <div class="identity-linda-photo-wrap">
-                  <img src="../assets/photo-linda-moreno-caller.jpg" alt="Caller photo" class="identity-linda-photo">
+                  <img src="../assets/images/photo-linda-moreno-caller.jpg" alt="Caller photo" class="identity-linda-photo">
                   <div class="identity-verified-photo-label">Caller photo</div>
                 </div>
                 <div class="identity-linda-demographics">
@@ -688,11 +688,11 @@
             <div class="identity-ended-state" id="identity-ended-state">
               <p class="identity-card-title">Verification ended</p>
               <div class="identity-ended-banner">
-                <img src="../assets/icon-inline-warning.svg" alt="" class="identity-ended-banner-icon">
+                <img src="../assets/icons/icon-inline-warning.svg" alt="" class="identity-ended-banner-icon">
                 <p class="identity-ended-banner-text" id="identity-ended-banner-text"></p>
               </div>
               <div class="identity-ended-legend">
-                <img src="../assets/icon-warning-dot.svg" alt="" class="identity-ended-legend-dot">
+                <img src="../assets/icons/icon-warning-dot.svg" alt="" class="identity-ended-legend-dot">
                 <p class="identity-ended-legend-text" id="identity-ended-legend-text"></p>
               </div>
               <button class="identity-send-btn identity-send-btn-outline" type="button" id="identity-ended-action-btn"></button>
@@ -704,7 +704,7 @@
     </div>
   </div>
 
-  <script src="../js/patient-tab.js?v=15"></script>
+  <script src="../js/patient-tab.js?v=16"></script>
   <script src="../js/patient-schedule.js?v=4"></script>
   <script src="../js/identity-verification.js"></script>
   <script src="../guide/coach.js"></script>

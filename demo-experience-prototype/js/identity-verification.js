@@ -40,6 +40,18 @@
     return true;
   }
 
+  // An enrollment patient who has already had her face/photo enrolled —
+  // either via the "Enroll biometric" button on her chart or by completing
+  // the long Persona/gov-ID mobile flow once — skips the long flow from then
+  // on and behaves like Linda's short face-match path instead.
+  function isFaceEnrolled(patientId) {
+    return !!(PT.isBiometricEnrolled && PT.isBiometricEnrolled(patientId));
+  }
+
+  function needsGovIdFlow(patientId) {
+    return isEnrollmentPatient(patientId) && !isFaceEnrolled(patientId);
+  }
+
   var errorInputValue = null;
 
   // Fallback contact info for the default caller if no record is seeded yet.
@@ -110,6 +122,16 @@
     try { sessionStorage.removeItem(SIDEBAR_BADGE_KEY + pid); } catch (e) {}
   }
 
+  function isIsabellaJohnson(patientId) {
+    var name = getPatientDisplayName(patientId) || "";
+    return name.trim().toLowerCase() === "isabella johnson";
+  }
+
+  function getEnrolledPhotoSrc(patientId) {
+    if (isIsabellaJohnson(patientId)) return "../assets/images/photo-isabella-johnson-enrolled.png";
+    return "../workflows/assets/images/emma.png";
+  }
+
   function patchVerifiedStateForLinda(verifiedState) {
     var openBtn = verifiedState.querySelector("#identity-open-emma-btn");
     if (openBtn) openBtn.textContent = "Open Linda's record";
@@ -127,12 +149,38 @@
     if (mrnEl) mrnEl.textContent = record.mrn;
     var photoWraps = verifiedState.querySelectorAll(".identity-verified-photo, .identity-linda-photo");
     photoWraps.forEach(function (img) {
-      img.src = "../assets/photo-isabella-johnson-enrolled.png";
+      img.src = getEnrolledPhotoSrc(patientId);
       img.alt = record.name;
       img.style.objectFit = "cover";
     });
     var bannerText = verifiedState.querySelector(".identity-verified-banner-text");
     if (bannerText) bannerText.innerHTML = "<strong>Identity verified</strong> · face enrolled";
+  }
+
+  // Once an enrollment patient (e.g. Isabella Johnson) has completed identity
+  // verification, replace her sidebar initials and the demographics page's
+  // main photo placeholder with the real enrolled photo everywhere those
+  // elements appear — not just inside the Identity card itself.
+  function applyVerifiedPhotoChrome(patientId) {
+    if (!isEnrollmentPatient(patientId) || !wasEverVerified(patientId)) return;
+    var record = getPatientRecord(patientId);
+    var name = (record && record.name) || getPatientDisplayName(patientId) || "";
+    var src = getEnrolledPhotoSrc(patientId);
+
+    document.querySelectorAll("[data-patient-avatar]").forEach(function (avatar) {
+      var photo = document.createElement("img");
+      photo.className = "profile-photo profile-photo-real";
+      photo.src = src;
+      photo.alt = name;
+      avatar.replaceWith(photo);
+    });
+
+    document.querySelectorAll("[data-patient-photo]").forEach(function (img) {
+      img.src = src;
+      img.alt = name;
+      img.classList.add("profile-photo-real");
+      img.classList.remove("profile-photo-initials");
+    });
   }
 
   function patchEmmaStateForPatient(emmaState, patientId, isEnrollment) {
@@ -149,10 +197,10 @@
       var record = getPatientRecord(patientId);
       if (photoEl) {
         if (wasEverVerified(patientId)) {
-          photoEl.src = "../assets/photo-isabella-johnson-enrolled.png";
+          photoEl.src = getEnrolledPhotoSrc(patientId);
           photoEl.alt = record ? record.name : "";
         } else {
-          photoEl.src = "../assets/photo-placeholder-rect.svg";
+          photoEl.src = "../assets/images/photo-placeholder-rect.svg";
           photoEl.alt = "";
         }
         photoEl.style.objectFit = "cover";
@@ -163,13 +211,16 @@
       if (bannerEl) bannerEl.style.display = "none";
       if (methodEl) methodEl.innerHTML = "Verification method: <strong>government ID &amp; photo</strong>";
     } else {
+      var isLindaPatient = patientId === LINDA_ID || !patientId;
+      var faceRecord = isLindaPatient ? null : getPatientRecord(patientId);
       if (photoEl) {
-        photoEl.src = "../assets/photo-linda-moreno-caller.jpg";
+        photoEl.src = isLindaPatient ? "../assets/images/photo-linda-moreno-caller.jpg" : getEnrolledPhotoSrc(patientId);
+        photoEl.alt = faceRecord ? faceRecord.name : "Linda Moreno";
         photoEl.style.objectFit = "cover";
       }
-      if (nameEl) nameEl.textContent = "Linda Moreno";
-      if (dobEl) dobEl.textContent = "12/16/1974";
-      if (mrnEl) mrnEl.textContent = "3872616";
+      if (nameEl) nameEl.textContent = faceRecord ? faceRecord.name : "Linda Moreno";
+      if (dobEl) dobEl.textContent = faceRecord ? faceRecord.dob : "12/16/1974";
+      if (mrnEl) mrnEl.textContent = faceRecord ? faceRecord.mrn : "3872616";
       if (bannerEl) bannerEl.style.removeProperty("display");
       if (methodEl) methodEl.innerHTML = "Verification method: <strong>face match</strong>";
     }
@@ -247,7 +298,7 @@
     if (isLinda || isEnrollment) {
       if (emmaState) {
         emmaState.style.display = "";
-        patchEmmaStateForPatient(emmaState, patientId, isEnrollment);
+        patchEmmaStateForPatient(emmaState, patientId, needsGovIdFlow(patientId));
       }
       if (identityCard) identityCard.classList.add("is-visible");
     } else {
@@ -515,6 +566,7 @@
           if (isEnrollmentPatient(pid)) patchVerifiedStateDemographics(verifiedState, pid);
           verifiedState.classList.add("is-active");
           showSidebarVerifiedBadge();
+          applyVerifiedPhotoChrome(pid);
           requestAnimationFrame(function () { requestAnimationFrame(function () { verifiedState.classList.add("is-visible"); }); });
         }
       }
@@ -562,8 +614,10 @@
         saveIdentityStep(patientId, "loading", inputVal);
         sendState.classList.remove("is-active");
 
-        if (isEnrollmentPatient(patientId)) {
+        if (needsGovIdFlow(patientId)) {
           try { sessionStorage.setItem("cosmosemr:personaFlow", "1"); } catch (e) {}
+        } else {
+          try { sessionStorage.removeItem("cosmosemr:personaFlow"); } catch (e) {}
         }
         activeOverlay = showMobileOverlay(patientId);
       });
@@ -598,7 +652,7 @@
           if (loadingState) loadingState.classList.remove("is-active");
           if (emmaState) {
             emmaState.style.display = "";
-            patchEmmaStateForPatient(emmaState, patientId, isEnrollmentPatient(patientId));
+            patchEmmaStateForPatient(emmaState, patientId, needsGovIdFlow(patientId));
           }
           if (emailInput) {
             emailInput.value = "lmoreno@mail.com";
@@ -718,7 +772,7 @@
     var legend = document.createElement("div");
     legend.className = "identity-ended-legend";
     var legendDot = document.createElement("img");
-    legendDot.src = base + "/assets/icon-warning-dot.svg";
+    legendDot.src = base + "/assets/icons/icon-warning-dot.svg";
     legendDot.alt = "";
     legendDot.className = "identity-ended-legend-dot";
     var legendText = document.createElement("p");
@@ -770,8 +824,8 @@
     var bannerIcon = endedState.querySelector(".identity-ended-banner-icon");
     if (bannerIcon) {
       bannerIcon.src = base + (isFailed
-        ? "/assets/icon-inline-error.svg"
-        : "/assets/icon-inline-warning.svg");
+        ? "/assets/icons/icon-inline-error.svg"
+        : "/assets/icons/icon-inline-warning.svg");
     }
 
     var bannerText = endedState.querySelector(".identity-ended-banner-text");
@@ -886,12 +940,17 @@
       };
     }
 
-    var logoSrc = "../assets/citypoint-logo-small.svg";
-    var logoIpaSrc = "../assets/citypoint-logo-ipa-mobile.svg";
-    var closeSrc = "../assets/icon-close.svg";
-    var videoSrc = isEnrollmentPatient(getCurrentPatientId())
-      ? "../workflows/assets/stephanie.mp4"
-      : "../workflows/assets/linda-moreno-video.mp4";
+    var logoSrc = "../assets/logos/citypoint-logo-small.svg";
+    var logoIpaSrc = "../assets/logos/citypoint-logo-ipa-mobile.svg";
+    var closeSrc = "../assets/icons/icon-close.svg";
+    var videoSrc;
+    if (!isEnrollmentPatient(getCurrentPatientId())) {
+      videoSrc = "../workflows/assets/videos/linda-moreno.mp4";
+    } else if (isIsabellaJohnson(getCurrentPatientId())) {
+      videoSrc = "../workflows/assets/videos/isabella.mp4";
+    } else {
+      videoSrc = "../workflows/assets/videos/emma.mp4";
+    }
 
     function hexSpinnerMarkup() {
       return [
@@ -986,7 +1045,8 @@
 
     function assetUrl(name) {
       var base = assetBase();
-      return (base === ".." ? ".." : base) + "/assets/" + name;
+      var folder = /\.(png|jpe?g)$/i.test(name) ? "images" : "icons";
+      return (base === ".." ? ".." : base) + "/assets/" + folder + "/" + name;
     }
 
     var illustrationSrc = assetUrl("persona-verification-illustration.svg");
@@ -998,6 +1058,8 @@
     var idPhotoBackSrc = assetUrl("persona-id-photo-back.png");
     var isabellaCardFrontSrc = assetUrl("isabella-card-front.png");
     var isabellaCardBackSrc = assetUrl("isabella-card-back.png");
+    var emmaCardFrontSrc = assetUrl("emma-id.png");
+    var emmaCardBackSrc = assetUrl("emma-id-back.png");
     var scanCardSrc = assetUrl("persona-scanning-card.svg");
 
     function buildScreen6() {
@@ -1032,10 +1094,12 @@
     }
 
     function cameraFrameMarkup(side) {
-      var isEnrollment = isEnrollmentPatient(getCurrentPatientId());
+      var pid = getCurrentPatientId();
+      var isEnrollment = isEnrollmentPatient(pid);
+      var isEmma = pid === "emma-johnson";
       var photo = side === "back"
-        ? (isEnrollment ? isabellaCardBackSrc : idPhotoBackSrc)
-        : (isEnrollment ? isabellaCardFrontSrc : idPhotoSrc);
+        ? (isEmma ? emmaCardBackSrc : isEnrollment ? isabellaCardBackSrc : idPhotoBackSrc)
+        : (isEmma ? emmaCardFrontSrc : isEnrollment ? isabellaCardFrontSrc : idPhotoSrc);
       var label = side === "back" ? "Back of ID" : "Front of ID";
       return [
         '<div class="mobile-camera-frame">',
@@ -1183,15 +1247,26 @@
         var targetPid = isEnrollment ? pid : LINDA_ID;
         var record = isEnrollment ? getPatientRecord(targetPid) : null;
         var targetName = (record && record.name) ? record.name : "Linda Moreno";
+        // Only the long Persona/gov-ID flow (first-time enrollment) earns the
+        // "Face was enrolled during this call" summary — a patient who was
+        // already face-enrolled (via the button or a prior mobile flow) just
+        // re-verified, so she gets the plain face-match summary instead.
+        var isFirstTimeEnrollment = isEnrollment && !isFaceEnrolled(targetPid);
         try {
           localStorage.setItem(ACTIVE_SIDEBAR_TAB_KEY + targetPid, "identity");
           localStorage.setItem("cosmosemr:identityVerified:" + targetPid, "1");
           sessionStorage.setItem("cosmosemr:identityVerifiedPersist:" + targetPid, "1");
           sessionStorage.setItem(PHOTOS_UNLOCKED_KEY + targetPid, "1");
-          sessionStorage.setItem(FACE_ENROLLED_KEY + targetPid, "1");
+          if (isFirstTimeEnrollment) {
+            sessionStorage.setItem(FACE_ENROLLED_KEY + targetPid, "1");
+          }
         } catch (e) {}
         markEverVerified(targetPid);
         saveIdentityStep(targetPid, null);
+        applyVerifiedPhotoChrome(targetPid);
+        if (isEnrollment && PT.setBiometricEnrolled) {
+          PT.setBiometricEnrolled(true, targetPid);
+        }
         openPatientTab(targetPid, targetName, "patient-demographics.html");
         window.location.href = "patient-demographics.html";
       }, 300);
@@ -1397,12 +1472,7 @@
                   setTimeout(function () {
                     if (waitingText) waitingText.textContent = "Verified";
                     setTimeout(function () {
-                      overlay.classList.remove("is-visible");
-                      setTimeout(function () {
-                        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-                        try { localStorage.setItem("cosmosemr:identityVerified:" + LINDA_ID, "1"); } catch (e) {}
-                        window.location.href = "patient-demographics.html";
-                      }, 300);
+                      completeFaceEnrollment();
                     }, 800);
                   }, 800);
                 }
@@ -1448,7 +1518,7 @@
     toggle.setAttribute("aria-label", "Show saved contacts");
     toggle.tabIndex = -1;
     var chevron = document.createElement("img");
-    chevron.src = "../assets/icon-chevron-down-blue.svg";
+    chevron.src = "../assets/icons/icon-chevron-down-blue.svg";
     chevron.alt = "";
     toggle.appendChild(chevron);
     combo.appendChild(toggle);
@@ -1495,8 +1565,8 @@
     function setOpen(open) {
       combo.classList.toggle("is-open", open);
       chevron.src = open
-        ? "../assets/icon-chevron-up-blue.svg"
-        : "../assets/icon-chevron-down-blue.svg";
+        ? "../assets/icons/icon-chevron-up-blue.svg"
+        : "../assets/icons/icon-chevron-down-blue.svg";
       if (open) updateSelected();
     }
 
@@ -1524,6 +1594,7 @@
 
     initIdentityPanelForPatient();
     var activeId = getActiveTabId() ? getCurrentPatientId() : null;
+    applyVerifiedPhotoChrome(activeId);
     initIdentityEmmaSendState(activeId || LINDA_ID, { navigateOnComplete: false });
     initVerificationEndedState();
     initEnrolledSummaryState();

@@ -381,7 +381,13 @@ input, select {
 
 /* ---------- Container / Layout ---------- */
 .container {
-  display: flex;
+  /* Grid (not flex) so the left sidebar, main panel, and right chart
+     sidebar always stretch to match the tallest column's content height -
+     e.g. when a page's main panel grows very tall (many schedule rows),
+     the sidebars' backgrounds extend the full height instead of stopping
+     short at a shorter intrinsic height. */
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: stretch;
   flex: 1;
   min-height: 0;
@@ -1043,7 +1049,7 @@ input, select {
 }
 
 .multi-dropdown-list li.selected::before {
-  background: #1e3a6e url("../assets/icon-check-white.svg") center/12px 12px no-repeat;
+  background: #1e3a6e url("../assets/icons/icon-check-white.svg") center/12px 12px no-repeat;
   border-color: #1e3a6e;
 }
 
@@ -2198,6 +2204,13 @@ input:not([type]) {
   flex-direction: column;
   align-items: center;
   min-height: 0;
+  /* No explicit height here - align-self:stretch (and .container's
+     align-items:stretch) only takes effect when height computes to auto;
+     setting height:100% here actively disables stretch (and can't resolve
+     against an implicit auto-sized grid row anyway), which is what caused
+     this to fall back to its own content height instead of matching
+     .main-frame's row height. */
+  align-self: stretch;
   position: relative;
   border-left: 1px solid #bfbfbf;
 }
@@ -2249,7 +2262,7 @@ input:not([type]) {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 2;
+  z-index: 3;
   padding: 0;
   flex-shrink: 0;
   transition: background-color 120ms ease;

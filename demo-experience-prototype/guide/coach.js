@@ -268,40 +268,53 @@
     catch (e) { return ''; }
   }
 
-  /* Steps 5-8 narrate whichever patient the customer creates in steps 3/4,
-     whatever name they typed. The "Isabella"/"Johnson" values the form ships
-     with are a convenience, not a requirement, so this is a single-name
-     EXCLUSION rather than a roster of personas.
+  /* Steps 5-9 narrate the create-patient persona through the enroll/verify
+     arc. This is pinned to the ONE persona the demo script uses for that
+     arc - Isabella Johnson - not any name the customer happens to type.
+     Typing a different name on add-patient.html still creates the record
+     (the app itself doesn't care), it just doesn't count toward the Talk
+     Track: no checkmark, no bubble advance, no watermark progress.
 
-     Linda Moreno is the one ineligible name. She is baked into the markup
-     already enrolled and is reserved for the identify closer (steps 10-12), so
-     her tab is never the patient the enroll phase is walking through. The app
-     refuses to create a second Linda anyway - isDuplicatePatientName() in
-     js/add-patient.js special-cases her and keeps #create-btn disabled - so in
-     practice this only ever rejects the baked-in record, which is exactly the
-     case that matters.
+     Linda Moreno is never eligible either way: she is baked into the markup
+     already enrolled and is reserved for the identify closer (steps 10-12),
+     so her tab is never the patient the enroll phase is walking through.
 
      Matched by NAME, not id: a created patient's id is generated fresh each
      session, so the name is the only stable signal, and the comparison has to
      survive whatever case and whitespace the customer actually typed. */
-  var RESERVED_PATIENT_NAME = 'linda moreno';
+  var GUIDED_PATIENT_NAME = 'isabella johnson';
 
   function normalizePatientName(name) {
     return (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
   }
 
-  /* A blank name is rejected alongside the reserved one. getPatientDisplayName()
-     returns '' both for a nameless record and for an id that resolves to no
-     patient at all, and neither is something a bubble should follow. */
+  /* Only the pinned persona's name counts. getPatientDisplayName() returns ''
+     both for a nameless record and for an id that resolves to no patient at
+     all, and neither is something a bubble should follow - but importantly,
+     a customer-chosen name that ISN'T Isabella Johnson is rejected the same
+     way a blank name is. */
   function isGuidedPatientName(name) {
-    var n = normalizePatientName(name);
-    return !!n && n !== RESERVED_PATIENT_NAME;
+    return normalizePatientName(name) === GUIDED_PATIENT_NAME;
+  }
+
+  /* Steps 3/4 happen before a record exists at all, so there's no saved
+     patient name yet to check - read the name fields on the page directly
+     and require them to currently hold the pinned persona. A customer who
+     types a different name can still click Create (the app doesn't care),
+     it just never satisfies these two steps' when(), so no checkmark and no
+     watermark advance for either. */
+  function isGuidedNameFieldsFilled(c) {
+    var first = c.q('#field-name');
+    var last = c.q('#field-last-name');
+    var typed = (first ? first.value : '') + ' ' + (last ? last.value : '');
+    return isGuidedPatientName(typed);
   }
 
   /* Steps 5-9 narrate ONE created patient through the enroll/verify/schedule
      arc - but isGuidedPatient alone can't tell "the" patient apart from a
-     SECOND patient created later with a different non-Linda name. Without
-     this, creating another patient while the watermark still sits at the
+     SECOND patient also named Isabella Johnson (e.g. deleted and recreated,
+     or two tabs open at once). Without this, creating another patient while
+     the watermark still sits at the
      just-finished step's own order (eligible per resolve()'s
      [highest, highest+1] window - necessary so a step's bubble survives its
      own multi-click sequence) re-satisfies the same when() for the new
@@ -368,8 +381,8 @@
     if (PT && typeof PT.getAllPatients === 'function') {
       try {
         var allPatients = PT.getAllPatients() || {};
-        // Patients the customer created, under any name - see
-        // isGuidedPatientName for why only the reserved walk-in is excluded.
+        // Only the pinned Isabella Johnson persona counts - see
+        // isGuidedPatientName.
         // Linda never appears here regardless: she is baked into the markup
         // and is never written to cosmosemr:patients.
         ids = Object.keys(allPatients).filter(function (id) {
@@ -403,8 +416,8 @@
       pt: PT || null,
       activePatientId: activeId,
       lindaId: (PT && PT.LINDA_ID) ? PT.LINDA_ID : 'linda-moreno',
-      // Both count any patient the customer created, under any name - see the
-      // ids filter above. Only the reserved walk-in is left out.
+      // Both count only the pinned Isabella Johnson persona - see the
+      // ids filter above.
       patientCount: ids.length,
       // How far through the enroll phase we are. This is what tells the two
       // visits to pages/identify.html apart: 0 on the way in, >0 on the way back.
@@ -590,8 +603,8 @@
       // Tied to a SPECIFIC patient's chart, unlike most steps - see
       // notifyResumePoint() and patientScoped's other use below.
       patientScoped: true,
-      // Follows the patient the customer created under any name, but never the
-      // reserved walk-in's own tab - see isGuidedPatientName.
+      // Only follows the pinned Isabella Johnson persona's tab - see
+      // isGuidedPatientName.
       when: function (c) {
         var enroll = c.q('#enroll-biometric-btn');
         return c.activePatientId !== c.lindaId && c.isGuidedPatient && enroll && !enroll.disabled &&
@@ -659,7 +672,7 @@
       next: 'Got it',
       when: function (c) {
         var btn = c.q('#create-btn');
-        return subStep === 0 && btn && !btn.disabled;
+        return subStep === 0 && btn && !btn.disabled && isGuidedNameFieldsFilled(c);
       },
       body: 'Type the first and last name into the name fields.'
     },
@@ -682,7 +695,7 @@
       // highest past 4 excludes order 4 before when() is ever called).
       when: function (c) {
         var btn = c.q('#create-btn');
-        return (subStep >= 1 || highestOrderReached() >= 4) && btn && !btn.disabled;
+        return (subStep >= 1 || highestOrderReached() >= 4) && btn && !btn.disabled && isGuidedNameFieldsFilled(c);
       },
       body: 'Click <strong>Create</strong>.<br>' +
             'The record saves the way it does today, and is usable before any biometric ' +
@@ -745,8 +758,8 @@
       // Tied to a SPECIFIC patient (read from this iframe's own ?patient=,
       // same as verify - see notifyResumePoint()), not just this screen.
       patientScoped: true,
-      // Follows the created patient under any name - see isGuidedPatientName
-      // and mirroredWorkflowPatientIsGuided.
+      // Only follows the pinned Isabella Johnson persona - see
+      // isGuidedPatientName and mirroredWorkflowPatientIsGuided.
       when: function (c) {
         if (c.mode === 'update-photo') return false;
         if (!c.isGuidedPatient) return false;
@@ -1631,7 +1644,7 @@
 
   /* ------------------------------------------------------ start guided flow */
 
-  var ASSET_PREFIX = SCREEN.indexOf('/') === -1 ? 'assets/' : '../assets/';
+  var ASSET_PREFIX = (SCREEN.indexOf('/') === -1 ? 'assets/' : '../assets/') + 'icons/';
   var guideBtn, guideBtnIcon, guideBtnLabel;
 
   /* Whichever right-sidebar tab (Reports / Visit reports / Talk track) the
@@ -1811,14 +1824,17 @@
     }
     frameWasOpen = frameIsOpen;
 
-    // Talk Track and PROGRESS_KEY advances are gated on tips being on:
-    // steps are only marked done after the user follows the guided sequence.
-    // When tips are off (skipped), the Talk Track stays frozen at the last
-    // step the user actually completed through the guide, and resumes from
-    // there when "Continue guided flow" is clicked.
-    if (!tipsOff()) {
-      updateTalkTrack();
-    }
+    // PROGRESS_KEY advances are gated on tips being on: steps are only
+    // marked done after the user follows the guided sequence. The Talk
+    // Track paint itself is NOT gated the same way - updateTalkTrack() only
+    // ever READS highestOrderReached(), so calling it unconditionally keeps
+    // the panel showing the last step actually completed (checked/active
+    // badges) across every page load, including after Skip tips and across
+    // switching to a different patient's chart - rather than leaving a
+    // freshly loaded page's badges unpainted because this call never ran.
+    // It resumes advancing from there once tips are back on (either
+    // "Continue guided flow" or a fresh Skip).
+    updateTalkTrack();
 
     var c = ctx();
 

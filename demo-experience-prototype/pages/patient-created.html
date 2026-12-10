@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>cosmosEMR &middot; Linda Moreno &middot; Demographics</title>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-light.svg" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+<script src="../js/reload-guard.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="icon" type="image/svg+xml" href="../assets/favicon-light.svg" media="(prefers-color-scheme: light)" />
-<link rel="icon" type="image/svg+xml" href="../assets/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
-<script src="../js/reload-guard.js"></script>
-<link rel="stylesheet" href="../css/styles.css?v=30" />
+<link rel="stylesheet" href="../css/styles.css?v=35" />
 <link rel="stylesheet" href="../guide/coach.css" />
 </head>
 <body>
@@ -18,10 +18,10 @@
   <div class="app">
     <!-- HEADER -->
     <header class="header">
-      <img class="header-logo" src="../assets/logo-cosmos-icon.svg" alt="cosmosEMR" />
+      <img class="header-logo" src="../assets/logos/logo-cosmos-icon.svg" alt="cosmosEMR" />
       <p class="header-title">Patient registrar - CityPoint Healthcare</p>
       <button type="button" class="header-ichart-btn" id="go-to-ichart-btn" hidden>
-        <img src="../assets/icon-ichart-plus.svg" alt="" />
+        <img src="../assets/icons/icon-ichart-plus.svg" alt="" />
         <span>Go to iChart</span>
       </button>
     </header>
@@ -30,15 +30,15 @@
     <div class="tabs">
       <nav class="tabs-left">
         <button class="tab-icon-btn" aria-label="Schedule" id="tab-schedule">
-          <img src="../assets/icon-schedule.svg" alt="" />
+          <img src="../assets/icons/icon-schedule.svg" alt="" />
           <span class="tooltip">Schedule</span>
         </button>
         <button class="tab-icon-btn" aria-label="Add patient" id="tab-add-patient">
-          <img src="../assets/icon-add-patient.svg" alt="" />
+          <img src="../assets/icons/icon-add-patient.svg" alt="" />
           <span class="tooltip">Add patient</span>
         </button>
         <button class="tab-icon-btn" aria-label="Identify" id="tab-identify">
-          <img src="../assets/icon-identify-tab.svg" alt="" />
+          <img src="../assets/icons/icon-identify-tab.svg" alt="" />
           <span class="tooltip">Identify</span>
         </button>
       </nav>
@@ -47,11 +47,11 @@
 
       <div class="logout-widget">
         <div class="logout-btn" id="logout-btn">
-          <img src="../assets/icon-logout.svg" alt="" />
+          <img src="../assets/icons/icon-logout.svg" alt="" />
           <span>Log out</span>
         </div>
         <div class="logout-namestrip">
-          <img class="logout-namestrip-tail" src="../assets/rectangle-flag.svg" alt="" />
+          <img class="logout-namestrip-tail" src="../assets/icons/rectangle-flag.svg" alt="" />
           <span>Dr. John Watson</span>
         </div>
         <div class="logout-avatar">JW</div>
@@ -65,15 +65,15 @@
         <div class="avatar-block">
           <div class="profile-photo profile-photo-initials" id="created-avatar-initials">LM</div>
           <div class="avatar-icons-right">
-            <button class="icon-btn icon-btn-round" title="Message"><img src="../assets/icon-button-large.svg" alt="" /></button>
-            <button class="icon-btn icon-btn-round" title="More"><img src="../assets/icon-button-generic.svg" alt="" /></button>
+            <button class="icon-btn icon-btn-round" title="Message"><img src="../assets/icons/icon-button-large.svg" alt="" /></button>
+            <button class="icon-btn icon-btn-round" title="More"><img src="../assets/icons/icon-button-generic.svg" alt="" /></button>
           </div>
         </div>
 
         <div class="divider"></div>
 
         <button class="btn-identify" id="enroll-biometric-btn" type="button">
-          <img src="../assets/icon-update-photo.svg" alt="" />
+          <img src="../assets/icons/icon-update-photo.svg" alt="" />
           <span>Enroll biometric</span>
         </button>
         <script>
@@ -86,19 +86,19 @@
                 var btn = document.getElementById("enroll-biometric-btn");
                 btn.disabled = true;
                 var icon = btn.querySelector("img");
-                if (icon) icon.src = "../assets/icon-update-photo-disabled.svg";
+                if (icon) icon.src = "../assets/icons/icon-update-photo-disabled.svg";
               }
             } catch (e) {}
           })();
         </script>
 
         <button class="btn-secondary btn-full-width" id="new-appointment-btn" type="button">
-          <img src="../assets/icon-new-appointment.svg" alt="" />
+          <img src="../assets/icons/icon-new-appointment.svg" alt="" />
           <span>New appointment</span>
         </button>
 
         <button class="btn-tertiary btn-full-width btn-next-appointment" id="next-appointment-btn" type="button" hidden>
-          <img src="../assets/icon-check-next-visit.svg" alt="" />
+          <img src="../assets/icons/icon-check-next-visit.svg" alt="" />
           <span>Check-in for next visit</span>
         </button>
 
@@ -140,31 +140,31 @@
       <div class="chart-middle">
         <div class="content-tabs content-tabs--outer">
           <button class="content-tab" id="tab-chart-review-inner" type="button">
-            <img src="../assets/icon-tab-chart-review.svg" alt="" />
+            <img src="../assets/icons/icon-tab-chart-review.svg" alt="" />
             <span>Chart review</span>
           </button>
           <div class="content-tab content-tab-disabled">
-            <img src="../assets/icon-tab-episode-disabled.svg" alt="" />
+            <img src="../assets/icons/icon-tab-episode-disabled.svg" alt="" />
             <span>Episode</span>
           </div>
           <div class="content-tab content-tab-disabled">
-            <img src="../assets/icon-tab-notes-disabled.svg" alt="" />
+            <img src="../assets/icons/icon-tab-notes-disabled.svg" alt="" />
             <span>Notes</span>
           </div>
           <div class="content-tab content-tab-disabled">
-            <img src="../assets/icon-tab-treatments-disabled.svg" alt="" />
+            <img src="../assets/icons/icon-tab-treatments-disabled.svg" alt="" />
             <span>Treatments</span>
           </div>
           <div class="content-tab content-tab-disabled">
-            <img src="../assets/icon-tab-labs-disabled.svg" alt="" />
+            <img src="../assets/icons/icon-tab-labs-disabled.svg" alt="" />
             <span>Labs</span>
           </div>
           <button class="content-tab content-tab-active" type="button" aria-current="page">
-            <img src="../assets/icon-tab-demographics.svg" alt="" />
+            <img src="../assets/icons/icon-tab-demographics.svg" alt="" />
             <span>Demographics</span>
           </button>
           <button class="content-tab" id="tab-patient-schedule-inner" type="button">
-            <img src="../assets/icon-tab-schedule-inner.svg" alt="" />
+            <img src="../assets/icons/icon-tab-schedule-inner.svg" alt="" />
             <span>Schedule</span>
           </button>
         </div>
@@ -182,7 +182,7 @@
 
           <div class="demographics-info">
             <div class="demographics-photo-col">
-              <img class="demographics-photo" src="../assets/profile-photo-empty.svg" alt="" data-patient-photo />
+              <img class="demographics-photo" src="../assets/images/profile-photo-empty.svg" alt="" data-patient-photo />
             </div>
             <div class="demographics-inputs">
               <div class="field">
@@ -200,7 +200,7 @@
                 </div>
               </div>
               <button class="btn-tertiary btn-tertiary-fixed" id="delete-patient-btn" type="button">
-                <img src="../assets/icon-delete-patient.svg" alt="" />
+                <img src="../assets/icons/icon-delete-patient.svg" alt="" />
                 <span>Delete patient</span>
               </button>
             </div>
@@ -245,19 +245,19 @@
                   </div>
                   <div class="phone-list">
                     <div class="phone-row" data-phone-key="home">
-                      <img class="phone-row-primary" src="../assets/icon-phone-primary.svg" alt="Primary" />
+                      <img class="phone-row-primary" src="../assets/icons/icon-phone-primary.svg" alt="Primary" />
                       <span class="phone-row-label">Home</span>
                       <span class="phone-row-value" id="demo-phone">(+1) 123-456-7891</span>
                       <div class="phone-row-actions">
                         <button type="button" class="phone-row-move-down" aria-label="Move down">
-                          <img class="icon-state-normal" src="../assets/icon-phone-move-down.svg" alt="" />
-                          <img class="icon-state-hover" src="../assets/icon-phone-move-down-hover.svg" alt="" />
-                          <img class="icon-state-active" src="../assets/icon-phone-move-down-active.svg" alt="" />
+                          <img class="icon-state-normal" src="../assets/icons/icon-phone-move-down.svg" alt="" />
+                          <img class="icon-state-hover" src="../assets/icons/icon-phone-move-down-hover.svg" alt="" />
+                          <img class="icon-state-active" src="../assets/icons/icon-phone-move-down-active.svg" alt="" />
                         </button>
                         <button type="button" class="phone-row-move-up" aria-label="Move up">
-                          <img class="icon-state-normal" src="../assets/icon-phone-move-up.svg" alt="" />
-                          <img class="icon-state-hover" src="../assets/icon-phone-move-up-hover.svg" alt="" />
-                          <img class="icon-state-active" src="../assets/icon-phone-move-up-active.svg" alt="" />
+                          <img class="icon-state-normal" src="../assets/icons/icon-phone-move-up.svg" alt="" />
+                          <img class="icon-state-hover" src="../assets/icons/icon-phone-move-up-hover.svg" alt="" />
+                          <img class="icon-state-active" src="../assets/icons/icon-phone-move-up-active.svg" alt="" />
                         </button>
                       </div>
                     </div>
@@ -322,7 +322,7 @@
           <button class="content-tab" id="sidebar-tab-talk-track" type="button">Talk track</button>
         </div>
         <button class="chart-sidebar-drawer-handle" id="sidebar-toggle-btn" aria-label="Toggle sidebar" type="button">
-            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
+            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icons/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
           </button>
         <div class="chart-sidebar-body">
         <div class="chart-sidebar-contents" id="sidebar-panel-reports">
@@ -585,7 +585,7 @@
     </div>
   </div>
 
-  <script src="../js/patient-tab.js?v=15"></script>
+  <script src="../js/patient-tab.js?v=16"></script>
   <script src="../js/patient-created.js"></script>
   <script src="../guide/coach.js"></script>
   <script src="../js/sidebar-toggle.js"></script>

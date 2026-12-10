@@ -7,14 +7,41 @@
   const urlParams = new URLSearchParams(window.location.search);
   const patientId = urlParams.get('patient');
   const initialMode = urlParams.get('mode');
+  const isIsabella = isIsabellaPatient(patientId);
   if (patientId) {
     populatePatientCardFromRecord(patientId, { swapPhoto: patientId !== 'linda-moreno' });
   }
 
   if (patientId && patientId !== 'linda-moreno' && video) {
     const source = video.querySelector('source');
-    if (source) { source.src = 'assets/stephanie.mp4'; video.load(); }
-    video.poster = 'assets/stephanie-image.png';
+    if (isIsabella) {
+      if (source) { source.src = 'assets/videos/isabella.mp4'; video.load(); }
+      video.poster = '../assets/images/photo-isabella-johnson-enrolled.png';
+      video.removeAttribute('style');
+      video.style.objectPosition = 'center -50px';
+    } else {
+      if (source) { source.src = 'assets/videos/emma.mp4'; video.load(); }
+      video.poster = 'assets/images/emma.png';
+      video.style.objectPosition = '';
+      video.style.width = '180%';
+      video.style.height = '100%';
+      video.style.objectFit = 'cover';
+      video.style.objectPosition = '-180px -30px';
+      video.style.display = 'block';
+    }
+  }
+
+  function isIsabellaPatient(id) {
+    if (!id) return false;
+    let patients;
+    try {
+      patients = JSON.parse(localStorage.getItem('cosmosemr:patients') || '{}');
+    } catch (_) {
+      return false;
+    }
+    const record = patients[id];
+    const name = (record && record.name) || '';
+    return name.trim().toLowerCase() === 'isabella johnson';
   }
 
   function populatePatientCardFromRecord(id, options) {
@@ -58,7 +85,9 @@
     }
     if (phoneEl) phoneEl.textContent = record.phone || '';
     if (photoEl && options && options.swapPhoto) {
-      photoEl.src = 'assets/stephanie-image.png';
+      photoEl.src = (record.name || '').trim().toLowerCase() === 'isabella johnson'
+        ? '../assets/images/photo-isabella-johnson-enrolled.png'
+        : 'assets/images/emma.png';
       photoEl.alt = 'Enrollment photo of ' + (record.name || '');
     }
   }

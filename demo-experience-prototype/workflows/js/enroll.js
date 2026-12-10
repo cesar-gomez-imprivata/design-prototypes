@@ -14,6 +14,10 @@
   const isUpdatePhoto = mode === 'update-photo';
   const isCheckIn = mode === 'check-in';
 
+  const DEFAULT_VIDEO_SRC = video ? (video.querySelector('source') && video.querySelector('source').getAttribute('src')) : null;
+  const DEFAULT_VIDEO_POSTER = video ? video.getAttribute('poster') : null;
+  const DEFAULT_VIDEO_STYLE = video ? video.getAttribute('style') : null;
+
   applyMode();
   populatePatientCardFromRecord();
 
@@ -39,15 +43,22 @@
   }
 
   function populatePatientCardFromRecord() {
-    if (!patientId) return;
+    if (!patientId) {
+      applyPatientVideoFeed('');
+      return;
+    }
     let patients;
     try {
       patients = JSON.parse(localStorage.getItem('cosmosemr:patients') || '{}');
     } catch (_) {
+      applyPatientVideoFeed('');
       return;
     }
     const record = patients[patientId];
-    if (!record) return;
+    if (!record) {
+      applyPatientVideoFeed('');
+      return;
+    }
 
     const ageLabel = record.age == null ? '' : ' (' + record.age + ' yrs)';
     setText('pc-name', formatLastNameFirst(record.name), true);
@@ -56,6 +67,36 @@
     setMrn('pc-mrn', record.mrn || '');
     setText('pc-email', record.email || '', true);
     setText('pc-phone', record.phone || '');
+
+    applyPatientVideoFeed(record.name || '');
+  }
+
+  function applyPatientVideoFeed(name) {
+    if (!video) return;
+    const normalized = name.trim().toLowerCase().replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+    const isIsabella = normalized === 'isabella johnson' || normalized === 'johnson isabella';
+
+    let source = video.querySelector('source');
+    if (!source) {
+      source = document.createElement('source');
+      source.type = 'video/mp4';
+      video.appendChild(source);
+    }
+
+    if (isIsabella) {
+      source.src = 'assets/videos/isabella.mp4';
+      video.setAttribute('poster', '../assets/images/photo-isabella-johnson-enrolled.png');
+      video.removeAttribute('style');
+      video.style.objectPosition = 'center -50px';
+    } else {
+      source.src = DEFAULT_VIDEO_SRC || 'assets/videos/emma.mp4';
+      if (DEFAULT_VIDEO_POSTER) video.setAttribute('poster', DEFAULT_VIDEO_POSTER);
+      if (DEFAULT_VIDEO_STYLE === null) video.removeAttribute('style');
+      else video.setAttribute('style', DEFAULT_VIDEO_STYLE);
+    }
+
+    try { video.load(); } catch (_) {}
+    try { video.play().catch(() => {}); } catch (_) {}
   }
 
   function setText(id, text, withTitle) {

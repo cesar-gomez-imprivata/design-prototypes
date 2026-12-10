@@ -1,19 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Patient Access trial demo – design prototype (sample data)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
 @font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/Barlow-Medium.ttf') format('truetype')}
 :root{
   /* IPA Design System — colors (Figma styles) */
   --color-secondary-5:#f4f5f7;--color-secondary-10:#eaecee;--color-secondary-20:#d5d9dd;
   --color-secondary-60:#808c9a;--color-secondary-80:#566579;--color-secondary-100:#2c3f57;
-  --color-primary-5:#f6f8fb;--color-primary-10:#ecf0f6;--color-primary-100:#426da9;--color-primary-120:#355787;
-  --color-neutral-white:#fff;--color-neutral-grey-80:#333;--color-neutral-grey-50:#808080;--color-neutral-grey-10:#e6e6e6;
+  --color-primary-5:#f6f8fb;--color-primary-10:#ecf0f6;--color-primary-100:#426da9;--color-primary-120:#355787;--color-primary-140:#203451;
+  --color-neutral-white:#fff;--color-neutral-grey-80:#333;--color-neutral-grey-50:#808080;--color-neutral-grey-20:#ccc;--color-neutral-grey-10:#e6e6e6;--color-neutral-grey-5:#fafafa;
   --color-text-primary:#191919;--color-border-focus:#00a2c7;
-  --color-semantic-info:#316a8e;--color-semantic-link:#1474ce;--color-semantic-warning:#da7704;--color-semantic-success:#30961f;
+  --color-semantic-info:#316a8e;--color-semantic-link:#1474ce;--color-semantic-warning:#da7704;--color-semantic-success:#30961f;--color-semantic-critical:#d7324a;
 
   /* spacing / radius / stroke (IPA variables) */
   --spacing-1:4px;--spacing-2:8px;--spacing-3:12px;--spacing-4:16px;--spacing-5:20px;--spacing-6:24px;--spacing-7:32px;--spacing-8:40px;--spacing-9:48px;--spacing-10:52px;
+  --nav-height:56px;
   --radius-2:4px;--radius-3:6px;--radius-5:10px;--radius-6:12px;--radius-full:999px;
   --stroke-1:1px;--stroke-2:2px;--stroke-3:3px;--stroke-4:4px;
   --size-icon-3:16px;--size-icon-4:20px;--size-icon-caret:12px;--size-icon-info-lg:32px;--progress-track-height:12px;
@@ -36,6 +40,7 @@
   --logo-mark-w:calc(var(--logo-word-left) + var(--logo-word-w));
   --logo-mark-h:34px;
   --logo-product-font-size:24px;--logo-product-line-height:32px;--logo-product-width:157px;--logo-product-height:34px;
+  --cta-max-width:412px;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--font-family-sans);background:var(--color-secondary-5);color:var(--color-text-primary);font-size:16px}
@@ -43,7 +48,7 @@ body{margin:0;font-family:var(--font-family-sans);background:var(--color-seconda
 /* TopHeader (Figma Admin Specs 11931-3168) — wraps logo/toolbar as one row on narrow viewports */
 .top-header{display:flex;align-items:center;justify-content:center;background:var(--color-neutral-white);border-bottom:var(--stroke-4) solid var(--color-secondary-100);padding:var(--spacing-6) var(--spacing-9);box-sizing:border-box}
 .top-header .header-row{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-2)}
-.top-header .logo{display:inline-flex;align-items:flex-end;gap:var(--logo-gap)}
+.top-header .logo{display:inline-flex;align-items:flex-end;gap:var(--logo-gap);cursor:pointer}
 .top-header .logo .mark{width:var(--logo-mark-w);height:var(--logo-mark-h);flex-shrink:0;position:relative}
 .top-header .logo .mark img{position:absolute;display:block}
 .top-header .logo .mono{width:var(--logo-mono-w);height:var(--logo-mono-h);left:0;top:0}
@@ -58,7 +63,7 @@ body{margin:0;font-family:var(--font-family-sans);background:var(--color-seconda
 .select-glyph .label{font:var(--text-body-lg-reg);white-space:nowrap}
 
 /* NavigationBar + NavButton (Figma Admin Specs 11931-3178) — scrolls horizontally rather than wrapping on narrow viewports */
-.nav{display:flex;align-items:center;background-color:var(--color-secondary-100);padding-inline:var(--spacing-9);overflow-x:auto}
+.nav{display:flex;align-items:center;min-height:var(--nav-height);background-color:var(--color-secondary-100);padding-inline:var(--spacing-9);overflow-x:auto;box-sizing:border-box}
 .nav a{appearance:none;display:inline-flex;align-items:center;gap:var(--spacing-3);padding:var(--spacing-4) var(--spacing-7);background-color:var(--color-secondary-100);color:var(--color-neutral-white);border:none;cursor:pointer;font:var(--text-body-sb);white-space:nowrap;text-decoration:none;transition:background-color 120ms ease;outline:var(--stroke-3) solid transparent;outline-offset:calc(-1 * var(--stroke-3))}
 .nav a img{width:var(--size-icon-caret);height:var(--size-icon-caret);display:block}
 .nav a:hover{background-color:var(--color-secondary-60)}
@@ -90,7 +95,7 @@ body{margin:0;font-family:var(--font-family-sans);background:var(--color-seconda
 
 /* Banner panel — free trial progress (Figma 21985:5094) */
 .banner-panel{background:var(--color-neutral-white);display:grid;grid-template-columns:repeat(9,1fr);gap:var(--spacing-2);padding:var(--spacing-6) var(--spacing-10)}
-.trial{grid-column:1/span 9;display:flex;flex-direction:column;gap:var(--spacing-4)}
+.trial{grid-column:2/span 7;display:flex;flex-direction:column;gap:var(--spacing-4)}
 .trial .title{display:flex;align-items:center;gap:var(--spacing-2);margin:0;color:var(--color-neutral-grey-80);font:var(--text-header-h3)}
 .trial .title svg{width:var(--size-icon-info-lg);height:var(--size-icon-info-lg);flex-shrink:0;display:block}
 .trial .days-row{display:flex;align-items:flex-start;justify-content:space-between;width:100%}
@@ -105,26 +110,46 @@ body{margin:0;font-family:var(--font-family-sans);background:var(--color-seconda
 .card .card-title{font:var(--text-header-h3);color:var(--color-neutral-grey-80)}
 .card .card-desc{margin:0;font:var(--text-body-reg);color:var(--color-neutral-grey-80);text-align:center}
 
-/* Button — primary variant (Figma 25-391) */
-button.act{appearance:none;display:flex;align-items:center;justify-content:center;gap:var(--spacing-2);border:none;font:var(--text-body-sb);cursor:pointer;background:var(--color-primary-100);color:var(--color-neutral-white);padding:var(--spacing-3) var(--spacing-7);border-radius:var(--radius-3);transition:background-color 120ms ease;width:100%;max-width:320px}
+/* Button — primary variant, all states (Figma 25-391) */
+button.act{appearance:none;display:flex;align-items:center;justify-content:center;gap:var(--spacing-2);border:none;font:var(--text-body-sb);cursor:pointer;background:var(--color-primary-100);color:var(--color-neutral-white);padding:var(--spacing-3) var(--spacing-7);border-radius:var(--radius-3);transition:background-color 120ms ease;width:100%;max-width:var(--cta-max-width)}
 button.act:hover{background:var(--color-secondary-100)}
 button.act:active{background:var(--color-primary-120)}
-button.act:focus-visible{outline:var(--stroke-3) solid var(--color-border-focus);outline-offset:3px}
+button.act:focus-visible{outline:none;box-shadow:inset 0 0 0 var(--stroke-3) var(--color-border-focus)}
+button.act:disabled{background:var(--color-neutral-grey-20);color:var(--color-neutral-grey-50);cursor:not-allowed}
 button.act span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 
 /* Footer panel: tertiary link + design notes (Figma 21983:23558) */
-.footer-panel{background:var(--color-neutral-white);display:flex;flex-direction:column;align-items:center;gap:var(--spacing-5);padding:var(--spacing-6) var(--spacing-10)}
-a.learn{appearance:none;display:flex;align-items:center;justify-content:center;gap:var(--spacing-2);background:var(--color-primary-5);color:var(--color-semantic-link);font:var(--text-body-reg);text-decoration:none;padding:var(--spacing-4) var(--spacing-7);border-radius:var(--radius-3);width:100%;max-width:412px}
+.footer-panel{background:var(--color-neutral-white);display:flex;flex-direction:column;align-items:center;gap:var(--spacing-5);padding:var(--spacing-10)}
+/* Button — tertiary variant, Background=On (Figma 25-482) */
+a.learn{appearance:none;display:flex;align-items:center;justify-content:center;gap:var(--spacing-2);background:var(--color-primary-5);color:var(--color-semantic-link);font:var(--text-body-reg);text-decoration:none;padding:var(--spacing-4) var(--spacing-7);border-radius:var(--radius-3);width:100%;max-width:var(--cta-max-width)}
 a.learn span{flex:1 0 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 a.learn svg{width:var(--size-icon-3);height:var(--size-icon-3);flex-shrink:0;display:block}
-a.learn:hover{text-decoration:underline}
+a.learn:hover span{text-decoration:underline}
+a.learn:focus-visible{outline:none;box-shadow:inset 0 0 0 var(--stroke-3) var(--color-border-focus)}
 
-.notes{width:100%;background:var(--color-primary-10);border-radius:var(--radius-6);padding:var(--spacing-4) var(--spacing-6);display:flex;flex-direction:column;gap:var(--spacing-2);color:var(--color-secondary-100)}
-.notes .title-wrap{display:flex;align-items:center;gap:var(--spacing-1)}
-.notes .title-wrap svg{width:var(--size-icon-3);height:var(--size-icon-3);display:block}
-.notes .title-wrap span{font:var(--text-body-sm-sb)}
-.notes ul{margin:0;padding-left:21px;font:var(--text-body-sm-reg)}
-.notes li{margin:0}
+/* Minimal header (Figma 22582:1452) — trial-expired state only: logo, no help/settings/account.
+   Thin 1px light-grey border, NOT the full header's thick navy one — and the
+   "imprivata admin logo" lockup here is a distinct, slightly larger component
+   than the regular header's logo (different source dimensions in Figma). */
+.top-header.minimal{justify-content:flex-start}
+
+/* Trial-expired blocked screen (Figma 22581:19344) — page-title-bar and nav
+   stay as-is (ENDED tag, empty nav bar); only the main panel swaps to this
+   centered card. The segmented control stays in the title bar for prototype
+   switching — not part of the design, but kept visible in every state. */
+.ended-card{background:var(--color-neutral-white);display:flex;flex:1 0 0;align-items:center;justify-content:center;padding:var(--spacing-10)}
+.ended-contents{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-6);text-align:center;max-width:520px}
+.ended-contents .err-icon{width:64px;height:64px;color:var(--color-semantic-critical)}
+.ended-contents h1{margin:0;font:var(--text-header-h2);color:var(--color-neutral-grey-80)}
+.ended-contents p{margin:0;font:var(--text-body-reg);color:var(--color-neutral-grey-80)}
+.ended-actions{display:flex;gap:var(--spacing-4)}
+.ended-actions button{width:auto;max-width:none}
+/* Button — secondary variant, all states (Figma 25-424) */
+button.sec{appearance:none;display:inline-flex;align-items:center;justify-content:center;border:var(--stroke-2) solid var(--color-primary-100);background:var(--color-neutral-white);color:var(--color-primary-100);font:var(--text-body-sb);cursor:pointer;padding:var(--spacing-3) var(--spacing-7);border-radius:var(--radius-3);transition:border-color 120ms ease,color 120ms ease}
+button.sec:hover{border-color:var(--color-primary-140);color:var(--color-primary-140)}
+button.sec:active{border-color:var(--color-primary-120);color:var(--color-primary-120)}
+button.sec:focus-visible{outline:none;box-shadow:inset 0 0 0 var(--stroke-3) var(--color-border-focus)}
+button.sec:disabled{border-color:var(--color-neutral-grey-50);color:var(--color-neutral-grey-50);cursor:not-allowed}
 
 /* Smallest breakpoint (Figma 21991:27102, 440px reference) */
 @media (max-width:480px){
@@ -147,7 +172,7 @@ a.learn:hover{text-decoration:underline}
   .banner-panel{padding:var(--spacing-6)}
 }
 </style></head><body>
-<header class="top-header">
+<header class="top-header" id="fullHeader">
   <div class="header-row">
   <div class="logo">
     <span class="mark">
@@ -167,24 +192,34 @@ a.learn:hover{text-decoration:underline}
     </button>
     <button class="select-glyph" style="color:var(--color-secondary-100)">
       <svg class="icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20ZM12.5 6.875C12.5 8.25571 11.3807 9.375 10 9.375C8.61929 9.375 7.5 8.25571 7.5 6.875C7.5 5.49429 8.61929 4.375 10 4.375C11.3807 4.375 12.5 5.49429 12.5 6.875ZM4.375 15.625C4.375 12.8636 6.61358 10.625 9.375 10.625H10.625C13.3864 10.625 15.625 12.8636 15.625 15.625H4.375Z" fill="currentColor"/></svg>
-      <span class="label">admin@example.com</span>
+      <span class="label">user@patientaccessdemo</span>
       <svg class="caret" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0.335332 2.60188C-0.111777 3.07106 -0.111777 3.83175 0.335332 4.30093L5.12898 9.3312C5.14775 9.35409 5.16747 9.37641 5.18815 9.39812C5.41442 9.63555 5.71182 9.75283 6.00837 9.74995C6.29934 9.74834 6.58984 9.63105 6.81185 9.39808C6.83238 9.37654 6.85197 9.35438 6.87061 9.33166L11.6647 4.30097C12.1118 3.83179 12.1118 3.0711 11.6647 2.60192C11.2176 2.13274 10.4926 2.13274 10.0455 2.60192L6.00002 6.84713L1.95446 2.60188C1.50735 2.13271 0.782442 2.13271 0.335332 2.60188Z" fill="currentColor"/></svg>
     </button>
   </div>
   </div>
 </header>
-<nav class="nav">
-  <a class="active">DEMO</a>
-  <a>PATIENTS</a>
-  <a>REPORTS<img src="assets/header/glyph-caret-down-nav.svg" alt=""></a>
-  <a>INTEGRATIONS<img src="assets/header/glyph-caret-down-nav.svg" alt=""></a>
-  <a>CONFIGURATIONS</a>
+<header class="top-header minimal" id="minimalHeader" style="display:none">
+  <div class="header-row">
+  <div class="logo">
+    <span class="mark">
+      <img class="mono" src="assets/logos/imprivata-monogram-lg.svg" alt="">
+      <img class="word" src="assets/logos/imprivata-wordmark-lg.svg" alt="">
+    </span>
+    <span class="product">Patient Access</span>
+  </div>
+  </div>
+</header>
+<nav class="nav" id="navBar">
+  <a class="active" id="demoNav">DEMO</a>
+  <a id="integrationsNav">INTEGRATIONS</a>
 </nav>
 <div class="main-container" id="app"></div>
 <script>
 const infoIconSvg='<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.25 11V7H6.5C6.22386 7 6 6.77614 6 6.5C6 6.22386 6.22386 6 6.5 6H8.25C8.52614 6 8.75 6.22386 8.75 6.5V11H10.5C10.7761 11 11 11.2239 11 11.5C11 11.7761 10.7761 12 10.5 12H5.5C5.22386 12 5 11.7761 5 11.5C5 11.2239 5.22386 11 5.5 11H7.25Z" fill="currentColor"/><path d="M8 5C7.44772 5 7 4.55228 7 4C7 3.44772 7.44772 3 8 3C8.55229 3 9 3.44772 9 4C9 4.55228 8.55229 5 8 5Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15Z" fill="currentColor"/></svg>';
 const caretRightSvg='<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.46918 0.447115C4.09475 -0.149032 5.109 -0.149032 5.73458 0.447115L12.4416 6.83864C12.4721 6.86367 12.5019 6.88997 12.5308 6.91754C12.8474 7.21923 13.0038 7.61577 12.9999 8.01116C12.9978 8.39913 12.8414 8.78646 12.5308 9.08247C12.502 9.10984 12.4725 9.13596 12.4422 9.16082L5.73463 15.5529C5.10905 16.149 4.0948 16.149 3.46923 15.5529C2.84365 14.9567 2.84365 13.9902 3.46923 13.3941L9.12951 8.00003L3.46918 2.60595C2.84361 2.00981 2.84361 1.04326 3.46918 0.447115Z" fill="currentColor"/></svg>';
 const cautionIconSvg='<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 11.5C14.5 10.6716 15.1716 10 16 10C16.8284 10 17.5 10.6716 17.5 11.5V18.5C17.5 19.3284 16.8284 20 16 20C15.1716 20 14.5 19.3284 14.5 18.5V11.5Z" fill="currentColor"/><path d="M17.5 24C17.5 24.8284 16.8284 25.5 16 25.5C15.1716 25.5 14.5 24.8284 14.5 24C14.5 23.1716 15.1716 22.5 16 22.5C16.8284 22.5 17.5 23.1716 17.5 24Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20.3276 2.67565C18.5445 -0.891893 13.4555 -0.89188 11.6724 2.67566L0.517048 24.995C-1.09149 28.2134 1.24787 32 4.84467 32H27.1553C30.7521 32 33.0915 28.2134 31.483 24.995L20.3276 2.67565ZM13.4034 3.54152C14.4733 1.40099 17.5267 1.40099 18.5966 3.54152L29.7519 25.8609C30.717 27.7919 29.3134 30.0639 27.1553 30.0639H4.84467C2.68659 30.0639 1.28297 27.7919 2.2481 25.8609L13.4034 3.54152Z" fill="currentColor"/></svg>';
+// Glyph/Error (Figma 21819:7) — octagon with a horizontal bar, used on the trial-expired screen
+const errorIconSvg='<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.25 8.75C11.6642 8.75 12 8.41421 12 8C12 7.58579 11.6642 7.25 11.25 7.25L4.74996 7.25C4.33575 7.25 3.99996 7.58579 3.99996 8C3.99996 8.41421 4.33575 8.75 4.74996 8.75L11.25 8.75Z" fill="currentColor"/><path d="M0 5.91934C0 5.3889 0.210714 4.8802 0.585787 4.50512L4.50512 0.585786C4.8802 0.210714 5.3889 0 5.91934 0H10.0807C10.6111 0 11.1198 0.210714 11.4949 0.585787L15.4142 4.50512C15.7893 4.8802 16 5.3889 16 5.91934V10.0807C16 10.6111 15.7893 11.1198 15.4142 11.4949L11.4949 15.4142C11.1198 15.7893 10.6111 16 10.0807 16H5.91934C5.3889 16 4.8802 15.7893 4.50512 15.4142L0.585786 11.4949C0.210714 11.1198 0 10.6111 0 10.0807V5.91934ZM5.91934 1H10.0807C10.3459 1 10.6002 1.10536 10.7878 1.29289L14.7071 5.21223C14.8946 5.39977 15 5.65412 15 5.91934V10.0807C15 10.3459 14.8946 10.6002 14.7071 10.7878L10.7878 14.7071C10.6002 14.8946 10.3459 15 10.0807 15H5.91934C5.65412 15 5.39977 14.8946 5.21223 14.7071L1.29289 10.7878C1.10536 10.6002 1 10.3459 1 10.0807V5.91934C1 5.65412 1.10536 5.39977 1.29289 5.21223L5.21223 1.29289C5.39977 1.10536 5.65412 1 5.91934 1Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>';
 
 let st='active';
 
@@ -205,7 +240,7 @@ document.getElementById('app').innerHTML=`
           <div class="seg-thumb" id="segThumb"></div>
           <button data-s="active">Active</button>
           <button data-s="soon">Ending soon</button>
-          <button data-s="bought">Purchased</button>
+          <button data-s="ended">Ended</button>
         </div>
       </div>
     </div>
@@ -217,93 +252,95 @@ document.getElementById('app').innerHTML=`
       <div class="track"><i id="trackFill"></i></div>
     </div>
   </div>
-  <div class="cards-row">
+  <div class="cards-row" id="cardsRow">
     <div class="card"><span class="card-title">Cosmos EMR</span><p class="card-desc">The EMR demo. Create a test patient, then enroll, verify and identify.</p><button class="act"><span>Launch cosmosEMR</span></button></div>
-    <div class="card"><span class="card-title">iChart</span><p class="card-desc">The patient portal demo. Create or recover an account as a patient would.</p><button class="act"><span>Launch iChart</span></button></div>
   </div>
-  <div class="footer-panel">
-    <a class="learn" href="https://www.imprivata.com/products/access-management/patient-access" target="_blank" rel="noopener"><span>Learn more about Imprivata Patient Access</span>${caretRightSvg}</a>
-    <div class="notes">
-      <div class="title-wrap">${infoIconSvg}<span>Design notes / open questions</span></div>
-      <ul>
-        <li>This replaces the Dashboard tab, its filters and the Utilization trend chart for trial tenants. A trial tenant has no production activity to chart.</li>
-        <li>Expired state is not shown: the brief removes console access immediately at expiration, so the expired message lives on the Hub tile.</li>
-        <li>Purchased: all trial references disappear (per the brief); the real dashboard would return, so this state is a placeholder.</li>
-        <li>Both launch buttons assume trial users can open the demos directly; today the launch button is gated for Sales Engineers (open follow-up from PSA-9196).</li>
-        <li>Whether trial tenants also see the other nav items (Patients, Reports, Installers, and so on) is undecided.</li>
-      </ul>
+  <div class="ended-card" id="endedCard" style="display:none">
+    <div class="ended-contents">
+      <span class="err-icon">${errorIconSvg}</span>
+      <h1>Your trial has ended</h1>
+      <p>Your Imprivata Patient Access trial ended on December 8, 2026. This page, including Cosmos EMR and the Patient Access admin console, is no longer available.</p>
+      <div class="ended-actions">
+        <button class="sec" id="goToAmPortal">Go to AM Portal</button>
+        <button class="act" id="contactSales">Contact sales</button>
+      </div>
     </div>
+  </div>
+  <div class="footer-panel" id="footerPanel">
+    <a class="learn" href="https://www.imprivata.com/products/access-management/patient-access" target="_blank" rel="noopener"><span>Learn more about Imprivata Patient Access</span>${caretRightSvg}</a>
   </div>`;
 
-// Launch cards: "Cosmos EMR" opens the real guided cosmosEMR demo (index.html)
+// Launch card: "Cosmos EMR" opens the real guided cosmosEMR demo (index.html)
 // in this same folder via a full page navigation, so the two prototypes stay
 // fully isolated documents — no shared CSS/JS scope, no collision risk.
 const cosmosCard=[...document.querySelectorAll('.cards-row .card')].find(c=>c.querySelector('.card-title').textContent==='Cosmos EMR');
-cosmosCard.querySelector('.act').addEventListener('click',()=>{window.location.href='index.html';});
+cosmosCard.querySelector('.act').addEventListener('click',()=>{window.open('index.html','_blank','noopener');});
 
-const segEl=document.getElementById('st');
-const segThumb=document.getElementById('segThumb');
+// "INTEGRATIONS" in the nav links to the FHIR configuration admin page.
+// "Settings" in the header is a no-op placeholder for now.
+document.getElementById('integrationsNav').addEventListener('click',()=>{window.location.href='fhir-config-prototype.html';});
+document.getElementById('demoNav').addEventListener('click',()=>{window.location.href='pa-trial-home-prototype.html';});
 
-function moveThumb(btn){
-  segThumb.style.left=btn.offsetLeft+'px';
-  segThumb.style.width=btn.offsetWidth+'px';
+// Imprivata logo always returns to the trial-home / demo page (both headers).
+document.querySelectorAll('.top-header .logo').forEach(l=>{l.addEventListener('click',()=>{window.location.href='pa-trial-home-prototype.html';});});
+
+const segEls=[...document.querySelectorAll('.seg')];
+
+function moveThumb(seg,btn){
+  const thumb=seg.querySelector('.seg-thumb');
+  thumb.style.left=btn.offsetLeft+'px';
+  thumb.style.width=btn.offsetWidth+'px';
 }
 
 function update(){
+  const ended=st==='ended';
   const left=st==='active'?26:5,pct=(30-left)/30*100,exp='December 8, 2026';
-  const tagLabel=st==='active'?'ACTIVE':st==='soon'?'ENDING SOON':'PURCHASED';
-  const stateColor=st==='active'?'var(--color-semantic-info)':st==='soon'?'var(--color-semantic-warning)':'var(--color-semantic-success)';
+  const tagLabel=st==='active'?'ACTIVE':st==='soon'?'ENDING SOON':'ENDED';
+  const stateColor=st==='active'?'var(--color-semantic-info)':st==='soon'?'var(--color-semantic-warning)':'var(--color-semantic-critical)';
   const titleIconSvg=st==='soon'?cautionIconSvg:infoIconSvg;
 
-  segEl.querySelectorAll('button').forEach(b=>{
-    const on=b.dataset.s===st;
-    b.classList.toggle('on',on);
-    if(on)moveThumb(b);
+  // Trial-expired: minimal header (logo only, no help/settings/account), nav
+  // bar stays but its links are hidden, and the main panel swaps to the
+  // blocked-screen card — Cosmos EMR and the admin console are unreachable.
+  document.getElementById('fullHeader').style.display=ended?'none':'';
+  document.getElementById('minimalHeader').style.display=ended?'':'none';
+  document.getElementById('demoNav').style.display=ended?'none':'';
+  document.getElementById('integrationsNav').style.display=ended?'none':'';
+  document.getElementById('bannerPanel').style.display=ended?'none':'';
+  document.getElementById('cardsRow').style.display=ended?'none':'';
+  document.getElementById('footerPanel').style.display=ended?'none':'';
+  document.getElementById('endedCard').style.display=ended?'':'none';
+
+  segEls.forEach(seg=>{
+    seg.querySelectorAll('button').forEach(b=>{
+      const on=b.dataset.s===st;
+      b.classList.toggle('on',on);
+      if(on)moveThumb(seg,b);
+    });
   });
 
   const tag=document.getElementById('tag');
   tag.textContent=tagLabel;
   tag.style.color=stateColor;
 
-  const titleIcon=document.getElementById('titleIcon');
-  titleIcon.innerHTML=titleIconSvg;
-  titleIcon.style.color=stateColor;
+  if(!ended){
+    const titleIcon=document.getElementById('titleIcon');
+    titleIcon.innerHTML=titleIconSvg;
+    titleIcon.style.color=stateColor;
 
-  document.getElementById('daysLeft').textContent=left+' days left';
-  document.getElementById('ends').textContent='Ends '+exp;
+    document.getElementById('daysLeft').textContent=left+' days left';
+    document.getElementById('ends').textContent='Ends '+exp;
 
-  const trackFill=document.getElementById('trackFill');
-  trackFill.style.width=pct+'%';
-  trackFill.style.background=stateColor;
-
-  document.getElementById('bannerPanel').style.display=st==='bought'?'none':'';
-  alignTrialToButtons();
+    const trackFill=document.getElementById('trackFill');
+    trackFill.style.width=pct+'%';
+    trackFill.style.background=stateColor;
+  }
 }
 
-segEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;st=b.dataset.s;update()};
-window.addEventListener('resize',()=>{const on=segEl.querySelector('button.on');if(on)moveThumb(on);alignTrialToButtons()});
-
-// Keep the "Free trial" box's left/right edges flush with the launch
-// buttons' outer edges below it, at every viewport width.
-function alignTrialToButtons(){
-  const panel=document.getElementById('bannerPanel');
-  const trial=panel.querySelector('.trial');
-  const buttons=document.querySelectorAll('.cards-row .act');
-  if(panel.style.display==='none'||!trial||buttons.length<2)return;
-  trial.style.marginLeft='0px';
-  trial.style.marginRight='0px';
-  const panelStyle=getComputedStyle(panel);
-  const panelPadLeft=parseFloat(panelStyle.paddingLeft);
-  const panelPadRight=parseFloat(panelStyle.paddingRight);
-  const panelRect=panel.getBoundingClientRect();
-  const firstBtn=buttons[0].getBoundingClientRect();
-  const lastBtn=buttons[buttons.length-1].getBoundingClientRect();
-  const leftInset=firstBtn.left-(panelRect.left+panelPadLeft);
-  const rightInset=(panelRect.right-panelPadRight)-lastBtn.right;
-  trial.style.marginLeft=leftInset+'px';
-  trial.style.marginRight=rightInset+'px';
-}
+segEls.forEach(seg=>{seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;st=b.dataset.s;update()};});
+window.addEventListener('resize',()=>{
+  segEls.forEach(seg=>{const on=seg.querySelector('button.on');if(on)moveThumb(seg,on);});
+});
 
 update();
-alignTrialToButtons();
 </script></body></html>

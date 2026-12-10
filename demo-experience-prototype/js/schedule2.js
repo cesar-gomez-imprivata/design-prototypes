@@ -16,6 +16,14 @@
 
     renderNewAppointments(tbody);
     restoreCheckedInRows(tbody);
+    // patient-tab.js's initChartSidebarHeightSync already ran (its
+    // DOMContentLoaded listener is registered first) and measured/locked
+    // .chart-sidebar's height via inline style before the rows above were
+    // appended, so it locked in the pre-append (shorter) height. Re-sync now
+    // that the table reflects its real row count.
+    if (window.PatientTab && typeof window.PatientTab.syncChartSidebarHeight === "function") {
+      window.PatientTab.syncChartSidebarHeight();
+    }
 
     addPatientTab.addEventListener("click", function () {
       window.location.href = "add-patient.html";
@@ -97,6 +105,9 @@
     // Demo appointment: moves to the same time tomorrow (removed from today's list).
     row.remove();
     updateRecordCount(-1);
+    if (window.PatientTab && typeof window.PatientTab.syncChartSidebarHeight === "function") {
+      window.PatientTab.syncChartSidebarHeight();
+    }
   }
 
   function handleResetAppointments(tbody) {
@@ -140,7 +151,7 @@
     btn.type = "button";
     btn.setAttribute("aria-label", "Delete row");
     var img = document.createElement("img");
-    img.src = "../assets/icon-delete-row.svg";
+    img.src = "../assets/icons/icon-delete-row.svg";
     img.alt = "";
     btn.appendChild(img);
     var tooltip = document.createElement("span");

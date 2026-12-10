@@ -418,13 +418,13 @@
     function open() {
       dropdown.classList.add("open");
       toggle.setAttribute("aria-expanded", "true");
-      caret.src = "../assets/icon-dropdown-caret-up.svg";
+      caret.src = "../assets/icons/icon-dropdown-caret-up.svg";
     }
 
     function close() {
       dropdown.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
-      caret.src = "../assets/icon-dropdown-caret-down.svg";
+      caret.src = "../assets/icons/icon-dropdown-caret-down.svg";
     }
 
     toggle.addEventListener("click", function () {

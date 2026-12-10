@@ -127,7 +127,7 @@
           <p class="announcement-copy">Guided onboarding within the customer admin walks administrators through the required setup steps for MyChart Account Access and Patient Access at Time of Service. The experience tracks progress across users and sessions, clearly displays completed and outstanding milestones, and supports flexible navigation to help teams coordinate implementation and confidently complete setup.</p>
           <p class="announcement-copy">To learn more about guided onboarding, check out the release <a class="announcement-inline-link" id="announcement-releasenotes-link" href="#">notes here.</a></p>
           <div class="announcement-preview">
-            <img src="assets/guided-onboarding-preview.png" alt="Guided onboarding preview" />
+            <img src="assets/images/guided-onboarding-preview.png" alt="Guided onboarding preview" />
           </div>
         </div>
         <div class="announcement-actions">

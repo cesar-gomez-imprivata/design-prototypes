@@ -408,8 +408,9 @@
   }
 
   function getPatientPhotoSrc(patientId) {
-    if (patientId === LINDA_ID) return "../assets/photo-linda-moreno.png";
-    return "../assets/stephanie-image.png";
+    if (patientId === LINDA_ID) return "../assets/images/photo-linda-moreno.png";
+    if (isGuidedTalkTrackPersona(patientId)) return "../assets/images/photo-isabella-johnson-enrolled.png";
+    return "../workflows/assets/images/emma.png";
   }
 
   function formatLastNameFirst(name) {
@@ -533,6 +534,17 @@
       return seed;
     }
     return readSidebarSeed();
+  }
+
+  /* Mirrors guide/coach.js's own isGuidedPatientName/GUIDED_PATIENT_NAME:
+     the guided Talk Track's steps 5/7 only count for the ONE demo persona
+     (Isabella Johnson), not any patient the customer happens to create. The
+     raw sessionStorage writes below can't import coach.js (separate file,
+     no module system here), so this is a deliberate duplicate of that same
+     name check - keep both in sync if the persona name ever changes. */
+  function isGuidedTalkTrackPersona(patientId) {
+    var name = getPatientDisplayName(patientId) || "";
+    return name.trim().toLowerCase() === "isabella johnson";
   }
 
   function getPatientDisplayName(patientId) {
@@ -1074,7 +1086,7 @@
       tab.className = isActiveTab ? "tab tab-patient" : "tab tab-patient tab-patient-inactive";
 
       var icon = document.createElement("img");
-      icon.src = "../assets/icon-patient-tab.svg";
+      icon.src = "../assets/icons/icon-patient-tab.svg";
       icon.alt = "";
       tab.appendChild(icon);
 
@@ -1089,7 +1101,7 @@
       closeBtn.className = "tab-close";
       closeBtn.setAttribute("aria-label", "Close " + patientTab.name);
       var closeIcon = document.createElement("img");
-      closeIcon.src = "../assets/icon-close.svg";
+      closeIcon.src = "../assets/icons/icon-close.svg";
       closeIcon.alt = "";
       closeBtn.appendChild(closeIcon);
       tab.appendChild(closeBtn);
@@ -1119,7 +1131,7 @@
       enrollBtn.classList.add("no-transition");
       enrollBtn.disabled = true;
       var enrollIcon = enrollBtn.querySelector("img");
-      if (enrollIcon) enrollIcon.src = "../assets/icon-update-photo-disabled.svg";
+      if (enrollIcon) enrollIcon.src = "../assets/icons/icon-update-photo-disabled.svg";
       requestAnimationFrame(function () {
         enrollBtn.classList.remove("no-transition");
       });
@@ -1183,7 +1195,7 @@
     // the schedule table's Check in button) instead of being disabled.
     btn.disabled = false;
     var icon = btn.querySelector("img");
-    if (icon) icon.src = "../assets/icon-check-next-visit.svg";
+    if (icon) icon.src = "../assets/icons/icon-check-next-visit.svg";
   }
 
   function initNextAppointmentButton() {
@@ -1229,7 +1241,7 @@
         var _gdWatermark7 = parseInt(sessionStorage.getItem('guided:progress'), 10);
         var _gdAlreadyPast7 = !isNaN(_gdWatermark7) && _gdWatermark7 >= 7;
         var _gdOff7 = sessionStorage.getItem('guided:off') === '1';
-        if (!_gdAlreadyPast7) {
+        if (!_gdAlreadyPast7 && isGuidedTalkTrackPersona(getCurrentPatientId())) {
           if (!_gdOff7) {
             sessionStorage.setItem('guided:progress', '7');
           } else {
@@ -1249,8 +1261,8 @@
   }
 
   var BANNER_ICONS = {
-    success: { icon: "../assets/icon-banner-success.svg", close: "../assets/icon-banner-close-info.svg" },
-    warning: { icon: "../assets/icon-banner-warning.svg", close: "../assets/icon-banner-close-warning.svg" }
+    success: { icon: "../assets/icons/icon-banner-success.svg", close: "../assets/icons/icon-banner-close-info.svg" },
+    warning: { icon: "../assets/icons/icon-banner-warning.svg", close: "../assets/icons/icon-banner-close-warning.svg" }
   };
 
   function bannerIconVariant(options) {
@@ -1367,7 +1379,7 @@
     cancelBtn.type = "button";
     cancelBtn.className = "btn-tertiary";
     var cancelIcon = document.createElement("img");
-    cancelIcon.src = "../assets/icon-modal-cancel.svg";
+    cancelIcon.src = "../assets/icons/icon-modal-cancel.svg";
     cancelIcon.alt = "";
     var cancelLabel = document.createElement("span");
     cancelLabel.textContent = options.cancelLabel || "Cancel";
@@ -1379,7 +1391,7 @@
     confirmBtn.type = "button";
     confirmBtn.className = "btn-identify";
     var confirmIcon = document.createElement("img");
-    confirmIcon.src = "../assets/icon-delete-patient-white.svg";
+    confirmIcon.src = "../assets/icons/icon-delete-patient-white.svg";
     confirmIcon.alt = "";
     var confirmLabel = document.createElement("span");
     confirmLabel.textContent = options.confirmLabel || "Delete";
@@ -1449,7 +1461,7 @@
         if (!existing) {
           var icon = document.createElement("img");
           icon.className = "phone-row-primary";
-          icon.src = "../assets/icon-phone-primary.svg";
+          icon.src = "../assets/icons/icon-phone-primary.svg";
           icon.alt = "Primary";
           row.insertBefore(icon, row.firstChild);
         }
@@ -1544,7 +1556,7 @@
     deleteBtn.className = "phone-row-delete";
     deleteBtn.setAttribute("aria-label", "Delete");
     var deleteIcon = document.createElement("img");
-    deleteIcon.src = "../assets/icon-phone-delete.svg";
+    deleteIcon.src = "../assets/icons/icon-phone-delete.svg";
     deleteIcon.alt = "";
     deleteBtn.appendChild(deleteIcon);
     row.appendChild(deleteBtn);
@@ -1616,7 +1628,7 @@
           var _gdWatermark5 = parseInt(sessionStorage.getItem('guided:progress'), 10);
           var _gdAlreadyPast5 = !isNaN(_gdWatermark5) && _gdWatermark5 >= 5;
           var _gdOff5 = sessionStorage.getItem('guided:off') === '1';
-          if (!_gdAlreadyPast5) {
+          if (!_gdAlreadyPast5 && isGuidedTalkTrackPersona(getCurrentPatientId())) {
             if (!_gdOff5) {
               sessionStorage.setItem('guided:progress', '5');
             } else {

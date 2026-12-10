@@ -10,12 +10,12 @@ document.addEventListener('DOMContentLoaded', function () {
   function applyState(collapsed) {
     if (collapsed) {
       sidebar.classList.add('is-collapsed');
-      icon.src = '../assets/icon-sidebar-toggle-left.svg';
+      icon.src = '../assets/icons/icon-sidebar-toggle-left.svg';
       btn.setAttribute('aria-label', 'Expand sidebar');
       if (tooltip) tooltip.textContent = 'Uncollapse';
     } else {
       sidebar.classList.remove('is-collapsed');
-      icon.src = '../assets/icon-sidebar-toggle-right.svg';
+      icon.src = '../assets/icons/icon-sidebar-toggle-right.svg';
       btn.setAttribute('aria-label', 'Collapse sidebar');
       if (tooltip) tooltip.textContent = 'Collapse';
     }

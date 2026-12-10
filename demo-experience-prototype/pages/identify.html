@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>cosmosEMR &middot; Identify</title>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-light.svg" media="(prefers-color-scheme: light)" />
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+<script src="../js/reload-guard.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="icon" type="image/svg+xml" href="../assets/favicon-light.svg" media="(prefers-color-scheme: light)" />
-<link rel="icon" type="image/svg+xml" href="../assets/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
-<script src="../js/reload-guard.js"></script>
-<link rel="stylesheet" href="../css/styles.css?v=30" />
+<link rel="stylesheet" href="../css/styles.css?v=35" />
 <link rel="stylesheet" href="../guide/coach.css" />
 </head>
 <body>
@@ -18,10 +18,10 @@
   <div class="app">
     <!-- HEADER -->
     <header class="header">
-      <img class="header-logo" src="../assets/logo-cosmos-icon.svg" alt="cosmosEMR" />
+      <img class="header-logo" src="../assets/logos/logo-cosmos-icon.svg" alt="cosmosEMR" />
       <p class="header-title">Patient registrar - CityPoint Healthcare</p>
       <button type="button" class="header-ichart-btn" id="go-to-ichart-btn">
-        <img src="../assets/icon-ichart-plus.svg" alt="" />
+        <img src="../assets/icons/icon-ichart-plus.svg" alt="" />
         <span>Go to iChart</span>
       </button>
     </header>
@@ -30,15 +30,15 @@
     <div class="tabs">
       <nav class="tabs-left">
         <button class="tab-icon-btn" aria-label="Schedule" id="tab-schedule">
-          <img src="../assets/icon-schedule.svg" alt="" />
+          <img src="../assets/icons/icon-schedule.svg" alt="" />
           <span class="tooltip">Schedule</span>
         </button>
         <button class="tab-icon-btn" aria-label="Add patient" id="tab-add-patient">
-          <img src="../assets/icon-add-patient.svg" alt="" />
+          <img src="../assets/icons/icon-add-patient.svg" alt="" />
           <span class="tooltip">Add patient</span>
         </button>
         <button class="tab tab-active" id="tab-identify">
-          <img src="../assets/icon-identify-tab.svg" alt="" />
+          <img src="../assets/icons/icon-identify-tab.svg" alt="" />
           <span>Identify</span>
         </button>
       </nav>
@@ -47,11 +47,11 @@
 
       <div class="logout-widget">
         <div class="logout-btn" id="logout-btn">
-          <img src="../assets/icon-logout.svg" alt="" />
+          <img src="../assets/icons/icon-logout.svg" alt="" />
           <span>Log out</span>
         </div>
         <div class="logout-namestrip">
-          <img class="logout-namestrip-tail" src="../assets/rectangle-flag.svg" alt="" />
+          <img class="logout-namestrip-tail" src="../assets/icons/rectangle-flag.svg" alt="" />
           <span>Dr. John Watson</span>
         </div>
         <div class="logout-avatar">JW</div>
@@ -63,17 +63,17 @@
       <!-- LEFT SIDEBAR -->
       <aside class="sidebar">
         <div class="avatar-block">
-          <img class="profile-photo" src="../assets/profile-photo-empty.svg" alt="Profile" />
+          <img class="profile-photo" src="../assets/images/profile-photo-empty.svg" alt="Profile" />
           <div class="avatar-icons-right">
-            <button class="icon-btn icon-btn-round" title="Message"><img src="../assets/icon-button-large.svg" alt="" /></button>
-            <button class="icon-btn icon-btn-round" title="More"><img src="../assets/icon-button-generic.svg" alt="" /></button>
+            <button class="icon-btn icon-btn-round" title="Message"><img src="../assets/icons/icon-button-large.svg" alt="" /></button>
+            <button class="icon-btn icon-btn-round" title="More"><img src="../assets/icons/icon-button-generic.svg" alt="" /></button>
           </div>
         </div>
 
         <div class="divider"></div>
 
         <button class="btn-identify" id="identify-btn">
-          <img src="../assets/icon-identify-camera.svg" alt="" />
+          <img src="../assets/icons/icon-identify-camera.svg" alt="" />
           <span>Identify</span>
         </button>
 
@@ -157,7 +157,7 @@
                   <div class="dropdown" id="sex-dropdown">
                     <button type="button" class="dropdown-toggle" id="sex-toggle" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sex-label">
                       <span id="sex-value" class="is-placeholder">Select one</span>
-                      <img class="dropdown-caret" id="sex-caret" src="../assets/icon-dropdown-caret-down.svg" alt="" />
+                      <img class="dropdown-caret" id="sex-caret" src="../assets/icons/icon-dropdown-caret-down.svg" alt="" />
                     </button>
                     <ul class="dropdown-list" id="sex-list" role="listbox" tabindex="-1">
                       <li role="option" data-value="Male">Male</li>
@@ -183,11 +183,11 @@
 
             <div class="buttons-row">
               <button class="btn-secondary" id="find-btn" type="button">
-                <img src="../assets/icon-search.svg" alt="" />
+                <img src="../assets/icons/icon-search.svg" alt="" />
                 <span>Find</span>
               </button>
               <button class="btn-tertiary" id="reset-btn" type="button">
-                <img src="../assets/icon-reset.svg" alt="" />
+                <img src="../assets/icons/icon-reset.svg" alt="" />
                 <span>Reset</span>
               </button>
             </div>
@@ -205,7 +205,7 @@
           <div class="content-tab content-tab-disabled" id="sidebar-tab-identity">Identity</div>
         </div>
         <button class="chart-sidebar-drawer-handle" id="sidebar-toggle-btn" aria-label="Toggle sidebar" type="button">
-            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
+            <span class="chart-sidebar-drawer-icon-wrap"><img src="../assets/icons/icon-sidebar-toggle-right.svg" class="chart-sidebar-drawer-icon" id="sidebar-toggle-icon" alt=""></span><span class="tooltip" id="sidebar-toggle-tooltip">Collapse</span>
           </button>
         <div class="chart-sidebar-body">
         <div class="chart-sidebar-contents" id="sidebar-panel-reports">

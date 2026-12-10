@@ -16,18 +16,18 @@
     <!-- OS-style window bar -->
     <div class="window-bar">
       <div class="window-brand" aria-label="Imprivata Patient Access">
-        <img class="window-brand-logo" src="assets/logo-imprivata-full-sm.svg" alt="" />
+        <img class="window-brand-logo" src="assets/logos/logo-imprivata-full-sm.svg" alt="" />
         <span class="window-brand-title">Patient Access</span>
       </div>
       <div class="window-controls">
         <button class="win-btn win-btn-minimize" aria-label="Minimize">
-          <img src="assets/window-minimize.svg" alt="" />
+          <img src="assets/icons/window-minimize.svg" alt="" />
         </button>
         <button class="win-btn win-btn-maximize" aria-label="Maximize">
-          <img src="assets/window-maximize.svg" alt="" />
+          <img src="assets/icons/window-maximize.svg" alt="" />
         </button>
         <button class="win-btn win-btn-close" aria-label="Close">
-          <img src="assets/window-close.svg" alt="" />
+          <img src="assets/icons/window-close.svg" alt="" />
         </button>
       </div>
     </div>
@@ -38,13 +38,13 @@
       <div class="header-actions camera-select-wrap" id="camera-select-wrap">
         <div class="camera-btn-wrap">
           <button class="camera-select-btn" id="camera-select-btn" aria-label="Select camera" aria-haspopup="listbox" aria-expanded="false">
-            <img src="assets/icon-camera-replace.svg" alt="" />
+            <img src="assets/icons/icon-camera-replace.svg" alt="" />
           </button>
           <div class="camera-tooltip" role="tooltip">Select camera</div>
         </div>
         <div class="notification-btn-wrap">
           <button class="notification-btn" aria-label="Notifications">
-            <img src="assets/notification-bell.svg" alt="" />
+            <img src="assets/icons/notification-bell.svg" alt="" />
           </button>
           <div class="notification-tooltip" role="tooltip">What's new</div>
         </div>
@@ -60,7 +60,7 @@
     <!-- Launching screen -->
     <div class="launching-screen" id="launching-screen" role="status" aria-live="polite">
       <div class="launching-inner">
-        <img class="launching-spinner" src="assets/spinner.svg" alt="" />
+        <img class="launching-spinner" src="assets/icons/spinner.svg" alt="" />
         <p class="launching-label">Loading</p>
       </div>
     </div>
@@ -81,23 +81,23 @@
           <div class="patient-card-body">
             <div class="patient-row">
               <div class="patient-address">
-                <img class="pc-icon" src="assets/icon-location.svg" alt="" />
+                <img class="pc-icon" src="assets/icons/icon-location.svg" alt="" />
                 <p id="pc-address">456 Maple Avenue Apartment 5432 B2 Bristol, MA 05544</p>
               </div>
               <div class="patient-mrn">
                 <span id="pc-mrn">MRN:3872616</span>
                 <button class="copy-btn" aria-label="Copy MRN">
-                  <img src="assets/icon-copy.svg" alt="" />
+                  <img src="assets/icons/icon-copy.svg" alt="" />
                 </button>
               </div>
             </div>
             <div class="patient-row">
               <div class="patient-contact">
-                <img class="pc-icon" src="assets/icon-email.svg" alt="" />
+                <img class="pc-icon" src="assets/icons/icon-email.svg" alt="" />
                 <p id="pc-email">lmoreno@mail.com</p>
               </div>
               <div class="patient-contact">
-                <img class="pc-icon" src="assets/icon-phone.svg" alt="" />
+                <img class="pc-icon" src="assets/icons/icon-phone.svg" alt="" />
                 <p id="pc-phone">123-456-7891</p>
               </div>
             </div>
@@ -105,7 +105,7 @@
         </article>
         <div class="enrollment-card" id="enrollment-card">
           <div class="enrollment-photo">
-            <img class="enrollment-photo-img" id="pc-enrollment-photo" src="assets/linda-moreno.png" alt="Enrollment photo of Linda Moreno" />
+            <img class="enrollment-photo-img" id="pc-enrollment-photo" src="assets/images/linda-moreno.png" alt="Enrollment photo of Linda Moreno" />
             <div class="enrollment-photo-action-wrap">
               <button
                 class="enrollment-photo-action"
@@ -116,7 +116,7 @@
                 aria-expanded="false"
                 aria-controls="enrollment-photo-menu"
               >
-                <img src="assets/icon-camera-blue.svg" alt="" />
+                <img src="assets/icons/icon-camera-blue.svg" alt="" />
               </button>
               <span class="enrollment-photo-tooltip" role="tooltip">Update enrollment photo</span>
               <div class="enrollment-photo-menu" id="enrollment-photo-menu" role="menu" hidden>
@@ -129,10 +129,10 @@
         </div>
         <aside class="photo-tips-banner" id="photo-tips-banner" role="status" hidden>
           <button class="photo-tips-close" type="button" id="photo-tips-close" aria-label="Close suggestions">
-            <img src="assets/window-close.svg" alt="" />
+            <img src="assets/icons/window-close.svg" alt="" />
           </button>
           <div class="photo-tips-header">
-            <img class="photo-tips-icon" src="assets/icon-info.svg" alt="" />
+            <img class="photo-tips-icon" src="assets/icons/icon-info.svg" alt="" />
             <p class="photo-tips-title">Suggestions for taking best photo</p>
           </div>
           <ul class="photo-tips-list">
@@ -146,21 +146,21 @@
 
       <section class="right-panel">
         <div class="loader" id="loader" role="status" aria-live="polite">
-          <img class="spinner" src="assets/spinner.svg" alt="Verifying patient" />
+          <img class="spinner" src="assets/icons/spinner.svg" alt="Verifying patient" />
         </div>
         <div class="capture-panel" id="capture-panel" hidden>
           <div class="video-feed" aria-label="Live camera feed">
-            <video class="video-feed-media" loop muted playsinline preload="auto" poster="assets/linda-moreno.png">
-              <source id="verify-video-source" src="assets/linda-moreno-video.mp4" type="video/mp4" />
+            <video class="video-feed-media" loop muted playsinline preload="auto" poster="assets/images/linda-moreno.png">
+              <source id="verify-video-source" src="assets/videos/linda-moreno.mp4" type="video/mp4" />
             </video>
-            <img class="face-alignment-guide" src="assets/face-alignment-guide.svg" alt="" />
+            <img class="face-alignment-guide" src="assets/icons/face-alignment-guide.svg" alt="" />
             <div class="photo-crop-box" aria-hidden="true"></div>
-            <img class="processing-spinner" src="assets/spinner.svg" alt="" />
+            <img class="processing-spinner" src="assets/icons/spinner.svg" alt="" />
             <div class="liveness-feedback" role="status">Center face and look at the camera</div>
             <div class="photo-label"><span>Authentication Photo</span></div>
           </div>
           <button class="btn-primary capture-btn" id="capture-btn" type="button">
-            <img class="capture-icon" src="assets/icon-photo.svg" alt="" />
+            <img class="capture-icon" src="assets/icons/icon-photo.svg" alt="" />
             <span>Capture</span>
           </button>
           <div class="capture-end-actions" id="capture-end-actions">
@@ -172,7 +172,7 @@
               <span>Recapture</span>
             </button>
             <button class="btn-primary submit-btn" id="submit-btn" type="button">
-              <img class="capture-icon" src="assets/icon-photo.svg" alt="" />
+              <img class="capture-icon" src="assets/icons/icon-photo.svg" alt="" />
               <span>Submit</span>
             </button>
           </div>
@@ -185,7 +185,7 @@
 
     <div class="success-banner" id="success-banner" role="status" aria-live="polite" hidden>
       <div class="success-banner-icon" aria-hidden="true">
-        <img src="assets/icon-success.svg" alt="" />
+        <img src="assets/icons/icon-success.svg" alt="" />
       </div>
       <div class="success-banner-content">
         <p class="success-banner-title">Patient successfully verified</p>
@@ -196,14 +196,14 @@
     <footer class="app-footer">
       <div class="footer-logo" aria-label="Imprivata Patient Access">
         <div class="footer-logo-mark">
-          <img class="logo-mark" src="assets/logo-imprivata-mark.svg" alt="" />
-          <img class="logo-wordmark" src="assets/logo-imprivata-wordmark.svg" alt="" />
+          <img class="logo-mark" src="assets/logos/logo-imprivata-mark.svg" alt="" />
+          <img class="logo-wordmark" src="assets/logos/logo-imprivata-wordmark.svg" alt="" />
         </div>
         <p class="footer-logo-caption">Patient Access</p>
       </div>
       <button class="site-link" id="site-link" type="button">
         <span class="site-link-label">123 - Boston Medical Center</span>
-        <img src="assets/icon-edit.svg" alt="" />
+        <img src="assets/icons/icon-edit.svg" alt="" />
       </button>
     </footer>
 
@@ -214,7 +214,7 @@
           <h3 class="modal-title" id="location-modal-title">Select location</h3>
           <p class="modal-description" id="location-modal-desc">Select the location for this machine</p>
           <button class="modal-close" type="button" id="location-modal-close" aria-label="Close">
-            <img src="assets/window-close.svg" alt="" />
+            <img src="assets/icons/window-close.svg" alt="" />
           </button>
         </div>
         <div class="field">
@@ -233,7 +233,7 @@
                 aria-controls="location-dropdown"
               />
               <div class="field-select-ghost" id="location-select-ghost" aria-hidden="true"><span class="field-select-ghost-typed"></span><span class="field-select-ghost-suffix"></span></div>
-              <img class="field-select-caret" src="assets/icon-caret-down.svg" alt="" />
+              <img class="field-select-caret" src="assets/icons/icon-caret-down.svg" alt="" />
             </div>
             <ul class="field-dropdown" id="location-dropdown" role="listbox" hidden>
               <li class="field-dropdown-item" role="option" tabindex="0" aria-selected="true" data-value="123 - Boston Medical Center">
@@ -428,7 +428,7 @@
 
   </div>
 
-  <script src="js/verify.js?v=24"></script>
+  <script src="js/verify.js?v=26"></script>
   <script src="js/notifications.js?v=1"></script>
   <script src="js/location-picker.js?v=3"></script>
   <script src="../guide/coach.js"></script>
