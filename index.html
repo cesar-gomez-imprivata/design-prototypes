@@ -75,6 +75,30 @@
       color: #108150;
     }
     .card .tag.prototype:hover { background: #d7f8f1; }
+    .card.featured {
+      background: linear-gradient(135deg, #f5f2ff, #eef6ff);
+      border: 1px solid #b9a8f0;
+      box-shadow: 0 2px 12px rgba(94, 63, 194, 0.12);
+      position: relative;
+    }
+    .card.featured:hover {
+      border-color: #5e3fc2;
+      box-shadow: 0 6px 16px rgba(94, 63, 194, 0.18);
+    }
+    .card.featured h2::after {
+      content: "Multi-feature";
+      margin-left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #5e3fc2;
+      background: #e9e0ff;
+      border: 1px solid #bbc5e3;
+      border-radius: 999px;
+      padding: 3px 10px;
+      vertical-align: middle;
+    }
   </style>
 </head>
 
@@ -95,6 +119,30 @@
         </div>
       </li>
     -->
+    <li class="card featured">
+      <h2>Cosmos update (<a href="https://jira.imprivata.com/browse/PSA-9196" target="_blank" rel="noopener">PSA-9196</a>)</h2>
+      <p>
+        Preview the <b>Patient Access workflows</b> (up to date) and see the progress in Cosmos:</p>
+      <p><b>Self-serve guided demo</b> - step by step guided feature presentation of PA features.</br>
+      <b>Service desk</b> - patient verification/identification by phone.</br>
+    </p>
+      <p><b>User personas:</b> Linda Moreno, Isabella Johnson, Emma Sophia Johnson</br>
+      Used for: Enroll, Verify, Identify and remote the enrollment.</p>
+      <div class="chips">
+        <a class="tag spec" href="https://www.figma.com/design/rcDVrcZWeTAsc9eUkOmcKF/%E2%9D%87%EF%B8%8F-IPA---Client-Specs?node-id=18183-68469&t=tlWyGjBnx0dPxImb-0" target="_blank" rel="noopener">Figma spec</a>
+        <a class="tag prototype" href="demo-experience-prototype/index.html" target="_blank" rel="noopener">View prototype</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <h2>Self-serve guided demo (<a href="https://jira.imprivata.com/browse/PSA-10146" target="_blank" rel="noopener">PSA-10146</a>)</h2>
+      <p>Guided demo with step-by-step instructions to preview Patient Access and Admin configuration</p>
+      <div class="chips">
+        <a class="tag spec" href="https://www.figma.com/design/rcDVrcZWeTAsc9eUkOmcKF/%E2%9D%87%EF%B8%8F-IPA---Client-Specs?node-id=18978-26236&t=4n3hV7whh7uJOAdC-0" target="_blank" rel="noopener">Figma spec</a>
+        <a class="tag prototype" href="demo-experience-prototype/pa-trial-home-prototype.html" target="_blank" rel="noopener">View prototype</a>
+      </div>
+    </li>
+
     <li class="card">
       <h2>Account Configuration (<a href="https://jira.imprivata.com/browse/PSA-9365" target="_blank" rel="noopener">PSA-9365</a>)</h2>
       <p>Part of the onboarding set (for PA configuration) this is the first part that the user has to configure.</p>
@@ -119,24 +167,6 @@
       <div class="chips">
         <a class="tag spec" href="https://www.figma.com/design/lEvEisrL5jjXP4qdgRdx1Z/%E2%9D%87%EF%B8%8F-IPA---Admin-Specs?node-id=13079-6765&t=QRZVooBYGGzcD9Rq-0" target="_blank" rel="noopener">Figma spec</a>
         <a class="tag prototype" href="prototype-mychart/index.html" target="_blank" rel="noopener">View prototype</a>
-      </div>
-    </li>
-
-    <li class="card">
-      <h2>Cosmos update (<a href="https://jira.imprivata.com/browse/PSA-9196" target="_blank" rel="noopener">PSA-9196</a>)</h2>
-      <p>PA version of MyChart, where we can preview the provider screens/worflows.</p>
-      <div class="chips">
-        <a class="tag spec" href="https://www.figma.com/design/rcDVrcZWeTAsc9eUkOmcKF/%E2%9D%87%EF%B8%8F-IPA---Client-Specs?node-id=18183-68469&t=tlWyGjBnx0dPxImb-0" target="_blank" rel="noopener">Figma spec</a>
-        <a class="tag prototype" href="demo-experience-prototype/index.html" target="_blank" rel="noopener">View prototype</a>
-      </div>
-    </li>
-
-    <li class="card">
-      <h2>Self-serve guided demo (<a href="https://jira.imprivata.com/browse/PSA-10146" target="_blank" rel="noopener">PSA-10146</a>)</h2>
-      <p>Guided demo with step-by-step instructions to preview Patient Access and Admin configuration</p>
-      <div class="chips">
-        <a class="tag spec" href="https://www.figma.com/design/rcDVrcZWeTAsc9eUkOmcKF/%E2%9D%87%EF%B8%8F-IPA---Client-Specs?node-id=18978-26236&t=4n3hV7whh7uJOAdC-0" target="_blank" rel="noopener">Figma spec</a>
-        <a class="tag prototype" href="demo-experience-prototype/pa-trial-home-prototype.html" target="_blank" rel="noopener">View prototype</a>
       </div>
     </li>
 
