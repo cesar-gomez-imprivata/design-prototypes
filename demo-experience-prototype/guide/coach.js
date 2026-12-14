@@ -1550,7 +1550,7 @@
       '<p class="gd-proof-body"><strong>You will need</strong> about five minutes and a working ' +
       'camera on this computer.</p>' +
       '<p class="gd-proof-body"><strong>Your data.</strong> You are working on a test patient record ' +
-      'in a demo environment. The name you type and the face you enroll are used for this walkthrough ' +
+      'in a Patient Access sandbox. The name you type and the face you enroll are used for this walkthrough ' +
       'and are removed when your trial period ends.</p>' +
       '<p class="gd-proof-body"><strong>If you get lost,</strong> click the <strong>Guided Flow</strong> ' +
       'button to show the hints, or refresh the page to restart the demo.</p>' +

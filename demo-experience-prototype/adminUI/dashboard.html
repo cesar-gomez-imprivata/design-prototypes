@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard – Patient Access admin (sample data)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<header class="top-header" id="fullHeader">
+  <div class="header-row">
+  <div class="logo">
+    <span class="mark">
+      <img class="mono" src="../assets/logos/imprivata-monogram-lg.svg" alt="">
+      <img class="word" src="../assets/logos/imprivata-wordmark-lg.svg" alt="">
+    </span>
+    <span class="product">Patient Access</span>
+  </div>
+  <div class="right">
+    <button class="glyph-btn" aria-label="Chart">
+      <img src="assets/icons/icon-ichart.svg" alt="" />
+    </button>
+    <button class="select-glyph" style="color:var(--color-secondary-100)">
+      <img class="icon" src="assets/icons/icon-question.svg" alt="" />
+      <img class="caret" src="assets/icons/icon-caret-down-navy.svg" alt="" />
+    </button>
+    <button class="select-glyph" style="color:var(--color-secondary-100)">
+      <img class="icon" src="assets/icons/icon-settings.svg" alt="" />
+      <span class="label">Settings</span>
+      <img class="caret" src="assets/icons/icon-caret-down-navy.svg" alt="" />
+    </button>
+    <button class="glyph-btn" aria-label="Portal">
+      <img src="assets/icons/icon-portal.svg" alt="" />
+    </button>
+    <button class="select-glyph" style="color:var(--color-secondary-100)">
+      <img class="icon" src="assets/icons/icon-avatar.svg" alt="" />
+      <span class="label">ps1@astra-imp.com</span>
+      <img class="caret" src="assets/icons/icon-caret-down-navy.svg" alt="" />
+    </button>
+  </div>
+  </div>
+</header>
+<nav class="nav" id="navBar">
+  <a class="active" href="dashboard.html">DASHBOARD</a>
+  <a href="patients.html">PATIENTS</a>
+  <a>REPORTS <img class="nav-caret" width="10" height="10" src="assets/icons/icon-caret-down-white.svg" alt="" /></a>
+  <a>INSTALLERS</a>
+  <a>INTEGRATIONS <img class="nav-caret" width="10" height="10" src="assets/icons/icon-caret-down-white.svg" alt="" /></a>
+  <a>CONFIGURATIONS</a>
+</nav>
+
+<div class="main-container">
+    <div class="admin-title-bar">
+      <h1>Dashboard</h1>
+      <div class="filters-row">
+        <div class="filter-field w-filter-by">
+          <label>Filter by</label>
+          <div class="dropdown" data-dropdown>
+            <div class="select-box" data-select-box tabindex="0">
+              <span class="placeholder" data-select-value>Select filter option</span>
+              <img class="caret" src="assets/icons/icon-caret-down-grey.svg" alt="" />
+            </div>
+            <ul class="dropdown-menu" data-dropdown-menu>
+              <li data-value="Building">Building</li>
+              <li data-value="Attributes">Attributes</li>
+              <li data-value="Department">Department</li>
+              <li data-value="Location">Location</li>
+              <li data-value="Machine">Machine</li>
+              <li data-value="Specialty">Specialty</li>
+              <li data-value="User">User</li>
+            </ul>
+          </div>
+        </div>
+        <div class="filter-field w-activity">
+          <label>Activity result</label>
+          <div class="dropdown" data-dropdown>
+            <div class="select-box" data-select-box tabindex="0">
+              <span class="placeholder" data-select-value>Select activity result</span>
+              <img class="caret" src="assets/icons/icon-caret-down-grey.svg" alt="" />
+            </div>
+            <ul class="dropdown-menu" data-dropdown-menu>
+              <li data-value="Failure">Failure</li>
+              <li data-value="Success">Success</li>
+            </ul>
+          </div>
+        </div>
+        <div class="filter-field w-date">
+          <label>Date range</label>
+          <div class="dropdown" data-dropdown>
+            <div class="select-box" data-select-box tabindex="0">
+              <span data-select-value>Last 12 months</span>
+              <img class="caret" src="assets/icons/icon-caret-down-grey.svg" alt="" />
+            </div>
+            <ul class="dropdown-menu" data-dropdown-menu>
+              <li data-value="Last 24 hours">Last 24 hours</li>
+              <li data-value="Last 7 days">Last 7 days</li>
+              <li data-value="Last 30 days">Last 30 days</li>
+              <li data-value="Last 12 months" class="selected">Last 12 months</li>
+            </ul>
+          </div>
+        </div>
+        <div class="filter-field apply-field">
+          <label class="label-spacer">&nbsp;</label>
+          <button class="apply-link" type="button">Apply filters</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-asof" data-asof>data as of</div>
+      <div class="chart-main">
+        <div class="chart-top-row">
+          <h2>Utilization trend</h2>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item" data-series="enrollment"><span class="legend-swatch" style="background:#15385c"></span>Enrollment</span>
+          <span class="legend-item" data-series="verification"><span class="legend-swatch" style="background:#c0509b"></span>Verification</span>
+          <span class="legend-item" data-series="identification"><span class="legend-swatch" style="background:#f6a623"></span>Identification</span>
+        </div>
+        <div class="chart-svg-wrap">
+          <svg id="trendChart" viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+      <div class="stats-col">
+        <div class="stat-block"><div class="stat-num" data-stat="identification">0</div><div class="stat-label">total identifications</div></div>
+        <div class="stat-block"><div class="stat-num" data-stat="verification">0</div><div class="stat-label">total verifications</div></div>
+        <div class="stat-block"><div class="stat-num" data-stat="enrollment">0</div><div class="stat-label">total enrollments</div></div>
+      </div>
+    </div>
+</div>
+
+<footer class="dash-footer">
+  <span>&copy; 2002-2026 Imprivata, Inc. All rights reserved.</span>
+  <a href="#">Data Processing Addendum</a>
+</footer>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

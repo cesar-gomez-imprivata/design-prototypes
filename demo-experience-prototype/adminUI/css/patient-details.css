@@ -1,0 +1,71 @@
+@import url('dashboard.css');
+
+.patients-wrapper{padding:40px;display:flex;flex-direction:column;gap:var(--spacing-2);box-sizing:border-box}
+
+.patient-content{display:flex;flex-direction:column}
+
+.page-title-bar{background:var(--color-neutral-white);height:116px;display:flex;align-items:center;padding:var(--spacing-6) var(--spacing-10);box-sizing:border-box}
+.page-title-bar h1{margin:0;font:600 30px/40px var(--font-family-sans);color:var(--color-neutral-grey-80)}
+
+/* ── Patient card ───────────────────────────────────────────────────── */
+.patient-card{background:var(--color-neutral-white);display:flex;gap:var(--spacing-7);align-items:flex-end;padding:var(--spacing-6) var(--spacing-7);box-sizing:border-box}
+
+.patient-photo-col{display:flex;flex-direction:column;gap:4px;align-items:center;width:200px}
+.patient-photo-frame{position:relative;width:200px;height:200px;border-radius:6px;overflow:hidden;background:var(--color-secondary-5)}
+.patient-photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-label{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);background:var(--color-neutral-white);border:var(--stroke-1) solid var(--color-primary-100);border-radius:100px;padding:6px 12px;font:400 14px/16px var(--font-family-sans);color:var(--color-primary-100);white-space:nowrap}
+.photo-caption{font:400 12px/20px var(--font-family-sans);color:#1b1b1b;text-align:center}
+
+.patient-info{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--spacing-3)}
+.patient-info h2{margin:0;font:600 24px/32px var(--font-family-sans);color:#000}
+.patient-detail-list{display:flex;flex-direction:column;gap:var(--spacing-1)}
+.patient-detail-row{display:flex;align-items:center;gap:8px;font:400 14px/20px var(--font-family-sans);color:#333}
+.patient-detail-row img{width:16px;height:16px;display:block;flex-shrink:0}
+
+.btn-secondary{appearance:none;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:var(--spacing-2);background:var(--color-neutral-white);color:var(--color-primary-100);border:var(--stroke-2) solid var(--color-primary-100);border-radius:var(--radius-3);padding:var(--spacing-3) var(--spacing-7);font:600 16px/24px var(--font-family-sans);cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.btn-secondary:hover{border-color:var(--color-secondary-100);color:var(--color-secondary-100)}
+.btn-secondary:active{border-color:var(--color-primary-120);color:var(--color-primary-120)}
+.btn-secondary:focus-visible{outline:var(--stroke-3) solid #00a2c7;outline-offset:0}
+
+.no-patient{padding:var(--spacing-6);font:var(--text-body-sm-reg);color:var(--color-neutral-grey-50)}
+.no-patient a{color:var(--color-semantic-link)}
+
+/* ── Tabs / toolbar ─────────────────────────────────────────────────── */
+.patient-tabs{background:var(--color-neutral-white);display:flex;flex-direction:column;align-items:flex-end;padding:0 var(--spacing-8);box-sizing:border-box}
+.patient-tabs-meta{width:100%;text-align:right;padding:var(--spacing-5) 0 0;font:400 12px/20px var(--font-family-sans);color:#666}
+
+.patient-tabs-row{display:flex;gap:6px;width:100%;border-bottom:var(--stroke-1) solid var(--color-neutral-grey-10)}
+.patient-tab{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:16px 32px 0}
+.patient-tab .label{font:400 14px/20px var(--font-family-sans);color:#000}
+.patient-tab .underline{display:block;width:100%;height:2px;background:transparent}
+.patient-tab.active .label{color:var(--color-primary-100)}
+.patient-tab.active .underline{background:var(--color-primary-100)}
+
+.table-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacing-6);width:100%;padding:var(--spacing-5) 0}
+.table-toolbar span{font:400 14px/20px var(--font-family-sans);color:#000}
+.rows-per-page{display:inline-flex;align-items:center;gap:4px}
+.rows-per-page .caret{width:10px;height:10px;display:block}
+.table-pager{display:flex;gap:var(--spacing-2);align-items:center}
+.table-pager-btn{appearance:none;display:flex;align-items:center;justify-content:center;background:var(--color-neutral-white);border:var(--stroke-1) solid var(--color-neutral-grey-10);border-radius:var(--radius-3);padding:var(--spacing-2);cursor:pointer}
+.table-pager-btn img{width:16px;height:16px;display:block}
+
+/* ── Activity table ─────────────────────────────────────────────────── */
+.activity-table-wrap{background:var(--color-neutral-white);padding:var(--spacing-10);box-sizing:border-box}
+.activity-table{width:100%;border-collapse:collapse}
+.activity-table th{position:relative;background:var(--color-secondary-5);text-align:left;padding:var(--spacing-4) var(--spacing-8) var(--spacing-4) var(--spacing-6);font:600 16px/24px var(--font-family-sans);color:#333;white-space:nowrap}
+.activity-table th .sort-icon,.activity-table th .filter-icon{position:absolute;right:var(--spacing-4);top:50%;transform:translateY(-50%);display:block}
+.activity-table th .sort-icon{width:8px;height:16px}
+.activity-table th .filter-icon{width:16px;height:16px}
+.activity-table td{padding:var(--spacing-4) var(--spacing-6);border-bottom:2px solid var(--color-secondary-5);font:400 16px/24px var(--font-family-sans);color:#333}
+
+.activity-tag{display:inline-flex;align-items:center;border:2px solid var(--color-semantic-info);color:var(--color-semantic-info);border-radius:var(--radius-2);padding:4px 8px;font:600 14px/20px var(--font-family-sans)}
+
+.result-success{color:#333;font:400 16px/24px var(--font-family-sans)}
+.result-success .result-dot{color:var(--color-semantic-success);margin-right:4px}
+
+.view-details-link{color:var(--color-semantic-link);font:400 16px/24px var(--font-family-sans);text-decoration:none;cursor:pointer;background:none;border:none}
+.view-details-link:hover{text-decoration:underline}
+
+/* ── Nav transition loading overlay ────────────────────────────────── */
+.page-loading-overlay{display:none;position:fixed;inset:0;background:var(--color-secondary-5);align-items:center;justify-content:center;z-index:1000}
+.page-loading-overlay.is-active{display:flex}

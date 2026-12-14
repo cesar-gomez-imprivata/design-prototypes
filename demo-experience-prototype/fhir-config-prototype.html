@@ -66,6 +66,7 @@ body{margin:0;font-family:var(--font-family-sans);background:var(--color-seconda
 .nav a{appearance:none;display:inline-flex;align-items:center;gap:var(--spacing-3);padding:var(--spacing-4) var(--spacing-7);background-color:var(--color-secondary-100);color:var(--color-neutral-white);border:none;cursor:pointer;font:var(--text-body-sb);white-space:nowrap;text-decoration:none;transition:background-color 120ms ease}
 .nav a:hover{background-color:var(--color-secondary-60)}
 .nav a.active{background-color:var(--color-secondary-80)}
+.nav a .nav-caret{width:10px;height:10px;display:block}
 
 .main-container{padding:var(--spacing-8);display:flex;flex-direction:column;gap:var(--spacing-2)}
 .page-title-bar{background:var(--color-neutral-white);border-top:var(--stroke-1) solid var(--color-neutral-grey-10);border-bottom:var(--stroke-1) solid var(--color-neutral-grey-10);display:flex;align-items:center;justify-content:space-between;height:var(--page-title-bar-height);padding-inline:var(--spacing-10);box-sizing:border-box}
@@ -163,12 +164,13 @@ button.link-cta:disabled{background:var(--color-neutral-grey-5);color:var(--colo
   </div>
 </header>
 <nav class="nav" id="navBar">
-  <a id="demoNav">DEMO</a>
-  <a class="active">INTEGRATIONS</a>
+  <a href="pa-trial-home-prototype.html">DASHBOARD</a>
+  <a>PATIENTS</a>
+  <a>REPORTS <img class="nav-caret" width="10" height="10" src="assets/icons/icon-caret-down-white.svg" alt="" /></a>
 </nav>
 <div class="main-container">
   <div class="page-title-bar">
-    <h1>FHIR configuration</h1>
+    <h1>Sandbox</h1>
   </div>
   <div class="fhir-panels">
     <div class="fhir-panel">
@@ -180,7 +182,7 @@ button.link-cta:disabled{background:var(--color-neutral-grey-5);color:var(--colo
       <button class="act" id="actionBtn"></button>
       <p id="actionDesc"></p>
       <ul id="actionList" style="display:none">
-        <li>The demo partition will be deprovisioned.</li>
+        <li>The Patient Access sandbox partition will be deprovisioned.</li>
         <li>FHIR configuration and the data retention period setting will be reset.</li>
         <li>Existing Patient Access test data will be removed.</li>
       </ul>
@@ -188,13 +190,13 @@ button.link-cta:disabled{background:var(--color-neutral-grey-5);color:var(--colo
   </div>
 </div>
 
-<!-- Confirm modal: "End demo and reset?" (Figma 22596:17237) -->
+<!-- Confirm modal: "End Patient Access Sandbox and Reset?" (Figma 22596:17237) -->
 <div class="overlay" id="confirmOverlay">
   <div class="modal">
     <div class="top">
       <span class="warn-icon" id="confirmIcon"></span>
       <div class="text">
-        <h2>End demo and reset?</h2>
+        <h2>End Patient Access Sandbox and Reset?</h2>
         <p>This will deprovision the demo partition, reset the FHIR configuration and data retention setting, and remove existing Patient Access test data.</p>
       </div>
       <button class="close-x" id="confirmClose" aria-label="Close">
@@ -203,7 +205,7 @@ button.link-cta:disabled{background:var(--color-neutral-grey-5);color:var(--colo
     </div>
     <div class="btn-row">
       <button class="sec" id="confirmCancel">Cancel</button>
-      <button class="act" id="confirmEnd">End demo</button>
+      <button class="act" id="confirmEnd">End sandbox</button>
     </div>
   </div>
 </div>
@@ -252,35 +254,32 @@ document.getElementById('portalBtn').innerHTML=portalIconSvg;
 // Imprivata logo always returns to the trial-home / demo page.
 document.querySelectorAll('.top-header .logo').forEach(l=>{l.addEventListener('click',()=>{window.location.href='pa-trial-home-prototype.html';});});
 
-// "DEMO" nav item goes to the trial-home (Free trial) page — the default landing page.
-document.getElementById('demoNav').addEventListener('click',()=>{window.location.href='pa-trial-home-prototype.html';});
-
 function render(){
   const active=state==='active'||state==='confirm'||state==='resetting';
 
   if(active){
     els.statusChip.style.color='var(--color-semantic-success)';
-    els.statusChip.innerHTML=successIconSvg+'<span>Demo environment active</span>';
-    els.statusDesc.textContent='While a demo environment is active, FHIR configuration settings and sensitive details are hidden.';
+    els.statusChip.innerHTML=successIconSvg+'<span>Patient Access sandbox active</span>';
+    els.statusDesc.textContent='While a Patient Access sandbox is active, FHIR configuration settings and sensitive details are hidden.';
     els.actionBtn.className='act critical';
-    els.actionBtn.innerHTML=cautionIconSvg+'<span>End your demo</span>';
+    els.actionBtn.innerHTML=cautionIconSvg+'<span>End your Patient Access sandbox</span>';
     els.actionDesc.style.display='none';
     els.actionList.style.display='';
   }else{
     els.statusChip.style.color='var(--color-semantic-warning)';
-    els.statusChip.innerHTML=cautionIconSvg+'<span>Demo environment inactive</span>';
-    els.statusDesc.textContent='While a demo environment is active, FHIR configuration settings and sensitive details are hidden.';
+    els.statusChip.innerHTML=cautionIconSvg+'<span>Patient Access sandbox inactive</span>';
+    els.statusDesc.textContent='While a Patient Access sandbox is active, FHIR configuration settings and sensitive details are hidden.';
     els.actionBtn.className='act link-cta';
-    els.actionBtn.innerHTML=successIconSvg+'<span>Start your demo</span>';
+    els.actionBtn.innerHTML=successIconSvg+'<span>Start your Patient Access sandbox</span>';
     els.actionDesc.style.display='';
-    els.actionDesc.textContent='No demo environment is active. Start a new demo to provision a demo partition with sample FHIR configuration and test data to explore Patient Access.';
+    els.actionDesc.textContent='No Patient Access sandbox is active. Start a new sandbox to provision a demo partition with sample FHIR configuration and test data to explore Patient Access.';
     els.actionList.style.display='none';
   }
 
   els.confirmOverlay.classList.toggle('on',state==='confirm');
   els.spinnerOverlay.classList.toggle('on',state==='resetting'||state==='restarting');
-  if(state==='resetting')els.spinnerTitle.textContent='Resetting demo environment';
-  if(state==='restarting')els.spinnerTitle.textContent='Setting demo environment';
+  if(state==='resetting')els.spinnerTitle.textContent='Resetting Your Patient Access sandbox...';
+  if(state==='restarting')els.spinnerTitle.textContent='Setting up Your Patient Access Sandbox…';
 }
 
 els.actionBtn.addEventListener('click',()=>{
