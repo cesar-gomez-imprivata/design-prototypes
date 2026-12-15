@@ -108,6 +108,7 @@
   }
   const CENTER_TEXT = 'Center face and look at the camera';
   const CAPTURING_TEXT = 'Capturing image, hold still';
+  const AUTO_CAPTURE_DELAY_MS = 2000;
   let timer;
   let feedbackTimer;
 
@@ -129,11 +130,6 @@
     const banner = document.getElementById('success-banner');
     if (banner) {
       banner.hidden = true;
-    }
-    const captureBtn = document.getElementById('capture-btn');
-    if (captureBtn) {
-      captureBtn.disabled = false;
-      captureBtn.removeAttribute('aria-disabled');
     }
     if (video) {
       try { video.pause(); } catch (_) {}
@@ -159,11 +155,6 @@
     if (banner) {
       banner.hidden = true;
     }
-    const captureBtn = document.getElementById('capture-btn');
-    if (captureBtn) {
-      captureBtn.disabled = false;
-      captureBtn.removeAttribute('aria-disabled');
-    }
     if (video) {
       video.play().catch(() => {});
     }
@@ -171,22 +162,14 @@
       feedback.textContent = CENTER_TEXT;
       clearTimeout(feedbackTimer);
     }
-    if (captureBtn && !captureBtn.disabled) {
-      captureBtn.classList.add('force-focus-ring');
-      captureBtn.focus({ preventScroll: true });
-    }
+    clearTimeout(timer);
+    timer = setTimeout(showLiveness, AUTO_CAPTURE_DELAY_MS);
   }
 
   function showLiveness() {
     capturePanel.classList.add('capturing');
     const tips = document.getElementById('photo-tips-banner');
     if (tips) tips.hidden = true;
-    const captureBtn = document.getElementById('capture-btn');
-    if (captureBtn) {
-      captureBtn.classList.remove('force-focus-ring');
-      captureBtn.disabled = true;
-      captureBtn.setAttribute('aria-disabled', 'true');
-    }
     if (feedback) {
       feedback.textContent = CENTER_TEXT;
     }
@@ -300,16 +283,6 @@
 
   start();
   window.addEventListener('pageshow', start);
-
-  const captureBtn = document.getElementById('capture-btn');
-  if (captureBtn) {
-    captureBtn.addEventListener('click', showLiveness);
-    window.addEventListener('focus', () => {
-      if (!capturePanel.hidden && !captureBtn.disabled) {
-        captureBtn.focus({ preventScroll: true });
-      }
-    });
-  }
 
   const recaptureBtn = document.getElementById('recapture-btn');
   if (recaptureBtn) {

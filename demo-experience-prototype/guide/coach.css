@@ -461,3 +461,12 @@
   .gd-start-btn { animation: none; }
   .gd-ring  { animation: none; }
 }
+
+.gd-ring-target,
+.gd-ring-target:focus,
+.gd-ring-target:focus-visible,
+.gd-ring-target.force-focus-ring,
+.gd-ring-target.focus-ring {
+  outline: none !important;
+  box-shadow: none !important;
+}

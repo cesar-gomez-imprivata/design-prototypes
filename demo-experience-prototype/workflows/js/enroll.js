@@ -131,11 +131,11 @@
 
   const CENTER_TEXT = 'Center face and look at the camera';
   const CAPTURING_TEXT = 'Capturing image, hold still';
+  const AUTO_CAPTURE_DELAY_MS = 2000;
   let timer;
   let feedbackTimer;
 
   const CAPTURE_STATES = ['capturing', 'processing', 'capture-end', 'submit', 'final'];
-  const captureBtn = $('capture-btn');
   const recaptureBtn = $('recapture-btn');
   const submitBtn = $('submit-btn');
 
@@ -181,18 +181,20 @@
     if (headerActions) headerActions.hidden = false;
     resetCaptureState();
     setSuccessBanner(false);
-    setEnabled(captureBtn, true);
-    if (captureBtn) captureBtn.focus();
     if (video) video.play().catch(() => {});
     if (feedback) {
       feedback.textContent = CENTER_TEXT;
       clearTimeout(feedbackTimer);
     }
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      hideBanners();
+      showCapturing();
+    }, AUTO_CAPTURE_DELAY_MS);
   }
 
   function showCapturing() {
     capturePanel.classList.add('capturing');
-    setEnabled(captureBtn, false);
     if (feedback) feedback.textContent = CENTER_TEXT;
     clearTimeout(feedbackTimer);
     feedbackTimer = setTimeout(function () {
@@ -290,10 +292,6 @@
     if (el) el.addEventListener(event, handler);
   }
 
-  on(captureBtn, 'click', function () {
-    hideBanners();
-    showCapturing();
-  });
   on($('photo-tips-banner-close'), 'click', function () {
     if (photoTipsBanner) photoTipsBanner.hidden = true;
   });

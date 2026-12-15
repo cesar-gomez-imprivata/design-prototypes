@@ -551,10 +551,7 @@
       forceLeft: function () {
         return identifyCaptureReady() ? 530 : 40;
       },
-      // identify.js focuses #capture-btn the instant the DOB validates and puts
-      // .focus-ring on it - a second ring would double up. No ring on DOB input
-      // either since it is a text field, not a button.
-      ring: false,
+      ring: true,
       // Sequence gate: without this, clicking Identify straight from step 2
       // (before any patient is enrolled) would show this step out of order.
       // See mirroredEnrolledCreated above.
@@ -639,7 +636,7 @@
                next && !next.hidden && !next.disabled &&
                isPinnedGuidedPatient(candidatePatientId(c));
       },
-      body: 'Click <strong>Next appointment</strong>.<br>' +
+      body: 'Click <strong>Check-in for next visit</strong>.<br>' +
             'You are simulating a return visit, and signing in using <strong>Verify</strong>.'
     },
     {
@@ -735,25 +732,16 @@
     /* enroll-v2.html is byte-identical to enroll.html apart from 8 lines of
        patient data, so all element ids match and one definition covers both.
        Nothing matches the 'final' state on purpose - see the note in render(). */
-    /* One hint for the whole capture-and-submit moment, matching the Figma
-       reference's single step 6. It rides whichever button is currently the
-       primary action - Capture before the photo is taken, Submit while it is
-       being reviewed - and only stands down once Submit is actually clicked. */
+    /* enroll.js captures automatically, so the only action to point at is
+       Submit while the photo is under review. */
     {
       screen: ['workflows/enroll.html', 'workflows/enroll-v2.html'],
       eyebrow: 'Phase one: Enroll',
       title: 'Step 6 &middot; Capture and submit',
       order: 6,
-      target: function () {
-        return hasClass(panel(), 'capture-end') ? '#submit-btn' : '#capture-btn';
-      },
-      /* Submit is the right-hand button of the Recapture/Submit pair in
-         #capture-end-actions, so the bubble drops below it there rather than
-         landing on top of its sibling. Capture stands alone and has room
-         beside it. */
-      place: function () {
-        return hasClass(panel(), 'capture-end') ? 'below' : 'left';
-      },
+      target: '#submit-btn',
+      // Right-hand button of the Recapture/Submit pair, so drop below it.
+      place: 'below',
       ring: true,
       // Tied to a SPECIFIC patient (read from this iframe's own ?patient=,
       // same as verify - see notifyResumePoint()), not just this screen.
@@ -765,40 +753,28 @@
         if (!c.isGuidedPatient) return false;
         if (!isPinnedGuidedPatient(candidatePatientId(c))) return false;
         var p = panel();
-        /* 'capture-end' is deliberately absent from ENROLL_BUSY, so this one
-           predicate spans both the pre-capture and photo-review states.
-           Clicking Submit swaps capture-end for 'submit' (enroll.js), which
-           IS in ENROLL_BUSY - that is what ends the hint. */
+        /* Also matches during the auto-capture countdown so the host sees this
+           frame as on track; the bubble stays hidden until #submit-btn shows.
+           Clicking Submit swaps capture-end for 'submit', which ends the hint. */
         return p && !p.hidden && !anyClass(p, ENROLL_BUSY);
       },
-      body: 'Click <strong>Capture</strong> to take the enrollment photo, then check it and ' +
-            'click <strong>Submit</strong>.<br>' +
+      body: 'The enrollment photo is captured <strong>automatically</strong>. Check it, then click ' +
+            '<strong>Submit</strong>.<br>' +
             'Once the enrollment photo is captured, the patient can use their face to sign ' +
             'in for all future visits.'
     },
 
     /* -- 8 ------------------------------------- workflows/verify.html ------ */
-    /* The wow moment, and one hint for the whole of it - same shape as step 6.
-       In this mode verify.js runs idle -> capturing -> processing -> verified
-       (showCapturing() only routes through capture-end/submit in update-photo
-       mode, which when() rejects outright), so the primary action is #capture-btn
-       up front and #done-btn at the end, with nothing to point at in between. */
+    /* verify.js captures automatically (idle -> capturing -> processing ->
+       verified), so the only action to point at is Done once verified. */
     {
       screen: 'workflows/verify.html',
       eyebrow: 'Phase two: Verify',
       title: 'Step 8 &middot; Verify and finish',
       order: 8,
-      target: function () {
-        return hasClass(panel(), 'verified') ? '#done-btn' : '#capture-btn';
-      },
-      place: function () {
-        return hasClass(panel(), 'verified') ? 'below' : 'left';
-      },
-      // No ring on #done-btn: verify.js already puts .force-focus-ring on it,
-      // and a second highlight on the same button reads as a double border.
-      ring: function () {
-        return !hasClass(panel(), 'verified');
-      },
+      target: '#done-btn',
+      place: 'below',
+      ring: true,
       // Sequence gate: without this, opening this iframe for a patient who was
       // never actually enrolled (e.g. pages/schedule.html's ungated "Check in"
       // rows) would show this step anyway. See mirroredVerifyPatientEnrolled.
@@ -810,12 +786,12 @@
         if (!c.isGuidedPatient) return false;
         if (!isPinnedGuidedPatient(candidatePatientId(c))) return false;
         var p = panel();
-        /* Spans idle AND verified, because 'verified' is not in VERIFY_BUSY -
-           see its declaration. The hint ends when the iframe closes on Done,
-           not on a state class. */
+        /* Also matches during the auto-capture countdown so the host sees this
+           frame as on track; the bubble stays hidden until #done-btn shows.
+           The hint ends when the iframe closes on Done. */
         return p && !p.hidden && !anyClass(p, VERIFY_BUSY);
       },
-      body: 'Click <strong>Capture</strong>, then click <strong>Done</strong>.<br>' +
+      body: 'The photo is captured <strong>automatically</strong>. Click <strong>Done</strong>. ' +
             'Verified in a couple of seconds against the one photo on file for this patient.'
     },
 
@@ -997,6 +973,7 @@
     if (animatingOut) return;
     if (bubble) bubble.hidden = true;
     if (ring) ring.hidden = true;
+    markRingTarget(null);
     // Reverses the one place that hides the button outright (showProof(),
     // the closer) - every other caller of hideAll() wants the button
     // present, just possibly disabled, so this is the right default.
@@ -1499,9 +1476,20 @@
       ring.style.width = Math.round(t.width + 8) + 'px';
       ring.style.height = Math.round(t.height + 8) + 'px';
       ring.hidden = false;
+      markRingTarget(target);
     } else {
       ring.hidden = true;
+      markRingTarget(null);
     }
+  }
+
+  // The workflow's own focus ring would draw a second border inside .gd-ring.
+  var ringTarget = null;
+  function markRingTarget(el) {
+    if (ringTarget === el) return;
+    if (ringTarget) ringTarget.classList.remove('gd-ring-target');
+    ringTarget = el;
+    if (el) el.classList.add('gd-ring-target');
   }
 
   /* --------------------------------------------------------- proof point --- */
