@@ -602,7 +602,8 @@
   }
 
   function randomEmail(name) {
-    var handle = name.toLowerCase().replace(/[^a-z\s]/g, "").trim().split(/\s+/).join(".");
+    var words = name.toLowerCase().replace(/[^a-z\s]/g, "").trim().split(/\s+/).filter(Boolean);
+    var handle = words.map(function (w) { return w.charAt(0); }).join("").slice(0, 10);
     return (handle || "patient") + "@mail.com";
   }
 

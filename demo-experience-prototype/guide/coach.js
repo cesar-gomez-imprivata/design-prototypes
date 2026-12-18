@@ -442,7 +442,10 @@
      Emergency Search on, so the hint has to survive the toggle - listing it
      here would make the instructions vanish the instant they were followed. */
   var IDENTIFY_BUSY = ['processing', 'updating-photo'];
-  var ENROLL_BUSY = ['capturing', 'processing', 'submit', 'final'];
+  /* 'capturing'/'processing' are deliberately absent: auto-capture runs with
+     no click, so step 6 must keep matching through it or the host marks the
+     frame stuck and enables "Continue guided flow". */
+  var ENROLL_BUSY = ['submit', 'final'];
   /* 'verified' is deliberately absent: unlike the other three it is not a
      transient the hint should sit out, it is the settled end state where
      #done-btn is waiting to be clicked, and step 8 stays on screen through

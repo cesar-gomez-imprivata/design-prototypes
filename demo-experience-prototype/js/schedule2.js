@@ -44,12 +44,12 @@
       var cell = btn.parentElement;
       var key = rowKey(btn);
       var row = btn.closest("tr");
-      var patientId = row ? row.getAttribute("data-patient-id") : null;
       var apptId = row ? row.getAttribute("data-appt-id") : null;
-      var frameSrc = "../workflows/verify.html";
-      if (patientId) {
-        frameSrc += "?patient=" + encodeURIComponent(patientId);
-      }
+      var nameCell = row ? row.cells[2] : null;
+      var rowName = nameCell ? nameCell.textContent.trim() : "";
+      window.PatientTab.ensureEmmaRecordSeeded();
+      var frameSrc = "../workflows/verify.html?patient=" + encodeURIComponent(window.PatientTab.EMMA_ID) +
+        (rowName ? "&name=" + encodeURIComponent(rowName) : "");
       window.PatientTab.launchWorkflow({
         src: frameSrc,
         title: "Verify patient",

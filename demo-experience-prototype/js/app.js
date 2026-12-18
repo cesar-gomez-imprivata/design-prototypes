@@ -17,52 +17,16 @@
   var DOB_FORMAT_MESSAGE = "Enter the right format (mm/dd/yyyy)";
   var DOB_MISMATCH_MESSAGE = "Date of birth doesn't match with this patient";
 
-  var EMMA_ID = "emma-johnson";
-  var EMMA_MRN = "799123";
-  var EMMA_DOB = "03/02/2000";
-  var EMMA_RECORD_SEED = {
-    name: "Emma Sophia Johnson",
-    mrn: EMMA_MRN,
-    dob: EMMA_DOB,
-    sex: "Female",
-    phone: "555-123-4567",
-    phones: {
-      home: "555-123-4567",
-      work: "555-123-4567",
-      mobile: "555-123-4567"
-    },
-    email: "emmaj@gmail.com",
-    provider: "Dr. John Watson",
-    address1: "4567 Oak Ridge Drive",
-    address2: "Suite 101",
-    city: "Charlotte",
-    state: "NC",
-    zip: "28215",
-    county: "Mecklenburg"
-  };
-
-  function computeAgeYears(dobStr) {
-    var parsed = parseDob(dobStr);
-    if (!parsed) return null;
-    var today = new Date();
-    var age = today.getFullYear() - parsed.getFullYear();
-    var hadBirthday = today.getMonth() > parsed.getMonth() ||
-      (today.getMonth() === parsed.getMonth() && today.getDate() >= parsed.getDate());
-    if (!hadBirthday) age -= 1;
-    return age;
-  }
+  var PT = window.PatientTab;
+  var EMMA_ID = PT.EMMA_ID;
+  var EMMA_MRN = PT.EMMA_RECORD_SEED.mrn;
+  var EMMA_DOB = PT.EMMA_RECORD_SEED.dob;
+  var EMMA_RECORD_SEED = PT.EMMA_RECORD_SEED;
 
   function nameSearchKey(fullName) {
     var parts = fullName.trim().split(/\s+/).filter(Boolean);
     if (parts.length <= 1) return fullName.trim().toLowerCase();
     return (parts[0] + " " + parts[parts.length - 1]).toLowerCase();
-  }
-
-  function ensureEmmaRecordSeeded() {
-    if (window.PatientTab.getPatientRecord(EMMA_ID)) return;
-    var record = Object.assign({}, EMMA_RECORD_SEED);
-    record.age = computeAgeYears(record.dob);
-    window.PatientTab.savePatientRecord(EMMA_ID, record);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -375,7 +339,7 @@
         (emmaMrnMismatch ? mrnField : dobField).focus();
         return;
       }
-      ensureEmmaRecordSeeded();
+      PT.ensureEmmaRecordSeeded();
       window.PatientTab.open(EMMA_ID, EMMA_RECORD_SEED.name, "patient-demographics.html");
       window.location.href = "patient-demographics.html";
       return;

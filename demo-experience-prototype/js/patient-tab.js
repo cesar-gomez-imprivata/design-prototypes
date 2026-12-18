@@ -527,6 +527,37 @@
     provider: "Dr. John Watson"
   };
 
+  var EMMA_ID = "emma-johnson";
+  var EMMA_RECORD_SEED = {
+    name: "Emma Sophia Johnson",
+    mrn: "799123",
+    dob: "03/02/2000",
+    sex: "Female",
+    phone: "555-123-4567",
+    phones: {
+      home: "555-123-4567",
+      work: "555-123-4567",
+      mobile: "555-123-4567"
+    },
+    email: "emmaj@gmail.com",
+    provider: "Dr. John Watson",
+    address1: "4567 Oak Ridge Drive",
+    address2: "Suite 101",
+    city: "Charlotte",
+    state: "NC",
+    zip: "28215",
+    county: "Mecklenburg"
+  };
+
+  function ensureEmmaRecordSeeded() {
+    var existing = getPatientRecord(EMMA_ID);
+    if (existing) return existing;
+    var record = Object.assign({}, EMMA_RECORD_SEED);
+    record.age = computeAgeYears(record.dob);
+    savePatientRecord(EMMA_ID, record);
+    return record;
+  }
+
   function readRecordSeed(patientId) {
     if (patientId === LINDA_ID) {
       var seed = Object.assign({}, LINDA_RECORD_SEED);
@@ -1746,6 +1777,9 @@
     },
     savePatientRecord: savePatientRecord,
     getPatientRecord: getPatientRecord,
+    EMMA_ID: EMMA_ID,
+    EMMA_RECORD_SEED: EMMA_RECORD_SEED,
+    ensureEmmaRecordSeeded: ensureEmmaRecordSeeded,
     getAllPatients: getPatients,
     getCurrentPatientId: getCurrentPatientId,
     getActiveTabId: getActiveTabId,

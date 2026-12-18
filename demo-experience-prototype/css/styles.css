@@ -43,6 +43,8 @@ input, select {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  /* Grow with overflowing content so the header/tabs span the full page width. */
+  min-width: min-content;
 }
 
 /* ---------- Header ---------- */
@@ -4198,14 +4200,8 @@ input:not([type]) {
   flex-shrink: 0;
 }
 
-.identity-linda-demographics p:first-child .identity-verified-value {
-  flex: 1;
-  min-width: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  word-break: break-word;
+.identity-linda-demographics p {
+  display: block;
   overflow-wrap: anywhere;
 }
 

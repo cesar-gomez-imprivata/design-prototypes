@@ -11,6 +11,15 @@
   if (patientId) {
     populatePatientCardFromRecord(patientId, { swapPhoto: patientId !== 'linda-moreno' });
   }
+  const displayNameOverride = (urlParams.get('name') || '').trim();
+  if (displayNameOverride) {
+    const nameEl = document.getElementById('pc-name');
+    if (nameEl) {
+      const nameText = formatLastNameFirst(displayNameOverride);
+      nameEl.textContent = nameText;
+      nameEl.setAttribute('title', nameText);
+    }
+  }
 
   if (patientId && patientId !== 'linda-moreno' && video) {
     const source = video.querySelector('source');
@@ -108,7 +117,7 @@
   }
   const CENTER_TEXT = 'Center face and look at the camera';
   const CAPTURING_TEXT = 'Capturing image, hold still';
-  const AUTO_CAPTURE_DELAY_MS = 2000;
+  const AUTO_CAPTURE_DELAY_MS = 0;
   let timer;
   let feedbackTimer;
 

@@ -59,7 +59,6 @@
 
   var IDENTITY_STEP_KEY = "cosmosemr:identityStep:";
   var IDENTITY_EMAIL_KEY = "cosmosemr:identityEmail:";
-  var IDENTITY_LOADING_START_KEY = "cosmosemr:identityLoadingStart:";
   var PHOTOS_UNLOCKED_KEY = "cosmosemr:photosUnlocked:";
   var FACE_ENROLLED_KEY = "cosmosemr:faceEnrolled:";
   var FORCE_DEFAULT_IDENTITY_KEY = "cosmosemr:forceDefaultIdentity";
@@ -83,15 +82,9 @@
       if (step) {
         sessionStorage.setItem(IDENTITY_STEP_KEY + patientId, step);
         if (email != null) sessionStorage.setItem(IDENTITY_EMAIL_KEY + patientId, email);
-        if (step === "loading") {
-          if (!sessionStorage.getItem(IDENTITY_LOADING_START_KEY + patientId)) {
-            sessionStorage.setItem(IDENTITY_LOADING_START_KEY + patientId, String(Date.now()));
-          }
-        }
       } else {
         sessionStorage.removeItem(IDENTITY_STEP_KEY + patientId);
         sessionStorage.removeItem(IDENTITY_EMAIL_KEY + patientId);
-        sessionStorage.removeItem(IDENTITY_LOADING_START_KEY + patientId);
       }
     } catch (e) {}
   }
@@ -281,10 +274,14 @@
         if (emailInput && savedEmail != null) emailInput.value = savedEmail;
         return;
       }
-      if ((savedStep === "loading" || savedStep === "verified-pending") && loadingState) {
-        var loadingEmailInput = loadingState.querySelector("input");
-        if (loadingEmailInput && savedEmail != null) loadingEmailInput.value = maskContact(savedEmail);
-        loadingState.classList.add("is-active");
+      // The caller's phone flow lives in an in-page overlay, so a saved
+      // "loading" step on arrival means the page was left mid-flow.
+      if (savedStep === "loading" || savedStep === "verified-pending") {
+        saveIdentityStep(patientId, "failed");
+        savedStep = "failed";
+      }
+      if (savedStep === "failed") {
+        showVerificationEndedState(docCheckExitedCopy());
         if (identityCard) identityCard.classList.add("is-visible");
         return;
       }
@@ -308,78 +305,6 @@
     if (sendState) { sendState.style.removeProperty("display"); sendState.classList.remove("is-active", "is-visible"); }
     if (loadingState) { loadingState.style.removeProperty("display"); loadingState.classList.remove("is-active", "is-visible"); }
     if (verifiedState) { verifiedState.style.removeProperty("display"); verifiedState.classList.remove("is-active", "is-visible"); }
-  }
-
-  var LOADING_MESSAGES = [
-    { text: "Waiting for the caller to open the link…", duration: 1500 },
-    { text: "Caller is taking their photo…", duration: 1500 },
-    { text: "Matching the caller's photo to enrolled records…", duration: 1000 }
-  ];
-
-  function runLoadingSequence(loadingState, verifiedState, startedAt, onComplete, messages) {
-    var msgs = messages || LOADING_MESSAGES;
-    var waitingEl = loadingState ? loadingState.querySelector(".identity-waiting-text") : null;
-    var timers = [];
-    var now = Date.now();
-    var alreadyElapsed = (startedAt != null) ? Math.max(0, now - startedAt) : 0;
-
-    var cursor = 0;
-    var schedule = msgs.map(function (msg) {
-      var at = cursor;
-      cursor += msg.duration;
-      return { at: at, text: msg.text };
-    });
-    var totalDuration = cursor;
-
-    if (alreadyElapsed >= totalDuration) {
-      if (onComplete) {
-        onComplete();
-      } else {
-        if (loadingState) loadingState.classList.remove("is-active");
-        if (verifiedState) {
-          verifiedState.classList.add("is-active");
-          requestAnimationFrame(function () { requestAnimationFrame(function () { verifiedState.classList.add("is-visible"); }); });
-          showSidebarVerifiedBadge();
-        }
-      }
-      return { cancel: function () {} };
-    }
-
-    var currentMsg = schedule[0];
-    for (var i = 0; i < schedule.length; i++) {
-      if (alreadyElapsed >= schedule[i].at) currentMsg = schedule[i];
-    }
-    if (waitingEl) waitingEl.textContent = currentMsg.text;
-
-    schedule.forEach(function (msg) {
-      var remaining = msg.at - alreadyElapsed;
-      if (remaining <= 0) return;
-      var t = setTimeout(function () {
-        if (waitingEl) waitingEl.textContent = msg.text;
-      }, remaining);
-      timers.push(t);
-    });
-
-    var finalRemaining = totalDuration - alreadyElapsed;
-    var finalTimer = setTimeout(function () {
-      if (onComplete) {
-        onComplete();
-        return;
-      }
-      if (loadingState) loadingState.classList.remove("is-active");
-      if (verifiedState) {
-        verifiedState.classList.add("is-active");
-        requestAnimationFrame(function () { requestAnimationFrame(function () { verifiedState.classList.add("is-visible"); }); });
-        showSidebarVerifiedBadge();
-      }
-    }, finalRemaining);
-    timers.push(finalTimer);
-
-    return {
-      cancel: function () {
-        timers.forEach(function (t) { clearTimeout(t); });
-      }
-    };
   }
 
   function normalizeContact(val) {
@@ -516,7 +441,6 @@
     var sendLinkBtn = document.getElementById("identity-send-link-btn");
     var emailInput = document.getElementById("identity-phone-input");
     var openRecordBtn = document.getElementById("identity-open-emma-btn");
-    var loadingSequence = null;
     if (!emmaSendBtn || !sendState) return;
 
     if (openRecordBtn) {
@@ -541,45 +465,6 @@
 
     // resolvedId may differ from patientId if the user typed a different patient's contact
     var resolvedId = patientId;
-
-    function onVerified() {
-      var pid = resolvedId;
-      try {
-        sessionStorage.setItem("cosmosemr:identityVerifiedPersist:" + pid, "1");
-        sessionStorage.setItem(PHOTOS_UNLOCKED_KEY + pid, "1");
-      } catch (e) {}
-      markEverVerified(pid);
-      saveIdentityStep(pid, null);
-      if (navigateOnComplete) {
-        try {
-          localStorage.setItem(ACTIVE_SIDEBAR_TAB_KEY + pid, "identity");
-          localStorage.setItem("cosmosemr:identityVerified:" + pid, "1");
-        } catch (e) {}
-        openPatientTab(pid, "Linda Moreno", "patient-demographics.html");
-        window.location.href = "patient-demographics.html";
-      } else {
-        if (loadingState) loadingState.classList.remove("is-active");
-        if (verifiedState) {
-          if (openRecordBtn) {
-            openRecordBtn.textContent = "Open Linda's record";
-          }
-          if (isEnrollmentPatient(pid)) patchVerifiedStateDemographics(verifiedState, pid);
-          verifiedState.classList.add("is-active");
-          showSidebarVerifiedBadge();
-          applyVerifiedPhotoChrome(pid);
-          requestAnimationFrame(function () { requestAnimationFrame(function () { verifiedState.classList.add("is-visible"); }); });
-        }
-      }
-    }
-
-    if (loadingState && loadingState.classList.contains("is-active")) {
-      var savedStart = null;
-      try {
-        var raw = sessionStorage.getItem(IDENTITY_LOADING_START_KEY + patientId);
-        if (raw) savedStart = parseInt(raw, 10);
-      } catch (e) {}
-      loadingSequence = runLoadingSequence(loadingState, navigateOnComplete ? null : verifiedState, savedStart, onVerified);
-    }
 
     emmaSendBtn.addEventListener("click", function () {
       try { sessionStorage.removeItem(FORCE_DEFAULT_IDENTITY_KEY); } catch (e) {}
@@ -630,7 +515,6 @@
           activeOverlay = null;
         } else {
           if (activeOverlay) { activeOverlay.cancel(); activeOverlay = null; }
-          if (loadingSequence) { loadingSequence.cancel(); loadingSequence = null; }
           saveIdentityStep(patientId, "ended");
           showVerificationEndedState(cancelledEndedCopy());
         }
@@ -1096,10 +980,10 @@
     function cameraFrameMarkup(side) {
       var pid = getCurrentPatientId();
       var isEnrollment = isEnrollmentPatient(pid);
-      var isEmma = pid === "emma-johnson";
+      var isIsabella = isIsabellaJohnson(pid);
       var photo = side === "back"
-        ? (isEmma ? emmaCardBackSrc : isEnrollment ? isabellaCardBackSrc : idPhotoBackSrc)
-        : (isEmma ? emmaCardFrontSrc : isEnrollment ? isabellaCardFrontSrc : idPhotoSrc);
+        ? (!isEnrollment ? idPhotoBackSrc : isIsabella ? isabellaCardBackSrc : emmaCardBackSrc)
+        : (!isEnrollment ? idPhotoSrc : isIsabella ? isabellaCardFrontSrc : emmaCardFrontSrc);
       var label = side === "back" ? "Back of ID" : "Front of ID";
       return [
         '<div class="mobile-camera-frame">',

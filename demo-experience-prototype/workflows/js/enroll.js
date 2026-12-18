@@ -39,7 +39,6 @@
 
   function hideBanners() {
     if (photoTipsBanner) photoTipsBanner.hidden = true;
-    if (checkInBanner) checkInBanner.hidden = true;
   }
 
   function populatePatientCardFromRecord() {
@@ -131,7 +130,7 @@
 
   const CENTER_TEXT = 'Center face and look at the camera';
   const CAPTURING_TEXT = 'Capturing image, hold still';
-  const AUTO_CAPTURE_DELAY_MS = 2000;
+  const AUTO_CAPTURE_DELAY_MS = 0;
   let timer;
   let feedbackTimer;
 
@@ -225,6 +224,7 @@
         window.parent.postMessage({ source: 'gd-coach', progressOrder: 6, resumePatientId: patientId || null }, '*');
       }
     } catch (_) {}
+    if (checkInBanner) checkInBanner.hidden = true;
     capturePanel.classList.remove('capture-end');
     capturePanel.classList.add('submit');
     setEnabled(recaptureBtn, false);
