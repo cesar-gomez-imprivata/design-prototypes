@@ -41,7 +41,7 @@
           </div>
           <span class="step-h__label">Add to MyChart</span>
         </div>
-        <div class="step-h is-success" data-group="enroll">
+        <div class="step-h" id="enroll-step">
           <div class="step-h__row">
             <span class="step-h__line step-h__line--left"></span>
             <span class="step-h__circle">4</span>
@@ -73,7 +73,10 @@
           <li data-group="account">MyChart account access is on.</li>
           <li data-group="enroll">MyChart remote enrollment is on.</li>
         </ul>
-        <a class="btn btn-primary btn-primary--wide" href="#">Choose what to set up next</a>
+        <div class="wizard-actions wizard-actions--full wizard-actions--centered">
+          <a class="btn btn-tertiary" href="remote-enrollment-verify.html">Back</a>
+          <a class="btn btn-primary btn-primary--wide" href="#">Choose what to set up next</a>
+        </div>
       </div>
     </div>
     </div>
@@ -81,5 +84,6 @@
 
   <script src="../js/tooltip.js"></script>
   <script src="../js/wizard-state.js"></script>
+  <script src="../js/mychart-complete.js"></script>
 </body>
 </html>

@@ -24,6 +24,8 @@ window.wizardState = (() => {
     tenantId: TENANT_ID,
     clientId: '7f3e9c2a-4b1d-4e8f-9a6c-2d5b8e1f4a3c',
     issuerUri: `https://${TENANT_ID}.sys.imprivata.com/pa-patient-web`,
+    // SMART on FHIR app launch MyChart opens for remote enrollment.
+    launchUrl: `https://${TENANT_ID}.sys.imprivata.com/pa-patient-web/api/v1/fhir/launch?Impr-Tenant-Id=${TENANT_ID}`,
     issuerOid: 'urn:oid:2.16.840.1.113883.3.8787.2.1314955633028543034.3',
     epicAppId: '9e897101-a4a4-4a64-90e1-37fb479ce1d7', // non-production
   };
