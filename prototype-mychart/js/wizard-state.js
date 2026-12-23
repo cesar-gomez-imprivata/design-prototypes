@@ -6,6 +6,10 @@ window.wizardState = (() => {
   const DEFAULTS = {
     mychartUrl: '', // empty until the customer enters it, per the onboarding field convention
     remoteEnrollment: true,
+    // A required check the customer skipped because a server couldn't be reached. The
+    // step shows as not verified (orange) until its check passes.
+    buildUnverified: false,
+    linkUnverified: false,
   };
 
   // Saved by account setup before this flow starts (Connect to Epic and the patient
@@ -117,6 +121,13 @@ window.wizardState = (() => {
     document.querySelectorAll('[data-group]').forEach((el) => {
       el.hidden = !chosen[el.dataset.group];
     });
+    // A skipped check shows on its step once the customer has moved past it; the step
+    // they're on keeps its current-step look.
+    const unverified = { build: get('buildUnverified'), link: get('linkUnverified') };
+    document.querySelectorAll('.step-h[data-check]').forEach((el) => {
+      el.classList.toggle('is-warning', Boolean(unverified[el.dataset.check]) && !el.classList.contains('is-active'));
+    });
+
     const visible = Array.from(document.querySelectorAll('.wizard-stepper__dots .step-h')).filter((el) => !el.hidden);
     visible.forEach((el, i) => {
       el.querySelector('.step-h__circle').textContent = String(i + 1);

@@ -69,8 +69,11 @@ window.wizardCheck = (() => {
 
   const ICONS = { success: 'icon-banner-success.svg', error: 'icon-banner-error.svg', info: 'icon-banner-info.svg' };
 
-  const showBanner = (kind, title, body) => {
+  // Options: `wide` uses the wider banner; `closable: false` hides the dismiss button.
+  const showBanner = (kind, title, body, { wide = false, closable = true } = {}) => {
     banner.className = `paui-banner-alert paui-banner-alert--${kind}`;
+    banner.classList.toggle('paui-banner-alert--wide', wide);
+    banner.classList.toggle('paui-banner-alert--no-close', !closable);
     banner.querySelector('.paui-banner-alert__icon').src = `../assets/${ICONS[kind]}`;
     banner.querySelector('.paui-banner-alert__title').textContent = title;
     banner.querySelector('.paui-banner-alert__body').innerHTML = body;

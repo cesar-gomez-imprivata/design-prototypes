@@ -15,7 +15,7 @@
       <span class="app-header__product">Patient Access</span>
     </a>
     <nav class="wizard-stepper__steps" aria-label="Remote Patient Workflows progress">
-      <p class="wizard-stepper__breadcrumb">REMOTE PATIENT WORKFLOWS</p>
+      <p class="wizard-stepper__breadcrumb">REMOTE WORKFLOWS</p>
       <div class="wizard-stepper__dots">
         <div class="step-h is-success">
           <div class="step-h__row">
@@ -25,7 +25,7 @@
           </div>
           <span class="step-h__label">Connect MyChart</span>
         </div>
-        <div class="step-h is-success">
+        <div class="step-h is-success" data-check="build">
           <div class="step-h__row">
             <span class="step-h__line step-h__line--left"></span>
             <span class="step-h__circle">2</span>
@@ -33,7 +33,7 @@
           </div>
           <span class="step-h__label">Build in Epic</span>
         </div>
-        <div class="step-h is-success">
+        <div class="step-h is-success" data-check="link">
           <div class="step-h__row">
             <span class="step-h__line step-h__line--left"></span>
             <span class="step-h__circle">3</span>
@@ -61,14 +61,18 @@
   </header>
 
   <main class="wizard-shell">
-    <div class="wizard-stack">
-    <div class="wizard-card">
+    <div class="wizard-stack wizard-stack--wide">
+    <div class="wizard-card wizard-card--wide">
       <div class="wizard-card__header">
-        <img class="wizard-card__header-icon" src="../assets/icon-success-circle-white.svg" alt="" aria-hidden="true" />
-        <h1>You're set up</h1>
-        <p>Patients can now get into MyChart by verifying with Imprivata.</p>
+        <img class="wizard-card__header-icon" id="done-icon" src="../assets/icon-success-circle-white.svg" alt="" aria-hidden="true" />
+        <h1 id="done-title">You're set up</h1>
+        <p id="done-subtitle">Patients can now get into MyChart by verifying with Imprivata.</p>
       </div>
       <div class="wizard-card__body">
+        <div class="check-warnings" id="done-warnings" hidden>
+          <p class="check-warning" id="build-warning" hidden><img class="check-warning__icon" src="../assets/icon-banner-warning.svg" alt="" aria-hidden="true" /><span><strong class="check-warning__title">Build in Epic isn't verified</strong>We couldn't check your signing keys. Go back to Turn on Imprivata in MyChart to check again.</span></p>
+          <p class="check-warning" id="link-warning" hidden><img class="check-warning__icon" src="../assets/icon-banner-warning.svg" alt="" aria-hidden="true" /><span><strong class="check-warning__title">Add to MyChart isn't verified</strong>We couldn't test your link. Go back to Add the Imprivata link to MyChart to test again.</span></p>
+        </div>
         <ul class="plain-list plain-list--center" id="done-list">
           <li data-group="account">MyChart account access is on.</li>
           <li data-group="enroll">MyChart remote enrollment is on.</li>

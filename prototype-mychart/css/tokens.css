@@ -158,3 +158,122 @@
   --focus-ring-offset: 3px;
   --transition-standard: 150ms ease;
 }
+
+/* Prototype-local tokens (not in the component library). */
+:root {
+  --size-dialog-md: 645px;
+  /* Prototype tools sit below modals, so a running check covers them. */
+  --z-prototype-tools: 90;
+
+  /* Page and app header */
+  --size-page-min-width: 1004px;
+  --size-header-height: 100px;
+  --space-header-logo-gap: 7px;
+  --size-header-logo-height: 26px;
+  --size-header-mark-width: 20px;
+  --size-header-word-width: 105px;
+  --space-header-word-offset: 6px;
+  --font-size-header-product: 26px;
+  --font-line-height-header-product: 26px;
+  --space-header-product-offset: 3px;
+  --size-header-logo-height-compact: 20px;
+  --size-header-mark-width-compact: 16px;
+  --size-header-word-width-compact: 76px;
+  --space-header-word-offset-compact: 3px;
+  --space-header-product-offset-compact: 1px;
+  --size-screenshot-max: 1440px;
+
+  /* Typography extras */
+  --letter-spacing-section-title: 0.04em;
+  --font-size-13: 13px;
+  --font-line-height-18: 18px;
+
+  /* Wizard layout */
+  --size-step: 140px;
+  --size-wizard-card: 840px;
+  --size-wizard-card-wide: 900px;
+  --size-form: 500px;
+  --size-wizard-banner: 600px;
+  --size-wizard-banner-wide: 800px;
+  --space-wizard-banner-offset: -27px;
+
+  /* Lists, tables, rows */
+  --size-scrollbar: 8px;
+  --size-scrollbar-thumb-min: 40px;
+  --size-row-min-height: 36px;
+  --size-control-sm: 36px;
+  --size-settings-label: 250px;
+  --size-settings-label-medium: 300px;
+  --size-settings-label-wide: 320px;
+  --size-claim-col: 200px;
+  --size-data-table-max-height: 300px;
+  --size-data-table-max-height-compact: 250px;
+  --size-location-list-max-height: 400px;
+  --size-location-details: 400px;
+  --size-scenario-help-max-height: 500px;
+  --size-ehr-card-width: 272px;
+  --size-ehr-card-height: 164px;
+
+  /* Chips, tags, tooltip */
+  /* Tags draw their border inside the box (Figma stroke: inside), so the
+     padding gives up the stroke width to keep the 28px tag height. */
+  --space-tag-block: calc(var(--spacing-1) - var(--stroke-2));
+  --space-tag-inline: calc(var(--spacing-2) - var(--stroke-2));
+  --size-chip-height: 28px;
+  --space-chip-inline: 6px;
+  --size-tooltip-arrow: 5px;
+
+  /* Form controls */
+  --size-field-reserved: 104px;
+  --size-input-height: 56px;
+  --space-select-caret-gutter: 44px;
+  --size-caret-height: 7.5px;
+  --radius-select-glyph-focus: 4.5px;
+  --space-select-glyph-pad: 3px;
+  --space-select-glyph-offset: -6px;
+  --size-select-panel-max-height: 400px;
+  --size-select-video-width: 145px;
+  --size-video-icon-width: 30px;
+  --size-video-icon-height: 34.64px;
+  --size-time-segment: 1.4em;
+  --space-time-segment-pad: 2px;
+  --size-time-picker: 142px;
+  --size-time-picker-col: 51px;
+  --size-time-picker-height: 240px;
+
+  /* Loaders, overlays, result states */
+  --color-overlay-scrim: rgba(0, 0, 0, 0.5);
+  --color-overlay-scrim-light: rgba(0, 0, 0, 0.2);
+  --size-loader-card: 469px;
+  --size-loader-card-detailed: 460px;
+  --size-loader-card-min: 353px;
+  --size-hex-spinner: 240px;
+  --size-hex-spinner-page: 200px;
+  --size-hex-spinner-card-width: 213px;
+  --size-hex-spinner-card-height: 200px;
+  --size-result-icon: 80px;
+  --size-result-check: 144px;
+  --size-result-check-icon: 80px;
+
+  /* Accessibility helpers */
+  --size-visually-hidden: 1px;
+
+  /* Previously inline var() fallbacks, now named */
+  --font-weight-medium: 500;
+  --color-secondary-40: #ABB2BC;
+  --font-family-mono: ui-monospace, monospace;
+
+  /* Motion and viewport */
+  --size-viewport-height: 100vh;
+  --easing-emphasized: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-120: 120ms;
+  --duration-200: 200ms;
+  --duration-220: 220ms;
+  --duration-250: 250ms;
+  --duration-280: 280ms;
+  --duration-300: 300ms;
+  --duration-400: 400ms;
+  --duration-500: 500ms;
+  --duration-600: 600ms;
+  --duration-900: 900ms;
+}
