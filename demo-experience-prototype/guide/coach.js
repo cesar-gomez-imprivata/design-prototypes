@@ -29,9 +29,8 @@
    no registrar and no fictional patient — one person types their own name,
    enrolls their own face, and checks themself in, on a record that is purged
    when the session ends. #field-name and #field-last-name (pages/add-patient.html)
-   are ordinary text inputs that ship with "Isabella"/"Johnson" as their value,
-   not read-only placeholders, so step 3's hint can tell the reader to type over
-   them directly — no app JS edit needed, and the removal guarantee is untouched.
+   start empty, so step 3's hint asks the reader to type their own first and
+   last name; any name works except the reserved demo personas.
    Linda Moreno, the separate already-enrolled walk-in identified in steps 10-12,
    is deliberately left alone: she is a genuinely different record, not the
    person going through the demo, so naming her is accurate rather than a
@@ -46,6 +45,8 @@
   var PROGRESS_KEY = 'guided:progress';   // highest step.order reached this session
   var PROOF_DISMISSED_KEY = 'guided:proofDismissed';   // see proofDismissed()/dismiss()
   var INTRO_SEEN_KEY = 'guided:introSeen';             // set once Start or Close is clicked
+  var STEP2_TALK_TRACK_KEY = 'guided:step2TalkTrack';  // Talk track auto-opened at step 2
+  var TT_ACTIVE_KEY = 'guided:ttActive';  // Talk track entry last shown as active
 
   /* ------------------------------------------------------------ mode ------ */
 
@@ -129,9 +130,9 @@
      that is set showIntroCard() returns before this is ever set again. */
   var introPending = false;
 
-  /* Steps 7 -> 8 is the one transition with no observable DOM difference (the
-     name fields arrive prefilled, so there is no input event to watch). This is
-     never persisted; it resets on every page load, by design. */
+  /* Step 3 -> 4 on add-patient.html: bumped by "Got it" or by leaving a step 3
+     field once name and date of birth are complete. Never persisted; it resets on every page
+     load, by design. */
   var subStep = 0;
 
   /* workflows/identify.html never loads js/patient-tab.js, so ctx() below has no
@@ -158,9 +159,9 @@
      mirroredEnrolledCreated. */
   var mirroredVerifyPatientEnrolled = false;
 
-  /* Same relay, for isGuidedPatientName() rather than enrollment: enroll.html
+  /* Same relay, for isGuidedPatientId() rather than enrollment: enroll.html
      and verify.html both carry ?patient=<id> in their own URL (see
-     notifyWorkflowFrame()), but neither can look that id's NAME up itself -
+     notifyWorkflowFrame()), but neither can look that id's record up itself -
      no window.PatientTab here - to test it. The launching host page does that
      lookup and mirrors the boolean result in. Defaults to false for the same
      safe-side reason as the two above: a legitimate session briefly shows no
@@ -269,32 +270,20 @@
   }
 
   /* Steps 5-9 narrate the create-patient persona through the enroll/verify
-     arc. This is pinned to the ONE persona the demo script uses for that
-     arc - Isabella Johnson - not any name the customer happens to type.
-     Typing a different name on add-patient.html still creates the record
-     (the app itself doesn't care), it just doesn't count toward the Talk
-     Track: no checkmark, no bubble advance, no watermark progress.
+     arc: the first patient created with an eligible name (any first + last
+     name works, Isabella Johnson included, except the
+     reserved Linda Moreno / Emma (Sophia) Johnson personas). add-patient.js
+     flags that record `guidedPersona` at creation; js/patient-tab.js owns the
+     rule (isEligibleGuidedName / isGuidedPersona) and this file asks it
+     through window.PatientTab, so the check lives in one place. Records saved
+     before the flag existed still count when named Isabella Johnson.
 
      Linda Moreno is never eligible either way: she is baked into the markup
      already enrolled and is reserved for the identify closer (steps 10-12),
-     so her tab is never the patient the enroll phase is walking through.
-
-     Matched by NAME, not id: a created patient's id is generated fresh each
-     session, so the name is the only stable signal, and the comparison has to
-     survive whatever case and whitespace the customer actually typed. */
-  var GUIDED_PATIENT_NAME = 'isabella johnson';
-
-  function normalizePatientName(name) {
-    return (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
-  }
-
-  /* Only the pinned persona's name counts. getPatientDisplayName() returns ''
-     both for a nameless record and for an id that resolves to no patient at
-     all, and neither is something a bubble should follow - but importantly,
-     a customer-chosen name that ISN'T Isabella Johnson is rejected the same
-     way a blank name is. */
-  function isGuidedPatientName(name) {
-    return normalizePatientName(name) === GUIDED_PATIENT_NAME;
+     so her tab is never the patient the enroll phase is walking through. */
+  function isGuidedPatientId(pt, id) {
+    if (!pt || !id || typeof pt.isGuidedPersona !== 'function') return false;
+    try { return pt.isGuidedPersona(id); } catch (e) { return false; }
   }
 
   /* Steps 3/4 happen before a record exists at all, so there's no saved
@@ -303,11 +292,58 @@
      types a different name can still click Create (the app doesn't care),
      it just never satisfies these two steps' when(), so no checkmark and no
      watermark advance for either. */
+  /* Step 3's three mandatory inputs, in form order. */
+  var STEP3_FIELDS = ['#field-name', '#field-last-name', '#field-dob'];
+
+  /* Leaving any step 3 field once all three are complete (eligible name,
+     valid date of birth, Create enabled) does what step 3's "Got it" does:
+     moves the bubble on to step 4. Runs on focusout; add-patient.js already
+     updates the Create button on every input, so its state is current. */
+  function advanceStep3OnFieldBlur(e) {
+    if (!e.target || !e.target.id || subStep !== 0) return;
+    if (STEP3_FIELDS.indexOf('#' + e.target.id) === -1) return;
+    var c = ctx();
+    var step = resolve(c);
+    if (!step || step.order !== 3 || !step.counts(c)) return;
+    subStep += 1;
+    schedule();
+  }
+
+  /* Name eligible for the guided flow and Create enabled (add-patient.js only
+     enables it for a valid, 13+ date of birth and a non-duplicate name). */
+  function isStep3Complete(c) {
+    var btn = c.q('#create-btn');
+    return !!btn && !btn.disabled && isGuidedNameFieldsFilled(c);
+  }
+
+  /* Step 4 -> back to step 3: on add-patient.html, before any guided patient
+     exists, erasing or invalidating a mandatory field (Create disabled again)
+     drops the flow back to step 3 - bubble, subStep and the Talk Track
+     watermark. Moving forward again takes step 3's own rules ("Got it" or
+     leaving a field once everything is filled and valid). */
+  function returnToStep3IfIncomplete(c) {
+    if (SCREEN !== 'pages/add-patient.html' || c.patientCount > 0) return;
+    if (subStep === 0 && highestOrderReached() !== 4) return;
+    if (highestOrderReached() > 4 || isStep3Complete(c)) return;
+    subStep = 0;
+    resetOrderTo(3);
+  }
+
+  function wasDuplicateCleared(c) {
+    return !!c.q('#field-name[data-duplicate-cleared]');
+  }
+
+  function isDuplicateNameShown(c) {
+    var msg = c.q('#field-name-wrap.field-error .field-error-message');
+    return !!msg && /already exists/i.test(msg.textContent);
+  }
+
   function isGuidedNameFieldsFilled(c) {
     var first = c.q('#field-name');
     var last = c.q('#field-last-name');
-    var typed = (first ? first.value : '') + ' ' + (last ? last.value : '');
-    return isGuidedPatientName(typed);
+    if (!first || !last || !first.value.trim() || !last.value.trim()) return false;
+    if (!c.pt || typeof c.pt.isEligibleGuidedName !== 'function') return false;
+    return c.pt.isEligibleGuidedName(first.value + ' ' + last.value);
   }
 
   /* Steps 5-9 narrate ONE created patient through the enroll/verify/schedule
@@ -381,12 +417,12 @@
     if (PT && typeof PT.getAllPatients === 'function') {
       try {
         var allPatients = PT.getAllPatients() || {};
-        // Only the pinned Isabella Johnson persona counts - see
-        // isGuidedPatientName.
+        // Only the pinned guided persona counts - see
+        // isGuidedPatientId.
         // Linda never appears here regardless: she is baked into the markup
         // and is never written to cosmosemr:patients.
         ids = Object.keys(allPatients).filter(function (id) {
-          return isGuidedPatientName(allPatients[id] && allPatients[id].name);
+          return isGuidedPatientId(PT, id);
         });
       } catch (e) { ids = []; }
     }
@@ -401,10 +437,8 @@
 
     var activeId = (PT && PT.getCurrentPatientId) ? PT.getCurrentPatientId() : null;
     var isGuided;
-    if (PT && activeId && typeof PT.getPatientDisplayName === 'function') {
-      var activeName = '';
-      try { activeName = PT.getPatientDisplayName(activeId); } catch (e) {}
-      isGuided = isGuidedPatientName(activeName);
+    if (PT && activeId) {
+      isGuided = isGuidedPatientId(PT, activeId);
     } else if (!PT) {
       isGuided = mirroredWorkflowPatientIsGuided; // this document has no PatientTab of its own
     } else {
@@ -416,7 +450,7 @@
       pt: PT || null,
       activePatientId: activeId,
       lindaId: (PT && PT.LINDA_ID) ? PT.LINDA_ID : 'linda-moreno',
-      // Both count only the pinned Isabella Johnson persona - see the
+      // Both count only the pinned guided persona - see the
       // ids filter above.
       patientCount: ids.length,
       // How far through the enroll phase we are. This is what tells the two
@@ -427,7 +461,7 @@
       // mirroredVerifyPatientEnrolled above and notifyWorkflowFrame() below.
       verifyPatientEnrolled: mirroredVerifyPatientEnrolled,
       // Whether the patient in play is one steps 5-8 narrate - see
-      // isGuidedPatientName. True for the active patient on a host page, or
+      // isGuidedPatientId. True for the active patient on a host page, or
       // mirrored in for whichever patient an enroll/verify iframe targets.
       isGuidedPatient: isGuided,
       mode: param('mode')
@@ -446,12 +480,14 @@
      no click, so step 6 must keep matching through it or the host marks the
      frame stuck and enables "Continue guided flow". */
   var ENROLL_BUSY = ['submit', 'final'];
-  /* 'verified' is deliberately absent: unlike the other three it is not a
-     transient the hint should sit out, it is the settled end state where
-     #done-btn is waiting to be clicked, and step 8 stays on screen through
-     it. The remaining three are genuine in-flight states with no primary
-     button to point at. */
-  var VERIFY_BUSY = ['capturing', 'processing', 'submit'];
+  /* 'capturing'/'processing' are deliberately absent, same as ENROLL_BUSY:
+     verify auto-captures right after its 1s launch screen, so step 8 must keep
+     matching through it or the host marks the frame stuck (STUCK_GRACE_MS)
+     and enables "Continue guided flow" until verification finishes. The
+     bubble stays hidden meanwhile because #done-btn is display:none until
+     'verified'. 'verified' is absent too: it is the settled state where
+     #done-btn waits to be clicked. */
+  var VERIFY_BUSY = ['submit'];
 
   function identContent() { return q('.identify-content'); }
   function panel() { return q('#capture-panel'); }
@@ -578,7 +614,9 @@
       title: 'Step 12 &middot; Open the chart',
       order: 12,
       target: '.identify-open-patient',
-      place: 'below',
+      // Right, not below: there is no room below inside the identify window,
+      // so 'below' flipped above and covered the match photos.
+      place: 'right',
       ring: true,
       when: function (c) { return c.enrolledCreated > 0 && hasClass(identContent(), 'final'); },
       body: 'Click <strong>Open patient.</strong><br>' +
@@ -603,8 +641,8 @@
       // Tied to a SPECIFIC patient's chart, unlike most steps - see
       // notifyResumePoint() and patientScoped's other use below.
       patientScoped: true,
-      // Only follows the pinned Isabella Johnson persona's tab - see
-      // isGuidedPatientName.
+      // Only follows the pinned guided persona's tab - see
+      // isGuidedPatientId.
       when: function (c) {
         var enroll = c.q('#enroll-biometric-btn');
         return c.activePatientId !== c.lindaId && c.isGuidedPatient && enroll && !enroll.disabled &&
@@ -664,17 +702,28 @@
     {
       screen: 'pages/add-patient.html',
       eyebrow: 'Phase one: Enroll',
-      title: 'Step 3 &middot; Enter a name',
+      title: 'Step 3 &middot; Enter name and date of birth',
       order: 3,
-      target: '#field-name',
+      // Points at Date of birth from below, so the bubble sits under the
+      // three mandatory inputs instead of over the date of birth row.
+      target: '#field-dob',
       place: 'below',
-      ring: false,
+      ring: true,
+      // One ring spanning the three mandatory inputs, matching the instruction.
+      ringAround: STEP3_FIELDS,
       next: 'Got it',
+      // "Got it" only once it can lead somewhere: names and a valid date of
+      // birth entered and Create enabled - the same test as counts().
+      showNext: function (c) { return isStep3Complete(c); },
       when: function (c) {
         var btn = c.q('#create-btn');
-        return subStep === 0 && btn && !btn.disabled && isGuidedNameFieldsFilled(c);
+        // Stays up while the user edits the name, so the hint doesn't vanish
+        // mid-typing; counts() below still decides whether the step is reached.
+        // Gives way to the "already exists" aside for a duplicate name.
+        return subStep === 0 && !!btn && !isDuplicateNameShown(c);
       },
-      body: 'Type the first and last name into the name fields.'
+      counts: function (c) { return isStep3Complete(c); },
+      body: 'Type the first name, last name, and date of birth.'
     },
     {
       screen: 'pages/add-patient.html',
@@ -702,33 +751,42 @@
             'is captured.'
     },
     {
-      // Fallback: revisiting this page when the prefilled name already belongs
-      // to an existing patient. add-patient.js blanks both name fields and
-      // disables Create, so neither step above matches and the customer would
-      // otherwise be stranded. Gated on the button alone, so it is indifferent
-      // to which name caused the collision.
+      // Aside for a name that already belongs to an existing patient: typed,
+      // or restored into the fields by the browser on back/forward (which
+      // add-patient.js blanks on load). Indifferent to which name collided.
       screen: 'pages/add-patient.html',
       // No step line on purpose: this is a courtesy aside, not a numbered
       // step (see notifyResumePoint()'s "ordered steps only" note), so it
       // carries the phase label alone and render() stands the divider down.
       eyebrow: 'Phase one: Enroll',
-      target: '#field-name',
-      place: 'right',
+      // Still step 3 for the Talk track while it shows, so the sidebar
+      // doesn't drop back to step 2 for a duplicate name. Display only.
+      talkTrackOrder: 3,
+      // Same spot as step 3: under Date of birth, so the bubble leaves both
+      // name inputs free to edit. The ring marks just the names to change.
+      target: '#field-dob',
+      place: 'below',
       ring: true,
+      ringAround: ['#field-name', '#field-last-name'],
+      // Two real duplicate signals only - an empty or partial name also
+      // disables Create, so the button state alone would claim a patient
+      // exists when none does:
+      //  - add-patient.js cleared a prefilled name that already exists
+      //    (data-duplicate-cleared, dropped once the user types), or
+      //  - the page is showing its own "already exists" name error.
+      // Having no `order`, resolve()'s regression gate never excludes this
+      // step, so it is gated explicitly to the guided flow (before the
+      // step 13 closer).
       when: function (c) {
-        var btn = c.q('#create-btn');
-        // Having no `order` means resolve()'s regression gate (which keys
-        // off step.order) never excludes this step - unlike steps 3/4 on
-        // the same screen, it would otherwise keep matching forever,
-        // including long after the whole guided flow (through step 13) is
-        // done, any time Create happens to be disabled for an unrelated
-        // reason (e.g. typing a name that collides with an existing
-        // patient). Gate it explicitly on still being within the
-        // enroll-naming phase, same boundary step 4 already uses.
-        return btn && btn.disabled && highestOrderReached() < 5;
+        return (wasDuplicateCleared(c) || isDuplicateNameShown(c)) && highestOrderReached() < 13;
       },
-      body: 'This patient already exists, so the form cleared itself. Enter a different name ' +
+      body: function (c) {
+        return wasDuplicateCleared(c)
+          ? 'This patient already exists, so the form cleared itself. Enter a different name ' +
             'to create another record, or use the patient tabs above to go back.'
+          : 'This patient already exists. Enter a different name to create another record, ' +
+            'or use the patient tabs above to go back.';
+      }
     },
 
     /* -- 6 ---------------------- workflows/enroll.html + enroll-v2.html ---- */
@@ -749,8 +807,8 @@
       // Tied to a SPECIFIC patient (read from this iframe's own ?patient=,
       // same as verify - see notifyResumePoint()), not just this screen.
       patientScoped: true,
-      // Only follows the pinned Isabella Johnson persona - see
-      // isGuidedPatientName and mirroredWorkflowPatientIsGuided.
+      // Only follows the pinned guided persona - see
+      // isGuidedPatientId and mirroredWorkflowPatientIsGuided.
       when: function (c) {
         if (c.mode === 'update-photo') return false;
         if (!c.isGuidedPatient) return false;
@@ -939,6 +997,11 @@
 
     nextEl.addEventListener('click', function () {
       subStep += 1;
+      // Moving on to step 4 (Create): drop focus from the step 3 field the
+      // user was typing in, usually Date of birth. subStep is already bumped,
+      // so the resulting focusout does not re-trigger the step 3 advance.
+      var active = document.activeElement;
+      if (active && active.id && STEP3_FIELDS.indexOf('#' + active.id) !== -1) active.blur();
       schedule();
     });
   }
@@ -1245,7 +1308,9 @@
   // has manually scrolled the panel themselves.
   var lastScrolledTalkTrackStep = null;
 
-  function updateTalkTrack() {
+  // onScreenOrder: the order of the step whose bubble is showing, or 0. The
+  // active entry is the further of that and the progress watermark.
+  function updateTalkTrack(onScreenOrder) {
     var panel = document.getElementById('sidebar-panel-talk-track');
     if (!panel) return;
     var steps = panel.querySelectorAll('.talk-track-step');
@@ -1253,7 +1318,7 @@
 
     ensureTalkTrackAugmented(panel);
 
-    var active = highestOrderReached();
+    var active = Math.max(highestOrderReached(), onScreenOrder || 0);
     var activeEl = null;
 
     for (var i = 0; i < steps.length; i++) {
@@ -1274,13 +1339,41 @@
 
     // Keeps the container's own size untouched - centerInPanel() only ever
     // writes panel.scrollTop, never anything on the page around it.
-    // animate=false on the very first scroll (page load placement);
-    // animate=true on genuine same-page step advances.
+    // Every change of active step, forward or back, scrolls smoothly to the
+    // new entry. Most steps arrive with a page navigation, so on the first
+    // scroll of a page the panel is first placed (instantly) on the step
+    // that was active on the previous page, then scrolls from there - the
+    // same movement a same-page change gets. With no change since the last
+    // page (a tab switch, Talk track reopened) it simply lands in place.
     if (activeEl && activeEl !== lastScrolledTalkTrackStep) {
       var isFirstScroll = lastScrolledTalkTrackStep === null;
       lastScrolledTalkTrackStep = activeEl;
-      centerInPanel(panel, activeEl, !isFirstScroll);
+      var smooth = !prefersReducedMotion();
+      if (isFirstScroll) {
+        var prev = lastTalkTrackActive();
+        var prevEl = prev && prev !== active ? steps[prev - 1] : null;
+        if (prevEl && smooth) {
+          centerInPanel(panel, prevEl, false);
+          centerInPanel(panel, activeEl, true);
+        } else {
+          centerInPanel(panel, activeEl, false);
+        }
+      } else {
+        centerInPanel(panel, activeEl, smooth);
+      }
     }
+    if (active !== lastTalkTrackActive()) {
+      try { sessionStorage.setItem(TT_ACTIVE_KEY, String(active)); } catch (e) {}
+    }
+  }
+
+  // The Talk track entry last shown as active, carried across page loads so
+  // the next page can scroll on from it (see updateTalkTrack()).
+  function lastTalkTrackActive() {
+    var raw = null;
+    try { raw = sessionStorage.getItem(TT_ACTIVE_KEY); } catch (e) {}
+    var n = raw ? parseInt(raw, 10) : 0;
+    return isFinite(n) ? n : 0;
   }
 
   /* sessionStorage is shared with a same-origin iframe when the app is
@@ -1350,11 +1443,7 @@
       var m = /[?&]patient=([^&]+)/.exec(src);
       var pid = m ? decodeURIComponent(m[1]) : c.lindaId;
 
-      var name = '';
-      if (c.pt && typeof c.pt.getPatientDisplayName === 'function') {
-        try { name = c.pt.getPatientDisplayName(pid); } catch (e) {}
-      }
-      msg.workflowPatientIsGuided = isGuidedPatientName(name);
+      msg.workflowPatientIsGuided = isGuidedPatientId(c.pt, pid);
 
       if (isVerify) {
         msg.verifyPatientEnrolled = false;
@@ -1404,11 +1493,48 @@
      iframe is min(983px,95vw) x min(780px,95vh), so its internal pixel geometry
      changes with the browser window - fixed offsets would be wrong on any
      screen but the author's. Also follows .chart-wrapper's real scrolling. */
+  // The area the bubble can actually be seen in, in viewport coordinates.
+  // Inside a workflow iframe the container (.app-window) can be taller or
+  // wider than the iframe's own viewport once the browser window shrinks,
+  // so the part of the container past the viewport edge is not usable.
+  function visibleBounds() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (!CONTAINED) return { left: 0, top: 0, width: vw, height: vh };
+    var c = container.getBoundingClientRect();
+    var left = Math.max(c.left, 0), top = Math.max(c.top, 0);
+    return { left: left, top: top,
+             width: Math.max(0, Math.min(c.right, vw) - left),
+             height: Math.max(0, Math.min(c.bottom, vh) - top) };
+  }
+
+  // Scroll the nearest scrolling ancestor (or the page) just enough to bring
+  // an off-screen target back into view. Only called when a step first shows
+  // and after a window resize - never from scroll events, so it can't fight
+  // a user who scrolls away on purpose. Writes scrollTop directly rather than
+  // scrollIntoView(), which would also scroll every ancestor document.
+  function revealTarget(target) {
+    var h = visibleBounds();
+    var t = target.getBoundingClientRect();
+    var room = GAP + 12 + PAD; // clearance for the ring and the arrow
+    var delta = 0;
+    if (t.bottom > h.top + h.height - room) delta = t.bottom - (h.top + h.height - room);
+    else if (t.top < h.top + room) delta = t.top - (h.top + room);
+    if (!delta) return;
+    var el = target.parentElement;
+    while (el && el !== document.body && el !== document.documentElement) {
+      var oy = getComputedStyle(el).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight) break;
+      el = el.parentElement;
+    }
+    if (!el || el === document.body || el === document.documentElement) {
+      el = document.scrollingElement || document.documentElement;
+    }
+    el.scrollTop += delta;
+  }
+
   function place(step, target) {
     var t = target.getBoundingClientRect();
-    var h = CONTAINED
-      ? container.getBoundingClientRect()
-      : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+    var h = visibleBounds();
     var b = bubble.getBoundingClientRect(); // measured AFTER text is set
 
     // Resolved live, like target/place: a step that follows a moving primary
@@ -1430,34 +1556,65 @@
       return [t.top - gap - b.height, t.left]; // above
     }
 
-    function fits(p) {
-      return p[1] >= h.left + PAD && p[1] + b.width <= h.left + h.width - PAD &&
-             p[0] >= h.top + PAD && p[0] + b.height <= h.top + h.height - PAD;
+    // How far a side overflows the visible bounds. Only the axis pointing
+    // away from the target counts in full: the other axis is clamped below
+    // and the arrow re-centres on the target, so it only has to be long
+    // enough to hold the bubble at all.
+    function overflow(side) {
+      var p = at(side);
+      var lo = h.left + PAD, hi = h.left + h.width - PAD;
+      var top = h.top + PAD, bottom = h.top + h.height - PAD;
+      var across = (side === 'right' || side === 'left')
+        ? Math.max(0, b.height - (bottom - top))
+        : Math.max(0, b.width - (hi - lo));
+      var along = (side === 'right' || side === 'left')
+        ? Math.max(0, lo - p[1]) + Math.max(0, p[1] + b.width - hi)
+        : Math.max(0, top - p[0]) + Math.max(0, p[0] + b.height - bottom);
+      return along + across;
     }
 
     var OPPOSITE = { right: 'left', left: 'right', below: 'above', above: 'below' };
+    var CROSS = { right: ['below', 'above'], left: ['below', 'above'],
+                  below: ['right', 'left'], above: ['right', 'left'] };
     // A step whose target moves between sub-states can want a different side
     // for each - see step 6's Capture/Submit pair. Resolved live, like when().
     var side = (typeof step.place === 'function' ? step.place() : step.place) || 'right';
-    var p = at(side);
-    if (!fits(p)) {
-      var alt = OPPOSITE[side];
-      if (fits(at(alt))) { side = alt; p = at(alt); }
+    // Preferred side, then its opposite, then the two perpendicular sides.
+    // When the window is too small for any of them, the side that overflows
+    // least wins, so the bubble stays beside its target instead of being
+    // clamped on top of it. The designed side keeps its place while it only
+    // eats into the edge margin (clamping then shifts it by a few pixels).
+    var order = [side, OPPOSITE[side]].concat(CROSS[side]);
+    var best = side, bestOver = Infinity;
+    for (var i = 0; i < order.length; i++) {
+      var over = overflow(order[i]);
+      if (over === 0 || (i === 0 && over <= PAD)) { best = order[i]; break; }
+      if (over < bestOver) { best = order[i]; bestOver = over; }
     }
+    side = best;
+    var p = at(side);
 
     // Design override: pin the box's horizontal position instead of the
     // usual target-relative left, while the arrow-centring below still
     // points at the target's true centre. Used where the design tucks the
-    // bubble toward a screen edge rather than hugging the anchor.
+    // bubble toward a screen edge rather than hugging the anchor. Only for a
+    // bubble above or below its target: pinned beside it, the pin would drop
+    // the bubble on top of the target.
     var resolvedForceLeft = typeof step.forceLeft === 'function' ? step.forceLeft() : step.forceLeft;
-    if (typeof resolvedForceLeft === 'number') p[1] = resolvedForceLeft;
+    if (typeof resolvedForceLeft === 'number' && (side === 'below' || side === 'above')) {
+      p[1] = resolvedForceLeft;
+    }
 
     var top = clamp(p[0], h.top + PAD, Math.max(h.top + PAD, h.top + h.height - b.height - PAD));
     var left = clamp(p[1], h.left + PAD, Math.max(h.left + PAD, h.left + h.width - b.width - PAD));
 
-    var originTop = CONTAINED ? h.top : 0;
-    var originLeft = CONTAINED ? h.left : 0;
-    if (CONTAINED) { top -= h.top; left -= h.left; }
+    // The bubble and ring are positioned inside the container, so convert
+    // from viewport coordinates using the container's own box (h may be
+    // smaller than it - see visibleBounds()).
+    var cRect = CONTAINED ? container.getBoundingClientRect() : null;
+    var originTop = CONTAINED ? cRect.top : 0;
+    var originLeft = CONTAINED ? cRect.left : 0;
+    if (CONTAINED) { top -= originTop; left -= originLeft; }
 
     bubble.style.top = Math.round(top) + 'px';
     bubble.style.left = Math.round(left) + 'px';
@@ -1472,14 +1629,26 @@
       Math.round(clamp(centre, 14, Math.max(14, span - 14))) + 'px');
 
     if (wantRing) {
-      var rt = t.top - 4 - originTop;
-      var rl = t.left - 4 - originLeft;
-      ring.style.top = Math.round(rt) + 'px';
-      ring.style.left = Math.round(rl) + 'px';
-      ring.style.width = Math.round(t.width + 8) + 'px';
-      ring.style.height = Math.round(t.height + 8) + 'px';
+      // ringAround: optional selector list; the ring spans the union of
+      // those elements instead of the bubble's target.
+      var ringEls = [target];
+      if (step.ringAround) {
+        ringEls = step.ringAround.map(function (sel) { return document.querySelector(sel); })
+                                 .filter(Boolean);
+        if (!ringEls.length) ringEls = [target];
+      }
+      var r = ringEls.reduce(function (acc, el) {
+        var e = el.getBoundingClientRect();
+        return acc ? { top: Math.min(acc.top, e.top), left: Math.min(acc.left, e.left),
+                       right: Math.max(acc.right, e.right), bottom: Math.max(acc.bottom, e.bottom) }
+                   : { top: e.top, left: e.left, right: e.right, bottom: e.bottom };
+      }, null);
+      ring.style.top = Math.round(r.top - 4 - originTop) + 'px';
+      ring.style.left = Math.round(r.left - 4 - originLeft) + 'px';
+      ring.style.width = Math.round(r.right - r.left + 8) + 'px';
+      ring.style.height = Math.round(r.bottom - r.top + 8) + 'px';
       ring.hidden = false;
-      markRingTarget(target);
+      markRingTarget(ringEls);
     } else {
       ring.hidden = true;
       markRingTarget(null);
@@ -1487,12 +1656,14 @@
   }
 
   // The workflow's own focus ring would draw a second border inside .gd-ring.
-  var ringTarget = null;
-  function markRingTarget(el) {
-    if (ringTarget === el) return;
-    if (ringTarget) ringTarget.classList.remove('gd-ring-target');
-    ringTarget = el;
-    if (el) el.classList.add('gd-ring-target');
+  var ringTargets = [];
+  function markRingTarget(els) {
+    els = els ? [].concat(els) : [];
+    if (els.length === ringTargets.length &&
+        els.every(function (el, i) { return el === ringTargets[i]; })) return;
+    ringTargets.forEach(function (el) { el.classList.remove('gd-ring-target'); });
+    ringTargets = els;
+    els.forEach(function (el) { el.classList.add('gd-ring-target'); });
   }
 
   /* --------------------------------------------------------- proof point --- */
@@ -1824,8 +1995,8 @@
     // switching to a different patient's chart - rather than leaving a
     // freshly loaded page's badges unpainted because this call never ran.
     // It resumes advancing from there once tips are back on (either
-    // "Continue guided flow" or a fresh Skip).
-    updateTalkTrack();
+    // "Continue guided flow" or a fresh Skip). Painted once per tick, right
+    // after the visible step is resolved below.
 
     var c = ctx();
 
@@ -1837,13 +2008,29 @@
       notifyWorkflowFrame(c);
     } else if (ready()) {
       if (c.patientCount > 0) markOrderReached(4);
+      returnToStep3IfIncomplete(c);
 
       step = resolve(c);
       if (step) {
+        // The visible step is where the user is, so it is always the resume
+        // point (otherwise arriving at an empty step 3 would leave the
+        // bookmark on step 2's screen and offer "Continue guided flow").
         if (step.kind !== 'proof') notifyResumePoint(step, c);
-        markOrderReached(step.order);
+        // counts(): optional - a step can be visible without yet counting as
+        // reached (step 3 shows while name and date of birth are typed).
+        if (!step.counts || step.counts(c)) markOrderReached(step.order);
       }
     }
+
+    // A step on screen is the active one in the Talk track too, even before
+    // it counts as reached (step 3 while name and date of birth are still
+    // being typed). Display only: PROGRESS_KEY, and so the resume point,
+    // still waits for counts(). With tips off no bubble is shown, so the
+    // panel keeps showing progress alone.
+    var shownOrder = step ? (typeof step.order === 'number' ? step.order : step.talkTrackOrder) : null;
+    var onScreenOrder = (step && step.kind !== 'proof' && !tipsOff() &&
+                         typeof shownOrder === 'number') ? shownOrder : 0;
+    updateTalkTrack(onScreenOrder);
 
     // The closer is shown regardless of Skip tips, ahead of the tipsOff()
     // bail right below: it is the demo's proof point, not a hint about one,
@@ -1889,8 +2076,8 @@
     titleEl.innerHTML = step.title || '';
     titleEl.hidden = !step.title;
     dividerEl.hidden = !step.title;
-    bodyEl.innerHTML = step.body || '';
-    if (step.next) {
+    bodyEl.innerHTML = (typeof step.body === 'function' ? step.body(c) : step.body) || '';
+    if (step.next && (!step.showNext || step.showNext(c))) {
       nextEl.hidden = false;
       nextEl.textContent = step.next;
     } else {
@@ -1905,10 +2092,37 @@
       if (ttPanel && ttPanel.hidden) activateTalkTrackTab();
     }
 
+    // Step 2 (schedule.html): Reports stays the default sidebar tab, except for
+    // someone following the bubbles from the intro card's Start - reaching this
+    // bubble opens Talk track once. Close turns tips off, so this never runs
+    // for them. One-shot, so switching back to Reports isn't overridden.
+    if (step.order === 2) {
+      var seen = null;
+      try { seen = sessionStorage.getItem(STEP2_TALK_TRACK_KEY); } catch (e) {}
+      if (!seen) {
+        try { sessionStorage.setItem(STEP2_TALK_TRACK_KEY, '1'); } catch (e) {}
+        var ttPanel2 = document.getElementById('sidebar-panel-talk-track');
+        if (ttPanel2 && ttPanel2.hidden) activateTalkTrackTab();
+      }
+    }
+
     bubble.hidden = false;   // must be laid out before it can be measured
     syncGuideButton();
+    // A new step or a new target within one (step 11 moves from Date of
+    // birth to Capture) gets one chance to scroll its target into view; so
+    // does every window resize (see observe()).
+    if (step !== lastPlacedStep || target !== lastPlacedTarget) {
+      lastPlacedStep = step;
+      lastPlacedTarget = target;
+      revealPending = true;
+    }
+    if (revealPending) {
+      revealPending = false;
+      revealTarget(target);
+    }
     place(step, target);
   }
+  var lastPlacedStep = null, lastPlacedTarget = null, revealPending = false;
 
   /* ------------------------------------------------------------ scheduling - */
 
@@ -1953,9 +2167,10 @@
     // Catches the iframe overlay being inserted and removed.
     mo.observe(document.body, { childList: true });
 
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', function () { revealPending = true; schedule(); });
     window.addEventListener('scroll', schedule, true); // capture: .chart-wrapper scrolls
     window.addEventListener('focusin', schedule);
+    window.addEventListener('focusout', advanceStep3OnFieldBlur);
 
     /* sessionStorage is shared with same-origin iframes, and the 'storage'
        event fires on every OTHER window sharing it the moment one of them
@@ -1990,7 +2205,7 @@
       if (data && data.source === 'identify-workflow' && data.reason === 'close') {
         resetOrderTo(preFrameOrder);
         // Repaints the Talk Track (updateTalkTrack() reads this same
-        // PROGRESS_KEY at the top of every render()) immediately, rather
+        // PROGRESS_KEY on every render()) immediately, rather
         // than waiting on the mutation observer to notice the iframe's own
         // delayed removal (launchWorkflow()'s 350ms teardown, js/patient-tab.js)
         // or the 250ms safety-net interval.

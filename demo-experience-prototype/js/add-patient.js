@@ -38,8 +38,9 @@
       if (isDuplicate) {
         showNameError("This patient already exists, look in the Identify section for the patient");
         showLastNameSilentError();
-      } else if (first !== "") {
-        clearNameError();
+      } else {
+        clearDuplicateNameError();
+        if (first !== "") clearNameError();
       }
 
       updateCreateBtnState(isDuplicate);
@@ -56,8 +57,9 @@
       if (isDuplicate) {
         showNameError("This patient already exists, look in the Identify section for the patient");
         showLastNameSilentError();
-      } else if (last !== "") {
-        clearLastNameError();
+      } else {
+        clearDuplicateNameError();
+        if (last !== "") clearLastNameError();
       }
 
       updateCreateBtnState(isDuplicate);
@@ -150,6 +152,12 @@
       nameField.value = "";
       lastNameField.value = "";
       document.getElementById("field-dob").value = "";
+      // Lets the guided-demo coach explain the blank form; cleared as soon
+      // as the user starts typing a new name.
+      nameField.setAttribute("data-duplicate-cleared", "");
+      var dropClearedMarker = function () { nameField.removeAttribute("data-duplicate-cleared"); };
+      nameField.addEventListener("input", dropClearedMarker, { once: true });
+      lastNameField.addEventListener("input", dropClearedMarker, { once: true });
     }
     updateCreateBtnState();
 
@@ -190,7 +198,9 @@
     if (!data) return;
 
     document.getElementById("field-mrn").value = data.mrn;
-    document.getElementById("field-dob").value = data.dob;
+    // Date of birth is mandatory and typed by the user; keep theirs.
+    var dobField = document.getElementById("field-dob");
+    if (!dobField.value.trim()) dobField.value = data.dob;
     document.getElementById("field-phone").value = PHONE_PREFIX + data.phone;
     document.getElementById("field-email").value = data.email;
     document.getElementById("field-ssn").value = data.ssn;
@@ -371,7 +381,12 @@
 
     attachSegmentedMask(dobField, [2, 2, 4], ["/", "/"]);
     dobField.addEventListener("blur", validateDob);
-    dobField.addEventListener("input", updateCreateBtnState);
+    // The segmented mask cancels the native input event and fires "change"
+    // after each keystroke instead, so Create updates on both. Wrapped so the
+    // event object is not passed as updateCreateBtnState's duplicate flag.
+    function refreshCreateBtn() { updateCreateBtnState(); }
+    dobField.addEventListener("input", refreshCreateBtn);
+    dobField.addEventListener("change", refreshCreateBtn);
     dobField.addEventListener("keydown", function (e) {
       if (e.key !== "Enter") return;
       e.preventDefault();
@@ -477,6 +492,15 @@
     var wrap = document.getElementById("field-last-name-wrap");
     wrap.classList.remove("field-error");
     wrap.classList.remove("field-error-silent");
+  }
+
+  // Clears only the duplicate-name state (First name's "already exists"
+  // message and Last name's silent outline), never a "mandatory" error.
+  function clearDuplicateNameError() {
+    var nameWrap = document.getElementById("field-name-wrap");
+    var msgEl = nameWrap.querySelector(".field-error-message");
+    if (msgEl && /already exists/i.test(msgEl.textContent)) nameWrap.classList.remove("field-error");
+    document.getElementById("field-last-name-wrap").classList.remove("field-error-silent");
   }
 
   function showLastNameSilentError() {
@@ -783,7 +807,13 @@
     clearEmailError();
 
     var id = generatePatientId();
-    window.PatientTab.savePatientRecord(id, buildPatientRecord(name));
+    var record = buildPatientRecord(name);
+    // The first eligible patient created becomes the one the guided demo
+    // follows, whatever name was typed (Isabella Johnson is just the prefill).
+    // Explicit false for everyone else, so a later "Isabella Johnson" is not
+    // picked up by the legacy name fallback in PatientTab.isGuidedPersona.
+    record.guidedPersona = window.PatientTab.isEligibleGuidedName(name) && !window.PatientTab.hasGuidedPersona();
+    window.PatientTab.savePatientRecord(id, record);
     window.PatientTab.open(id, name, "patient-demographics.html");
     window.location.href = "patient-demographics.html";
   }

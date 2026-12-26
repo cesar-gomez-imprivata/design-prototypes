@@ -2618,11 +2618,12 @@ input:not([type]) {
 }
 
 .talk-track-step-active .talk-track-badge {
-  background: #1e3a6e;
+  background: #cc0033;
 }
 
 .talk-track-step-active .talk-track-title {
-  color: #1f2937;
+  color: #cc0033;
+  font-weight: 700;
 }
 
 .talk-track-step-active .talk-track-body {

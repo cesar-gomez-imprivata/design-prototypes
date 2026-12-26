@@ -409,7 +409,7 @@
 
   function getPatientPhotoSrc(patientId) {
     if (patientId === LINDA_ID) return "../assets/images/photo-linda-moreno.png";
-    if (isGuidedTalkTrackPersona(patientId)) return "../assets/images/photo-isabella-johnson-enrolled.png";
+    if (isIsabellaJohnson(patientId)) return "../assets/images/photo-isabella-johnson-enrolled.png";
     return "../workflows/assets/images/emma.png";
   }
 
@@ -567,16 +567,46 @@
     return readSidebarSeed();
   }
 
-  /* Mirrors guide/coach.js's own isGuidedPatientName/GUIDED_PATIENT_NAME:
-     the guided Talk Track's steps 5/7 only count for the ONE demo persona
-     (Isabella Johnson), not any patient the customer happens to create. The
-     raw sessionStorage writes below can't import coach.js (separate file,
-     no module system here), so this is a deliberate duplicate of that same
-     name check - keep both in sync if the persona name ever changes. */
-  function isGuidedTalkTrackPersona(patientId) {
-    var name = getPatientDisplayName(patientId) || "";
-    return name.trim().toLowerCase() === "isabella johnson";
+  function normalizeName(name) {
+    return (name || "").trim().toLowerCase().replace(/\s+/g, " ");
   }
+
+  /* Isabella Johnson by name: decides her photo/video/ID card. Every other
+     created patient uses Emma's media. */
+  function isIsabellaJohnson(patientId) {
+    return normalizeName(getPatientDisplayName(patientId)) === "isabella johnson";
+  }
+
+  /* Names reserved for the other demo personas; they can't be the patient
+     the guided enroll/verify arc follows. */
+  var RESERVED_GUIDED_NAMES = ["linda moreno", "emma johnson", "emma sophia johnson"];
+
+  // A first + last name the guided flow can follow (Isabella Johnson is the
+  // prefilled default, but any other name works too).
+  function isEligibleGuidedName(name) {
+    var n = normalizeName(name);
+    return n.split(" ").length >= 2 && RESERVED_GUIDED_NAMES.indexOf(n) === -1;
+  }
+
+  /* The patient the guided Talk Track's enroll/verify arc follows: the one
+     add-patient.js flagged at creation (guidedPersona: true; every later
+     patient gets false), or - only for records with no flag at all, saved
+     before it existed - Isabella Johnson by name. Shared with
+     guide/coach.js through window.PatientTab. */
+  function isGuidedPersona(patientId) {
+    var record = getPatientRecord(patientId);
+    // add-patient.js records an explicit true/false at creation; only records
+    // without the flag (saved before it existed) fall back to the name.
+    if (record && typeof record.guidedPersona === "boolean") return record.guidedPersona;
+    return isIsabellaJohnson(patientId);
+  }
+
+  function hasGuidedPersona() {
+    var patients = getPatients() || {};
+    return Object.keys(patients).some(isGuidedPersona);
+  }
+
+  function isGuidedTalkTrackPersona(patientId) { return isGuidedPersona(patientId); }
 
   function getPatientDisplayName(patientId) {
     var record = getPatientRecord(patientId);
@@ -1781,6 +1811,9 @@
     EMMA_RECORD_SEED: EMMA_RECORD_SEED,
     ensureEmmaRecordSeeded: ensureEmmaRecordSeeded,
     getAllPatients: getPatients,
+    isGuidedPersona: isGuidedPersona,
+    hasGuidedPersona: hasGuidedPersona,
+    isEligibleGuidedName: isEligibleGuidedName,
     getCurrentPatientId: getCurrentPatientId,
     getActiveTabId: getActiveTabId,
     getCurrentPatientName: getCurrentPatientName,
